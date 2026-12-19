@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { setPrayer, setQada } from '../db/actions.ts'
 import { db } from '../db/db.ts'
 import { PRAYER_KEYS, type PrayerKey, type PrayerPrefs, type PrayerStatus } from '../db/schema.ts'
-import { currentPrayer, nextPrayer, PRAYER_NAMES, prayerTimes } from '../engine/prayers.ts'
+import { currentPrayer, iqamaTimes, nextPrayer, PRAYER_NAMES, prayerTimes } from '../engine/prayers.ts'
 import { XP } from '../engine/progression.ts'
 import { nowSeconds, useClock } from '../lib/clock.ts'
 import { localDate, localTime, shiftDate } from '../lib/date.ts'
@@ -18,19 +18,17 @@ const STATUSES: [PrayerStatus, string, string, string][] = [
   ['manquee', 'Manquée', 'bg-ecart text-white', 'Manquée'],
 ]
 
-export function Prayers({ date, prefs }: { date: string; prefs: PrayerPrefs }) {
+export function Prayers({ date, prefs, targets = [] }: { date: string; prefs: PrayerPrefs; targets?: string[] }) {
   const logs = useLiveQuery(() => db.prayerLogs.where('date').equals(date).toArray(), [date])
   const now = new Date(useClock(nowSeconds) * 1000)
   const times = prayerTimes(new Date(`${date}T12:00`), prefs)
+  const iqama = iqamaTimes(new Date(`${date}T12:00`), prefs)
   const today = date === localDate(now)
   const current = currentPrayer(now, prefs)
   const next = nextPrayer(now, prefs)
 
   return (
-    <section aria-labelledby="titre-prieres" className="flex flex-col gap-1.5">
-      <h2 id="titre-prieres" className="text-lg">
-        Prières <span className="font-sans text-sm text-muted">{logs?.length ?? 0} / 5</span>
-      </h2>
+    <div className="flex flex-col gap-1.5">
       {PRAYER_KEYS.map((key) => {
         const log = logs?.find((l) => l.prayer === key)
         const active = current?.date === date && current.key === key
@@ -43,13 +41,17 @@ export function Prayers({ date, prefs }: { date: string; prefs: PrayerPrefs }) {
             id={`priere-${key}`}
             role="group"
             aria-label={PRAYER_NAMES[key]}
-            className={`rounded-2xl border bg-surface1 px-2 pt-1 pb-2 ${active ? 'border-gold shadow-md shadow-gold/10' : 'border-line'} ${future && !soon ? 'opacity-60' : ''}`}
+            className={`rounded-2xl border bg-card px-2 pt-1 pb-2 ${active ? 'border-gold shadow-md shadow-gold/10' : 'border-line'} ${future && !soon ? 'opacity-60' : ''}`}
           >
             <p className="flex items-baseline justify-between px-1 pb-1 text-sm">
-              <span className="font-medium">{PRAYER_NAMES[key]}</span>
+              <span className="font-bold">
+                {PRAYER_NAMES[key]}
+                {targets.includes(key) && <span className="btn-gold ml-2 rounded-full px-2 py-0.5 text-[11px] font-bold">objectif</span>}
+              </span>
               <span className={missed ? 'text-partielle' : 'text-muted'}>
                 {missed && 'à renseigner · '}
                 {localTime(times[key])}
+                {iqama && ` · iqama ${localTime(iqama[key])}`}
               </span>
             </p>
             <div className="grid grid-cols-[1.3fr_1fr_1fr_1fr] gap-1">
@@ -86,7 +88,7 @@ export function Prayers({ date, prefs }: { date: string; prefs: PrayerPrefs }) {
           </div>
         )
       })}
-    </section>
+    </div>
   )
 }
 

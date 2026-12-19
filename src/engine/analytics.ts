@@ -109,13 +109,15 @@ export function analyze(s: Snapshot, today: string, period: Period) {
     return logs.filter((l) => ids.has(l.objectiveId))
   }
   const sum = (rows: typeof logs) => rows.reduce((n, l) => n + (l.count ?? 0), 0)
-  const istighfar = sum(of((o) => /istighfar/i.test(o.title)))
+  // Avant le plan : compteurs d’objectifs ; depuis : lignes du jour.
+  const daily = inPeriod(s.dayLogs)
+  const istighfar = sum(of((o) => /istighfar/i.test(o.title))) + daily.reduce((n, d) => n + (d.istighfar ?? 0), 0)
   const shields = of((o) => o.group === 'bouclier')
   const activeShields = s.objectives.filter((o) => o.group === 'bouclier' && o.active).length
   const habitTotals = {
     istighfar,
     istighfarPerDay: days.length ? Math.round(istighfar / days.length) : 0,
-    pages: sum(of((o) => o.unit === 'page')),
+    pages: sum(of((o) => o.unit === 'page')) + daily.reduce((n, d) => n + (d.coran ?? 0), 0),
     shieldRate: percent(Math.min(shields.filter((l) => l.done).length, activeShields * days.length), activeShields * days.length),
   }
 

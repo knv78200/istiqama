@@ -37,7 +37,7 @@ export function Profil({ settings }: { settings: Settings }) {
       <PinSection settings={settings} />
       <BackupSection settings={settings} />
       <Guide />
-      <AdvancedSettings prayersRequired={settings.prayersRequired} />
+      <AdvancedSettings />
       <AppStatus />
     </div>
   )

@@ -1,19 +1,17 @@
-import { lazy, Suspense, useEffect, useState, useSyncExternalStore } from 'react'
-import { Waves } from 'lucide-react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { SursautSheet } from './components/SursautSheet.tsx'
 import { Toaster } from './components/Toaster.tsx'
 import { setHaptics } from './lib/haptics.ts'
-import { setCategoryNames } from './lib/labels.ts'
+import { label, setCategoryNames } from './lib/labels.ts'
+import { Onboarding } from './components/Onboarding.tsx'
 import { BottomNav, TABS, type TabId } from './components/BottomNav.tsx'
 import { useSettings } from './db/db.ts'
-import { Calendar } from './pages/Calendar.tsx'
 import { Hadiths } from './pages/Hadiths.tsx'
 import { LockScreen } from './pages/LockScreen.tsx'
+import { Plan } from './pages/Plan.tsx'
 import { Profil } from './pages/Profil.tsx'
+import { Progress } from './pages/Progress.tsx'
 import { Today } from './pages/Today.tsx'
-
-// Les graphiques pèsent lourd : chargés à la première visite, mis en cache pour le hors-ligne.
-const Stats = lazy(() => import('./pages/Stats.tsx'))
 
 // Délai avant reverrouillage ; 30 s par défaut car ouvrir le sélecteur de fichiers masque l'application.
 const LOCK_AFTER = { now: 0, '1': 60_000, '5': 300_000, never: Infinity }
@@ -23,11 +21,19 @@ const subscribe = (onChange: () => void) => {
   addEventListener('hashchange', onChange)
   return () => removeEventListener('hashchange', onChange)
 }
-const currentTab = (): TabId => TABS.find((t) => location.hash.split('/')[0] === `#${t.id}`)?.id ?? 'aujourdhui'
+// Les anciennes adresses restent valables.
+const ALIASES: Record<string, TabId> = { '#calendrier': 'progres', '#stats': 'progres' }
+const currentTab = (): TabId => {
+  const root = location.hash.split('/')[0]
+  return ALIASES[root] ?? TABS.find((t) => root === `#${t.id}`)?.id ?? 'aujourdhui'
+}
+const subPage = () => location.hash
 
 export function App() {
   const settings = useSettings()
   const tab = useSyncExternalStore(subscribe, currentTab)
+  // Les sous-pages (#progres/stats) redessinent aussi.
+  useSyncExternalStore(subscribe, subPage)
   const [locked, setLocked] = useState<boolean | null>(null)
   const [sursaut, setSursaut] = useState(false)
   useEffect(() => {
@@ -75,33 +81,32 @@ export function App() {
       {showLock && <LockScreen settings={settings} onUnlock={() => setLocked(false)} />}
       {/* Masqué plutôt que démonté : un import en cours survit au verrouillage. */}
       <div hidden={showLock}>
-        <main className="mx-auto max-w-md px-4 pt-[calc(env(safe-area-inset-top)+1.5rem)] pb-[calc(env(safe-area-inset-bottom)+9rem)]">
+        <main className="mx-auto max-w-md px-4 pt-[calc(env(safe-area-inset-top)+1.5rem)] pb-[calc(env(safe-area-inset-bottom)+10rem)]">
           <div key={tab} className="page">
-          <h1 className="mb-4 text-3xl">{TABS.find((t) => t.id === tab)!.label}</h1>
+          {tab !== 'aujourdhui' && <h1 className="mb-4 text-3xl">{TABS.find((t) => t.id === tab)!.label}</h1>}
           {tab === 'aujourdhui' ? (
             <Today settings={settings} />
-          ) : tab === 'calendrier' ? (
-            <Calendar settings={settings} />
+          ) : tab === 'plan' ? (
+            <Plan settings={settings} />
+          ) : tab === 'progres' ? (
+            <Progress settings={settings} />
           ) : tab === 'hadiths' ? (
             <Hadiths settings={settings} />
-          ) : tab === 'profil' ? (
-            <Profil settings={settings} />
           ) : (
-            <Suspense fallback={<p className="text-muted">Chargement…</p>}>
-              <Stats settings={settings} />
-            </Suspense>
+            <Profil settings={settings} />
           )}
           </div>
         </main>
-        {/* Aligné sur la colonne centrale, au-dessus des onglets. */}
-        <div className="pointer-events-none fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+4.75rem)] z-20 mx-auto flex max-w-md justify-end px-4">
-          <button type="button" onClick={() => setSursaut(true)} className="btn pointer-events-auto min-h-12 rounded-full border-transparent bg-emerald px-5 text-bg shadow-lg shadow-black/40">
-            <Waves aria-hidden="true" className="size-5" /> Sursaut
+        {/* Toujours sous le pouce, au-dessus des onglets. */}
+        <div className="fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+4.5rem)] z-20 mx-auto max-w-md px-4">
+          <button type="button" onClick={() => setSursaut(true)} className="min-h-13 w-full rounded-[18px] bg-linear-to-br from-[#e5534b] to-[#b3261e] text-lg font-extrabold text-white shadow-lg shadow-[#b3261e]/40 transition active:scale-[0.97]">
+            🆘 {label('sos', settings.discreet)}
           </button>
         </div>
         <BottomNav active={tab} />
         <Toaster />
         {sursaut && <SursautSheet onClose={() => setSursaut(false)} />}
+        {!showLock && !settings.welcomed && <Onboarding discreet={settings.discreet} />}
       </div>
     </>
   )

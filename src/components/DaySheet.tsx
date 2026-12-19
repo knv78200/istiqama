@@ -9,6 +9,8 @@ import { localDate, localTime } from '../lib/date.ts'
 import { toast } from '../lib/toast.ts'
 import { label } from '../lib/labels.ts'
 import { IncidentForm, TRIGGER_NAMES } from './IncidentForm.tsx'
+import { DayGoals } from './DayGoals.tsx'
+import { DayState } from './DayState.tsx'
 import { Objectives } from './Objectives.tsx'
 import { Prayers } from './Prayers.tsx'
 import { Sheet } from './Sheet.tsx'
@@ -20,21 +22,14 @@ export function DaySheet({ date, settings, onClose }: { date: string; settings: 
   const [adding, setAdding] = useState(false)
   const title = new Date(`${date}T12:00`).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })
 
-  const istighfar = day?.objectiveLogs.reduce(
-    // shortcut: repéré au titre ; ajouter un type d'objectif si le renommage devient courant.
-    (sum, l) => sum + (/istighfar/i.test(day.objectives.find((o) => o.id === l.objectiveId)?.title ?? '') ? (l.count ?? 0) : 0),
-    0,
-  )
-
   return (
     <Sheet title={title.charAt(0).toUpperCase() + title.slice(1)} full onClose={onClose}>
       {day && (
         <>
           <Prayers date={date} prefs={settings.prayer ?? DEFAULT_PREFS} />
+          <DayState date={date} />
+          <DayGoals date={date} />
           <Objectives date={date} history />
-          <p className="card flex justify-between">
-            Total istighfar <span className="text-emerald">{istighfar}</span>
-          </p>
 
           <section className="flex flex-col gap-2">
             <h2 className="text-lg">Écarts</h2>

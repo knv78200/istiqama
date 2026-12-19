@@ -12,3 +12,15 @@ export function hijriMonths(first: Date, offset = 0) {
   const [a, b] = [first, last].map((d) => format(addDays(d, offset), { month: 'long', year: 'numeric' }))
   return a === b ? a : `${a} – ${b}`
 }
+
+const numeric = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'numeric' })
+
+/** Premier jour du prochain Ramadan selon le calendrier Umm al-Qura (l'observation peut différer). */
+export function nextRamadan(from: Date, offset = 0) {
+  for (let i = 0; i < 400; i++) {
+    const date = addDays(from, i)
+    const parts = numeric.formatToParts(addDays(date, offset))
+    const value = (type: string) => Number(parts.find((p) => p.type === type)?.value)
+    if (value('month') === 9 && value('day') === 1) return { date, days: i }
+  }
+}

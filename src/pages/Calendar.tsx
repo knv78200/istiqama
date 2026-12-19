@@ -7,11 +7,13 @@ import { loadSnapshot } from '../db/snapshot.ts'
 import { getDayStatus, monthSummary, splitByDay, type DayStatus, type Snapshot } from '../engine/dayStatus.ts'
 import { useClock } from '../lib/clock.ts'
 import { localDate, monthGrid } from '../lib/date.ts'
+import { usePlan } from '../db/usePlan.ts'
+import { isGold } from '../engine/plan.ts'
 import { hijriMonths } from '../lib/hijri.ts'
 import { percent, pluralize } from '../utils/formatFr.ts'
 
 const STYLES: Record<DayStatus, [string, string]> = {
-  reussie: ['Réussie', 'bg-reussie text-bg'],
+  reussie: ['Tenue', 'bg-reussie text-bg'],
   partielle: ['Partielle', 'bg-partielle text-bg'],
   ecart: ['Écart', 'bg-ecart text-white'],
   vide: ['Non renseigné', 'bg-vide text-muted'],
@@ -49,7 +51,13 @@ export function Calendar({ settings }: { settings: Settings }) {
   const [open, setOpen] = useState(false)
   const { first, lead, days } = monthGrid(+today.slice(0, 4), +today.slice(5, 7) - 1 + offset)
   const month = useLiveQuery(() => loadSnapshot(days[0], days.at(-1)!), [days[0]])
-  const day = month && splitByDay(month)
+  const plan = usePlan(today)?.plan
+  const day = month && splitByDay({ ...month, planStart: settings.planStart })
+  const golden = (date: string) => {
+    if (!day || !plan || !settings.planStart || date < settings.planStart) return false
+    const { levels, phase } = plan.at(date)
+    return isGold(date, day(date), levels, phase)
+  }
   const statuses = days.map((d) => (day ? getDayStatus(d, day(d)) : 'vide'))
   const summary = monthSummary(statuses)
   const chosen = selected && days.includes(selected) && day ? day(selected) : undefined
@@ -100,7 +108,8 @@ export function Calendar({ settings }: { settings: Settings }) {
         {days.map((date, i) => {
           const data = day?.(date)
           const future = date > today
-          const cell = data ? paint(view, data, statuses[i]) : { style: 'bg-vide', text: '', opacity: undefined }
+          const gold = view === 'global' && statuses[i] === 'reussie' && golden(date)
+          const cell = gold ? { style: 'btn-gold', text: 'Réussie', opacity: undefined } : data ? paint(view, data, statuses[i]) : { style: 'bg-vide', text: '', opacity: undefined }
           const mosque = !!data && mosqueCount(data) > 0
           const won = !!data?.urgeWins.length
           return (
@@ -130,6 +139,11 @@ export function Calendar({ settings }: { settings: Settings }) {
               <span className={`size-3 rounded ${style}`} /> {name}
             </li>
           ))}
+        {view === 'global' && (
+          <li className="flex items-center gap-1.5">
+            <span className="btn-gold size-3 rounded" /> Réussie
+          </li>
+        )}
         <li className="flex items-center gap-1.5">
           <span className="size-2 rounded-full bg-emerald ring-1 ring-ink" /> Mosquée
         </li>
@@ -140,7 +154,7 @@ export function Calendar({ settings }: { settings: Settings }) {
 
       <dl className="card grid grid-cols-4 p-3 text-center">
         {[
-          ['Réussies', summary.reussie],
+          ['Tenues', summary.reussie],
           ['Partielles', summary.partielle],
           ['Écarts', summary.ecart],
           ['Sans écart', percent(summary.cleanRate)],

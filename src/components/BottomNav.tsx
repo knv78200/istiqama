@@ -1,10 +1,10 @@
-import { BookOpen, CalendarDays, ChartColumn, Sun, UserRound } from 'lucide-react'
+import { BookOpen, ChartColumn, Compass, Sun, UserRound } from 'lucide-react'
 
 export const TABS = [
   { id: 'aujourdhui', label: 'Aujourd’hui', Icon: Sun },
-  { id: 'calendrier', label: 'Calendrier', Icon: CalendarDays },
+  { id: 'plan', label: 'Mon plan', Icon: Compass },
+  { id: 'progres', label: 'Progrès', Icon: ChartColumn },
   { id: 'hadiths', label: 'Hadiths', Icon: BookOpen },
-  { id: 'stats', label: 'Stats', Icon: ChartColumn },
   { id: 'profil', label: 'Profil', Icon: UserRound },
 ] as const
 
@@ -12,7 +12,7 @@ export type TabId = (typeof TABS)[number]['id']
 
 export function BottomNav({ active }: { active: TabId }) {
   return (
-    <nav aria-label="Navigation principale" className="fixed inset-x-0 bottom-0 z-10 mx-auto border-t border-line bg-surface1 sm:max-w-md sm:rounded-t-2xl sm:border-x pb-[env(safe-area-inset-bottom)]">
+    <nav aria-label="Navigation principale" className="fixed inset-x-0 bottom-0 z-10 mx-auto border-t border-line bg-surface1/90 backdrop-blur-xl sm:max-w-md sm:rounded-t-2xl sm:border-x pb-[env(safe-area-inset-bottom)]">
       <ul className="mx-auto grid max-w-md grid-cols-5">
         {TABS.map(({ id, label, Icon }) => (
           <li key={id}>
