@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Pencil, Trash2 } from 'lucide-react'
 import { useState } from 'react'
-import { addIncident, deleteIncident, saveDayText, updateIncident } from '../db/actions.ts'
+import { addIncident, addUrgeWin, deleteIncident, deleteUrgeWin, saveDayText, updateIncident } from '../db/actions.ts'
 import type { Settings } from '../db/schema.ts'
 import { loadSnapshot } from '../db/snapshot.ts'
 import { DEFAULT_PREFS } from '../engine/prayers.ts'
@@ -89,7 +89,19 @@ export function DaySheet({ date, settings, onClose }: { date: string; settings: 
 
           <section className="flex flex-col gap-1">
             <h2 className="text-lg">Envies surmontées</h2>
-            <p className="text-sm text-muted">{day.urgeWins.length ? day.urgeWins.map((w) => w.time).join(' · ') : 'Aucune.'}</p>
+            {!day.urgeWins.length && <p className="text-sm text-muted">Aucune.</p>}
+            <div className="flex flex-wrap gap-2">
+              {day.urgeWins.map((w) => (
+                <button key={w.id} type="button" aria-label={`Retirer l’envie surmontée de ${w.time}`} onClick={() => confirm('Retirer cette envie surmontée ?') && void deleteUrgeWin(w.id)} className="btn text-sm">
+                  {w.time} ✕
+                </button>
+              ))}
+              {date <= localDate() && (
+                <button type="button" className="btn text-sm text-muted" onClick={() => void addUrgeWin(date, date === localDate() ? localTime() : '12:00')}>
+                  Ajouter une envie surmontée
+                </button>
+              )}
+            </div>
           </section>
 
           <label className="flex flex-col gap-2 font-serif text-lg">
