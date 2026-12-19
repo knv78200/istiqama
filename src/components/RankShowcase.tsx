@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { useProgress } from '../db/progress.ts'
 import { RANKS, rankThreshold } from '../engine/progression.ts'
 import { useClock } from '../lib/clock.ts'
@@ -6,9 +7,15 @@ import { Summary } from './Summary.tsx'
 import { Ornament } from './Ornament.tsx'
 
 export function RankShowcase() {
+  const details = useRef<HTMLDetailsElement>(null)
   const p = useProgress(useClock(localDate))
+  const loaded = !!p
+  // Arrivée depuis la carte de rang d'« Aujourd'hui ».
+  useEffect(() => {
+    if (loaded && location.hash.endsWith('/rangs')) details.current?.scrollIntoView()
+  }, [loaded])
   return (
-    <details className="card" open={location.hash.endsWith('/rangs') || undefined}>
+    <details ref={details} className="card" open={location.hash.endsWith('/rangs') || undefined}>
       <Summary title="Rangs et ornements" badge={p && `${RANKS[p.rank - 1]} · ${p.xp} XP`} />
       <ul className="mt-3 grid grid-cols-2 gap-2">
         {RANKS.map((name, i) => {

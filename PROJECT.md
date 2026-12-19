@@ -1,4 +1,4 @@
-# Istiqama — projet (version 1.0)
+# Istiqama — projet (version 2.0)
 
 ## Architecture
 React + TypeScript + Vite, Tailwind CSS 4 (tokens dans `src/index.css`), Lucide, Dexie, adhan, Recharts (chargé avec Stats), vite-plugin-pwa (hors-ligne). Polices Lora et Plus Jakarta Sans embarquées (@fontsource).
@@ -13,15 +13,18 @@ src/
                    RankCard, RankShowcase, Ornament, Proposals
                    HadithCard, DailyHadith, Reminder
                    ReminderExport, GithubSync, Guide
+                   Toaster, DayClose, ObjectiveForm, Preferences, AppStatus, Summary, Switch
   pages/           Today, Calendar, Hadiths, Stats, Profil, LockScreen
   engine/          prayers (adhan, hors-ligne), dayStatus (état d’un jour, résumé),
                    progression (XP, rangs, boucliers), adaptive (propositions),
                    analytics, weeklyReport, tests
   db/              schema (source unique), db, actions (écritures), snapshot (lecture par plage), progress (rang mémorisé), demo, validate, backup, storage.test
-  lib/             date, clock, haptics, pin, labels, hadiths (+ test), ics, github, download
+  lib/             date, clock, haptics, toast, hijri, groups, pin, labels, hadiths, ics, github,
+                   crypto (+ test), csv, pwa, download
+  utils/           formatFr (pluriels, nombres, pourcentages)
   types/           hadith (schéma strict)
   data/            hadiths.json
-scripts/           validate-hadiths, import-hadiths, report
+scripts/           validate-hadiths, import-hadiths, clean-hadiths, classement, report, icones (icône)
 ```
 
 ## Schéma (base `istiqama`, version 1 ; détail dans `src/db/schema.ts`)
@@ -44,9 +47,9 @@ Les saisies quotidiennes (dayLogs à urgeWins) ont un champ `isDemo?`.
 
 ## Décisions
 - Date du jour = fuseau de l'appareil (Europe/Paris en France). Horodatages en heure locale.
-- Les deux catégories sont fixes, dans `labels.ts` : « Regard / images » → « Écart A », « Acte » → « Écart B » en mode discret.
-- PIN : SHA-256 salé. Verrou d'écran seulement, pas de chiffrement. Reverrouillage au lancement et après 30 s en arrière-plan.
-- Sauvegarde : `{ app, schemaVersion: 6, exportedAt, data }` (les fichiers v1 à v5 restent lisibles), non chiffrée. Le PIN n'est jamais exporté ; l'import garde le PIN et la date de dernier export de l'appareil.
+- Deux catégories, « Regard / images » et « Acte » (« Écart A » et « Écart B » en mode discret), renommables dans Profil.
+- PIN : SHA-256 salé. Verrou d'écran seulement, pas de chiffrement. Reverrouillage au lancement, puis selon le réglage (30 s par défaut).
+- Sauvegarde : `{ app, schemaVersion: 7, exportedAt, data }` (les fichiers v1 à v6 restent lisibles), chiffrement facultatif (AES-GCM 256, PBKDF2-SHA-256). Le PIN n'est jamais exporté ; l'import garde le PIN et la date de dernier export de l'appareil.
 - Import : validation complète, confirmation, puis remplacement en une seule transaction.
 - Horaires : UOIF 12°/12° par défaut, MWL au choix, Mantes-la-Jolie, ajustements de ±60 min, latitude limitée à ±65°. Affichés dans le fuseau de l'appareil. Pas de géocodage : le nom du lieu est un simple libellé.
 - Un objectif n'est jamais supprimé, seulement masqué (l'historique reste lisible). Trois objectifs sont créés si la table est vide.
@@ -113,23 +116,28 @@ Dès qu'un texte vérifié existe, le hadith du jour et le rappel n'utilisent pl
 - Stats : « sans écart » = part des jours renseignés ; les jours vides ne comptent pas. Séries calculées sur tout l'historique. Comparaisons d'habitudes hors jour en cours, signalées sous 7 jours par groupe.
 - Bilan Markdown : ni note, ni titre d'objectif, ni lieu, catégories nommées A / B.
 - `.ics` : 7 ou 30 jours, heures locales flottantes (seul `DTSTAMP` est en UTC, imposé par la norme). Par défaut Fajr, Dhor, Icha à 10 min.
-- GitHub : manuel, config dans `localStorage` (jamais dans les sauvegardes), envoi refusé si le dépôt n'est pas privé, données non chiffrées.
+- GitHub : manuel, config dans `localStorage` (jamais dans les sauvegardes), envoi refusé si le dépôt n'est pas privé, données chiffrées seulement si la case est cochée.
 - CSP (build seulement) : aucune connexion hors de l'application et d'`api.github.com`.
 
 ## Déploiement
+Actuel : GitHub Pages, dépôt public `knv78200/istiqama`, https://knv78200.github.io/istiqama/ (déploiement à chaque `git push`).
+
+Passage en privé (exporter les données avant : la nouvelle adresse a son propre stockage) :
 1. Dépôt GitHub **privé** pour le code (distinct du dépôt de sauvegardes).
-2. Cloudflare Pages ou Vercel : build `npm run build`, sortie `dist`, Node ≥ 22.
+2. Cloudflare Pages ou Vercel : build `npm run build`, sortie `dist`, Node ≥ 22, variables `VITE_BASE_PATH=/` et `TZ=Europe/Paris`.
 3. Ouvrir l'URL HTTPS sur le téléphone, installer, puis saisir (sur iPhone, l'app installée ne partage pas les données de Safari).
 4. Le site est public à qui connaît l'URL (application vide) ; Cloudflare Access peut le restreindre.
 
 ## Reste à faire / limites
-- Aucun vrai hadith : importer un recueil vérifié.
+- Hadiths repris de www.hadithdujour.com, non recoupés avec les recueils ; reproduction admise si non commerciale, sans modification et avec la source.
+- Objectifs surérogatoires : activables dans Préférences.
 - Non testé sur un vrai téléphone : installation, vibration, téléchargements (.json, .ics) en mode installé iOS, presse-papiers.
 - Sync GitHub testée avec une API simulée, jamais avec un vrai dépôt.
 - Une proposition acceptée pendant une démo modifie de vrais objectifs (la purge ne les annule pas).
 - `npm audit` : alertes modérées dans les outils de build, absentes de l'application livrée.
 
 ## Journal
+- 2026-12-19 — **Version 2.0** (lot 6) : accordéons résumés, catégories renommables, verrouillage réglable, export chiffré et CSV, test de connexion GitHub, préférences, état de l’application, `VITE_BASE_PATH`, nouvelle icône.
 - v2 lot 5 : Stats par prière, habitudes, top déclencheurs, fenêtres sensibles détaillées, comparaison à la période précédente. Créneau Midi : 12–14 h.
 - v2 lot 4 : corpus nettoyé (`node scripts/clean-hadiths.mjs`, idempotent, classement dans `scripts/classement.mjs`) : 51 hadiths, 14 d’étiquette/fiqh masqués par défaut. 3 entrées retirées, attribuées à tort à Bukhari (Bayhaqi, Al-Adab al-Mufrad, Tarikh).
 - v2 lot 3 : calendrier avec deux repères, 4 vues, mois hégiriens, aperçu du jour, envies surmontées modifiables.

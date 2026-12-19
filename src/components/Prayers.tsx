@@ -52,7 +52,7 @@ export function Prayers({ date, prefs }: { date: string; prefs: PrayerPrefs }) {
                 {localTime(times[key])}
               </span>
             </p>
-            <div className="grid grid-cols-4 gap-1">
+            <div className="grid grid-cols-[1.3fr_1fr_1fr_1fr] gap-1">
               {STATUSES.map(([status, label, selected, full]) => {
                 const pressed = log?.status === status
                 const mosque = status === 'mosquee'
@@ -68,11 +68,11 @@ export function Prayers({ date, prefs }: { date: string; prefs: PrayerPrefs }) {
                       // Un second appui sur le statut choisi le retire.
                       void setPrayer(date, key, pressed ? undefined : status).then((undo) => toast(`${PRAYER_NAMES[key]} mise à jour`, undo))
                     }}
-                    className={`flex h-11 items-center justify-center gap-0.5 rounded-lg text-xs font-medium whitespace-nowrap transition active:scale-95 ${pressed ? selected : mosque ? 'bg-emerald/15 text-ink' : 'bg-surface2 text-muted'}`}
+                    className={`relative flex h-11 items-center justify-center gap-0.5 rounded-lg text-xs font-medium whitespace-nowrap transition active:scale-95 ${pressed ? selected : mosque ? 'bg-emerald/15 text-ink' : 'bg-surface2 text-muted'}`}
                   >
                     {mosque && <Landmark aria-hidden="true" className="size-3 shrink-0" />}
                     {label}
-                    {mosque && !pressed && <sup aria-hidden="true" className="text-[9px] text-emerald">+{XP.prayer.mosquee - XP.prayer.maison}</sup>}
+                    {mosque && !pressed && <sup aria-hidden="true" className="absolute top-0.5 right-0.5 text-[8px] leading-none text-emerald">+{XP.prayer.mosquee - XP.prayer.maison}</sup>}
                   </button>
                 )
               })}
