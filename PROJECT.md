@@ -15,7 +15,7 @@ src/
   db/              schema (source unique), db, actions, snapshot, usePlan, rappel (import), backup…
   lib/             date, daily (texte du jour, coucher), rappel (lecture de l’export), ics, hijri…
   data/            hadiths.json, content.ts (textes repris de « rappel »), horaires.json (mosquée)
-scripts/           validate-hadiths, import-hadiths, clean-hadiths, horaires, icones…
+scripts/           validate-hadiths, fetch-hadiths, import-hadiths, clean-hadiths, horaires, icones…
 ```
 
 ## Schéma (base `istiqama`, version 1 ; détail dans `src/db/schema.ts`)
@@ -69,6 +69,14 @@ Seuils propres à l'application, pas des obligations religieuses.
 ## Hadiths
 
 **Règle absolue : aucun texte rédigé ou complété de mémoire** (ni par une personne pressée, ni par une IA). Chaque texte vient d'un recueil français vérifiable. Le corpus livré vient de www.hadithdujour.com (non recoupé avec les recueils).
+
+Le recueil compte 862 hadiths, tous attribués par le site à Boukhari ou Mouslim. Pour en récupérer de nouveaux :
+```
+node scripts/fetch-hadiths.mjs <dossier-cache> nouveaux.json
+npm run import:hadiths -- nouveaux.json
+node scripts/clean-hadiths.mjs
+```
+Sont écartés : autres recueils, références mêlées, catégorie des hadiths faibles, séries en plusieurs parties, articles et dossiers. Les thèmes et la pertinence des nouvelles entrées sont déduits de mots-clés.
 
 ### Format attendu (tableau JSON, UTF-8 ; tous les champs obligatoires, aucun autre)
 ```json
@@ -132,6 +140,7 @@ Passage en privé (exporter les données avant : la nouvelle adresse a son propr
 - `npm audit` : alertes modérées dans les outils de build, absentes de l'application livrée.
 
 ## Journal
+- 2026-12-19 — Recueil porté de 51 à 862 hadiths (Boukhari et Mouslim, repris de hadithdujour.com).
 - 2026-12-19 — **Version 3.0**, inspirée de « rappel » : horaires de la mosquée, plan en 3 phases et paliers, jour allégé, style clair/sombre, onglets Mon plan et Progrès, protection du téléphone, parcours d’urgence et repentir, jeûne, import « rappel », rappels agenda.
 - 2026-12-19 — **Version 2.0** (lot 6) : accordéons résumés, catégories renommables, verrouillage réglable, export chiffré et CSV, test de connexion GitHub, préférences, état de l’application, `VITE_BASE_PATH`, nouvelle icône.
 - v2 lot 5 : Stats par prière, habitudes, top déclencheurs, fenêtres sensibles détaillées, comparaison à la période précédente. Créneau Midi : 12–14 h.

@@ -25,6 +25,8 @@ const base = process.env.VITE_BASE_PATH ?? '/istiqama/'
 
 export default defineConfig({
   base,
+  // Le recueil de hadiths est un gros fichier voulu, chargé à la visite de l'onglet.
+  build: { chunkSizeWarningLimit: 6000 },
   plugins: [
     csp,
     react(),

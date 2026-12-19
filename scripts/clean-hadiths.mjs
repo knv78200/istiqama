@@ -39,7 +39,8 @@ export function clean(h) {
     pertinence,
     mood,
     tags,
-    short_for_urge: pertinence !== 'etiquette_fiqh' && h.texte_fr.length <= 400 && tags.some((t) => ['lutte', 'espoir', 'repentir', 'baisser_regard'].includes(t)),
+    // Hors classement manuel, seuls les textes de soutien courts vont au « Rappel urgent ».
+    short_for_urge: (CLASSEMENT[h.id] ? pertinence !== 'etiquette_fiqh' : pertinence === 'soutien') && h.texte_fr.length <= 400 && tags.some((t) => ['lutte', 'espoir', 'repentir', 'baisser_regard'].includes(t)),
   }
 }
 

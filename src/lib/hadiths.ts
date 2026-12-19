@@ -66,11 +66,11 @@ export function pickRandom(list: Hadith[], previous?: string): Hadith | undefine
 
 const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').replaceAll('’', "'").toLowerCase()
 
+const folded = new WeakMap<Hadith, string>()
+const haystack = (h: Hadith) => folded.get(h) ?? folded.set(h, fold(`${h.titre_court} ${h.texte_fr} ${h.reference} ${h.recueil}`)).get(h)!
+
 export function searchHadiths(list: Hadith[], query: string) {
   const words = fold(query).split(/\s+/).filter(Boolean)
   if (!words.length) return list
-  return list.filter((h) => {
-    const haystack = fold(`${h.titre_court} ${h.texte_fr} ${h.reference} ${h.recueil}`)
-    return words.every((w) => haystack.includes(w))
-  })
+  return list.filter((h) => words.every((w) => haystack(h).includes(w)))
 }
