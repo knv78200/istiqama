@@ -21,6 +21,7 @@ const csp: Plugin = {
 }
 
 export default defineConfig({
+  base: './', // GitHub Pages sert l'application dans un sous-dossier
   plugins: [
     csp,
     react(),
@@ -32,7 +33,7 @@ export default defineConfig({
         short_name: 'Istiqama',
         lang: 'fr',
         display: 'standalone',
-        start_url: '/',
+        start_url: '.',
         theme_color: '#0B1412',
         background_color: '#0B1412',
         icons: [
