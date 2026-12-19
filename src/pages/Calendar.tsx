@@ -68,7 +68,7 @@ export function Calendar({ settings }: { settings: Settings }) {
           <h2 aria-live="polite" className="text-lg first-letter:uppercase">
             {first.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })}
           </h2>
-          <p className="truncate text-xs text-muted">{hijriMonths(first, settings.hijriOffset)}</p>
+          <p className="text-xs text-balance text-muted">{hijriMonths(first, settings.hijriOffset)}</p>
         </div>
         <button type="button" aria-label="Mois suivant" disabled={offset >= 0} onClick={() => move(offset + 1)} className="btn size-11 px-0 disabled:opacity-30">
           <ChevronRight aria-hidden="true" className="size-5" />
@@ -152,7 +152,7 @@ export function Calendar({ settings }: { settings: Settings }) {
         ))}
       </dl>
       <p className="text-center text-sm text-muted">
-        Prières à la mosquée : {month ? mosqueCount(month) : 0} · Envies surmontées : {month?.urgeWins.length ?? 0}
+        Prières à la mosquée : {month ? mosqueCount(month) : 0} · Envies surmontées : {month?.urgeWins.length ?? 0}
       </p>
 
       {selected && chosen ? (

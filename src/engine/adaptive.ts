@@ -35,7 +35,7 @@ function istighfar(today: string, s: Snapshot): Proposal | undefined {
   const current = objective.target!
   const target = done >= 4 ? TIERS.find((t) => t > current) : done <= 2 ? TIERS.findLast((t) => t < current) : undefined
   if (!target) return
-  const why = `Objectif atteint ${done} jours sur 5 : ${target > current ? 'un palier de plus' : 'un palier plus léger'}.`
+  const why = `Objectif atteint ${done} jours sur 5 : ${target > current ? 'un palier de plus' : 'un palier plus léger'}.`
   return { id: 'istighfar', kind: 'target', objective, target, why, ignoreDays: 7 }
 }
 

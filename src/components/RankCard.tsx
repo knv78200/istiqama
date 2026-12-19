@@ -37,7 +37,7 @@ export function RankCard({ date }: { date: string }) {
       </div>
       {help && (
         <p className="pb-2 text-xs text-muted">
-          1 bouclier gagné tous les 7 jours sans écart · il protège votre multiplicateur (actuel : ×{number(p.multiplier)}).
+          1 bouclier gagné tous les 7 jours sans écart · il protège votre multiplicateur (actuel : ×{number(p.multiplier)}).
         </p>
       )}
     </section>

@@ -57,7 +57,7 @@ export function PrayerSettings({ prefs = DEFAULT_PREFS }: { prefs?: PrayerPrefs 
               <input name="longitude" defaultValue={prefs.longitude} className={field} />
             </label>
           </div>
-          <p className="text-muted">Sans réseau, le nom ne sert qu’à l’affichage : ce sont les coordonnées qui comptent.</p>
+          <p className="text-muted">Sans réseau, le nom ne sert qu’à l’affichage : ce sont les coordonnées qui comptent.</p>
           <button type="submit" className="btn">
             Enregistrer le lieu
           </button>
@@ -73,11 +73,11 @@ export function PrayerSettings({ prefs = DEFAULT_PREFS }: { prefs?: PrayerPrefs 
                 <span className="flex-1">
                   {PRAYER_NAMES[key]} <span className="text-muted">{localTime(times[key])}</span>
                 </span>
-                <button type="button" aria-label={`${PRAYER_NAMES[key]} : une minute plus tôt`} disabled={value <= -60} onClick={() => step(-1)} className="btn size-11 px-0">
+                <button type="button" aria-label={`${PRAYER_NAMES[key]} : une minute plus tôt`} disabled={value <= -60} onClick={() => step(-1)} className="btn size-11 px-0">
                   −
                 </button>
                 <span className="w-10 text-center">{value > 0 ? `+${value}` : value}</span>
-                <button type="button" aria-label={`${PRAYER_NAMES[key]} : une minute plus tard`} disabled={value >= 60} onClick={() => step(1)} className="btn size-11 px-0">
+                <button type="button" aria-label={`${PRAYER_NAMES[key]} : une minute plus tard`} disabled={value >= 60} onClick={() => step(1)} className="btn size-11 px-0">
                   +
                 </button>
               </div>

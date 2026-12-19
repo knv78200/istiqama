@@ -15,7 +15,7 @@ export function ReminderExport({ settings }: { settings: Settings }) {
 
   function generate(days: number) {
     download(`rappels-${localDate()}.ics`, buildIcs(settings.prayer ?? DEFAULT_PREFS, reminders, days), 'text/calendar')
-    setMessage('Fichier créé : ouvrez-le avec votre agenda.')
+    setMessage('Fichier créé : ouvrez-le avec votre agenda.')
   }
   const none = PRAYER_KEYS.every((k) => reminders[k] === undefined)
 
@@ -45,7 +45,7 @@ export function ReminderExport({ settings }: { settings: Settings }) {
             <CalendarPlus aria-hidden="true" className="size-4" /> Générer {days} jours
           </button>
         ))}
-        <p className="text-xs text-muted">Les horaires sont figés dans le fichier : régénérez-le après un changement de lieu ou de méthode.</p>
+        <p className="text-xs text-muted">Les horaires sont figés dans le fichier : régénérez-le après un changement de lieu ou de méthode.</p>
         <p role="status" className="text-sm">
           {message}
         </p>

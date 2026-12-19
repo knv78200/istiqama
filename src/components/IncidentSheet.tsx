@@ -28,7 +28,7 @@ export function IncidentSheet({ discreet, repenting: initial = false, onClose }:
   if (savedId !== undefined)
     return (
       <Sheet title="Enregistré" onClose={onClose}>
-        <p className="text-muted">La journée continue : vos prières et vos objectifs comptent toujours.</p>
+        <p className="text-muted">La journée continue : vos prières et vos objectifs comptent toujours.</p>
         <button type="button" className="btn min-h-14 bg-emerald text-bg" onClick={() => {
             void markRepented(savedId)
             setRepenting(true)

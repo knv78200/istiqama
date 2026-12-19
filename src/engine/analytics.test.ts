@@ -38,7 +38,7 @@ test('les longues périodes sont regroupées', () => {
 
 test('le bilan hebdo ne contient ni note, ni titre, ni nom de catégorie', () => {
   const report = weeklyReport(snapshot(), TODAY)
-  expect(report).toContain('Jours sans écart : 75 %')
+  expect(report).toContain('Jours sans écart\u00a0: 75 %')
   expect(report).not.toMatch(/secret|Titre très privé|Regard|images|\bActe\b|Mantes/)
 })
 

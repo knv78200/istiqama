@@ -38,12 +38,12 @@ export function ObjectiveForm({ objective, onDone }: { objective?: Objective; on
         </select>
       </label>
       <label>
-        {objective?.unit ? 'Pages par jour' : 'Cible du compteur (vide : simple case à cocher)'}
+        {objective?.unit ? 'Pages par jour' : 'Cible du compteur (vide : simple case à cocher)'}
         <input name="target" inputMode="numeric" required={!!objective?.unit} defaultValue={objective?.target} className={field} />
       </label>
       <label className="flex min-h-11 items-center gap-2">
         <input type="checkbox" name="active" defaultChecked={objective?.active ?? true} className="size-5 accent-emerald" />
-        Affiché dans « Aujourd’hui »
+        Affiché dans « Aujourd’hui »
       </label>
       {error && (
         <p role="alert" className="text-partielle">

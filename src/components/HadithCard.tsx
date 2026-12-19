@@ -54,7 +54,7 @@ export function HadithCard({ hadith: h, manuscript }: { hadith: Hadith; manuscri
       </div>
       {open && note !== undefined && (
         <textarea
-          aria-label={`Note personnelle : ${h.titre_court}`}
+          aria-label={`Note personnelle : ${h.titre_court}`}
           defaultValue={note?.text}
           onChange={(e) => void saveHadithNote(h.id, e.target.value)}
           rows={3}
@@ -68,7 +68,7 @@ export function HadithCard({ hadith: h, manuscript }: { hadith: Hadith; manuscri
       </p>
       {h.source_url && (
         <a href={h.source_url} target="_blank" rel="noopener noreferrer" className="min-h-11 content-center text-sm text-emerald underline">
-          Source : {new URL(h.source_url).hostname.replace('www.', '')}
+          Source : {new URL(h.source_url).hostname.replace('www.', '')}
         </a>
       )}
       <p className={`flex flex-wrap gap-1.5 text-xs text-muted ${manuscript ? 'justify-center' : ''}`}>

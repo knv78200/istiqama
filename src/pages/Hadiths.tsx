@@ -11,7 +11,7 @@ import { RECUEILS, type Hadith, type Recueil } from '../types/hadith.ts'
 const PAGE = 20
 const chip = (on: boolean) => `min-h-11 shrink-0 rounded-full border px-4 text-sm whitespace-nowrap ${on ? 'border-gold bg-surface2 text-gold' : 'border-line text-muted'}`
 const field = 'min-h-11 w-full min-w-0 rounded-xl border border-line bg-surface2 px-3 text-sm'
-const SORTS = { pertinence: 'Pertinence', recueil: 'Recueil', favoris: 'Favoris d’abord' }
+const SORTS = { pertinence: 'Pertinence', recueil: 'Recueil', favoris: 'Favoris' }
 
 export function Hadiths({ settings }: { settings: Settings }) {
   const [query, setQuery] = useState('')
@@ -64,7 +64,7 @@ export function Hadiths({ settings }: { settings: Settings }) {
         </button>
       </div>
 
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-[3fr_2fr] gap-2">
         <select aria-label="Filtrer par recueil" value={recueil} onChange={(e) => filter(() => setRecueil(e.target.value as Recueil | ''))} className={field}>
           <option value="">Tous les recueils ({base.length})</option>
           {RECUEILS.map((r) => (

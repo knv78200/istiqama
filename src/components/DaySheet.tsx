@@ -92,7 +92,7 @@ export function DaySheet({ date, settings, onClose }: { date: string; settings: 
             {!day.urgeWins.length && <p className="text-sm text-muted">Aucune.</p>}
             <div className="flex flex-wrap gap-2">
               {day.urgeWins.map((w) => (
-                <button key={w.id} type="button" aria-label={`Retirer l’envie surmontée de ${w.time}`} onClick={() => confirm('Retirer cette envie surmontée ?') && void deleteUrgeWin(w.id)} className="btn text-sm">
+                <button key={w.id} type="button" aria-label={`Retirer l’envie surmontée de ${w.time}`} onClick={() => confirm('Retirer cette envie surmontée ?') && void deleteUrgeWin(w.id)} className="btn text-sm">
                   {w.time} ✕
                 </button>
               ))}

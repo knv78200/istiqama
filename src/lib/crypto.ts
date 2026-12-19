@@ -29,12 +29,12 @@ export async function decrypt(text: string, password: string): Promise<string> {
     return text // la validation de l'import dira pourquoi
   }
   if (file?.app !== 'istiqama' || file.encrypted !== 1) return text
-  if (!password) throw new Error('Sauvegarde refusée : ce fichier est chiffré, saisissez son mot de passe.')
-  if (!(Number.isInteger(file.iterations) && file.iterations <= 5_000_000)) throw new Error('Sauvegarde refusée : fichier chiffré invalide.')
+  if (!password) throw new Error('Sauvegarde refusée : ce fichier est chiffré, saisissez son mot de passe.')
+  if (!(Number.isInteger(file.iterations) && file.iterations <= 5_000_000)) throw new Error('Sauvegarde refusée : fichier chiffré invalide.')
   try {
     const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromBase64(file.iv) }, await key(password, fromBase64(file.salt), file.iterations), fromBase64(file.data))
     return new TextDecoder().decode(plain)
   } catch {
-    throw new Error('Sauvegarde refusée : mot de passe incorrect ou fichier abîmé.')
+    throw new Error('Sauvegarde refusée : mot de passe incorrect ou fichier abîmé.')
   }
 }

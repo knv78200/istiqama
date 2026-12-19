@@ -52,7 +52,7 @@ function Privacy({ settings }: { settings: Settings }) {
       <Switch label="Mode discret" on={settings.discreet} onChange={(discreet) => void saveSettings({ discreet })} />
       <div className="flex items-center justify-between gap-2">
         <p className="text-sm text-muted">
-          Catégories : {label('cat_a', settings.discreet)} · {label('cat_b', settings.discreet)}
+          Catégories : {label('cat_a', settings.discreet)} · {label('cat_b', settings.discreet)}
         </p>
         <button type="button" aria-label="Renommer les catégories" aria-expanded={editing} onClick={() => setEditing(!editing)} className="flex size-11 shrink-0 items-center justify-center text-muted">
           <Pencil aria-hidden="true" className="size-4" />
@@ -106,7 +106,7 @@ function PinSection({ settings }: { settings: Settings }) {
     <section className="card flex flex-col gap-3">
       <h2 className="text-lg">Code PIN</h2>
       <p className="text-sm text-muted">
-        Masque l’écran sans chiffrer les données. Code oublié : il faudra effacer les données du site, pensez à exporter.
+        Masque l’écran sans chiffrer les données. Code oublié : il faudra effacer les données du site, pensez à exporter.
       </p>
       {!crypto.subtle ? (
         <p className="text-sm text-partielle">Le code PIN nécessite une connexion sécurisée (HTTPS).</p>
@@ -170,7 +170,7 @@ function BackupSection({ settings }: { settings: Settings }) {
   }
 
   const confirmImport = (exportedAt: string) =>
-    confirm(`Remplacer TOUTES les données actuelles par la sauvegarde du ${frenchDateTime(exportedAt)} ? C’est définitif.`)
+    confirm(`Remplacer TOUTES les données actuelles par la sauvegarde du ${frenchDateTime(exportedAt)} ? C’est définitif.`)
 
   async function onImport(event: ChangeEvent<HTMLInputElement>) {
     const input = event.target
@@ -197,7 +197,7 @@ function BackupSection({ settings }: { settings: Settings }) {
       <h2 className="text-lg">Sauvegarde</h2>
       <p className="flex items-center gap-2 text-sm text-muted">
         <span aria-hidden="true" className={`size-2.5 shrink-0 rounded-full ${stale ? 'bg-partielle' : 'bg-emerald'}`} />
-        Dernier export : {settings.lastBackupAt ? frenchDateTime(settings.lastBackupAt) : 'jamais'}
+        Dernier export : {settings.lastBackupAt ? frenchDateTime(settings.lastBackupAt) : 'jamais'}
         {stale ? ' (à refaire)' : ''}
       </p>
       {crypto.subtle && <Switch label="Chiffrer l’export avec un mot de passe" on={encrypted} onChange={setEncrypted} />}
@@ -205,7 +205,7 @@ function BackupSection({ settings }: { settings: Settings }) {
         Mot de passe (chiffrer, ou ouvrir un fichier chiffré)
         <input type="password" autoComplete="off" value={password} onChange={(e) => setPassword(e.target.value)} className={field} />
       </label>
-      <p className="text-xs text-muted">Mot de passe perdu : le fichier chiffré est irrécupérable.</p>
+      <p className="text-xs text-muted">Mot de passe perdu : le fichier chiffré est irrécupérable.</p>
       <button type="button" className="btn" onClick={onExport}>
         <Download aria-hidden="true" className="size-4" /> Exporter (JSON)
       </button>

@@ -47,7 +47,7 @@ export function Preferences({ settings }: { settings: Settings }) {
         {EXTRA.map((title) => (
           <Switch key={title} label={title} on={!!extra(title)?.active} onChange={(on) => void toggle(title, on)} />
         ))}
-        <p className="text-muted">Pour caler les horaires sur votre mosquée, minute par minute : « Horaires de prière ».</p>
+        <p className="text-muted">Pour caler les horaires sur votre mosquée, minute par minute : « Horaires de prière ».</p>
       </div>
     </details>
   )

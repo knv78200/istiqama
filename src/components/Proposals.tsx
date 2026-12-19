@@ -28,7 +28,7 @@ function Card({ date, proposal: p }: { date: string; proposal: Proposal }) {
   const [editing, setEditing] = useState(false)
   const target = Number(value)
   const valid = p.kind === 'target' ? Number.isInteger(target) && target >= 1 && target <= 100000 : value.trim() !== ''
-  const heading = p.kind === 'target' ? `${p.objective.title} : passer à ${value}` : value
+  const heading = p.kind === 'target' ? `${p.objective.title} : passer à ${value}` : value
   const dismiss = () => dismissProposal(p.id, shiftDate(date, p.ignoreDays - 1))
 
   async function accept() {

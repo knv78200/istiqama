@@ -10,7 +10,7 @@ export function AdvancedSettings({ prayersRequired = 5 }: { prayersRequired?: nu
       <Summary title="Avancé" />
       <div className="mt-3 flex flex-col gap-3">
         <label className="flex flex-col gap-1 text-sm">
-          Journée réussie : prières non manquées requises
+          Journée réussie : prières non manquées requises
           <select value={prayersRequired} onChange={(e) => saveSettings({ prayersRequired: Number(e.target.value) })} className="min-h-11 rounded-xl border border-line bg-surface2 px-3">
             {[1, 2, 3, 4, 5].map((n) => (
               <option key={n}>{n}</option>

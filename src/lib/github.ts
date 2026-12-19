@@ -17,9 +17,9 @@ export function configError({ repo, path, token }: GithubConfig): string | undef
 
 const MESSAGES: Record<number, string> = {
   401: 'Token refusé ou expiré.',
-  403: 'Accès refusé : vérifiez les droits « Contents : lecture et écriture » du token.',
+  403: 'Accès refusé : vérifiez les droits « Contents : lecture et écriture » du token.',
   404: 'Dépôt ou fichier introuvable.',
-  409: 'Le fichier a changé sur GitHub : réessayez.',
+  409: 'Le fichier a changé sur GitHub : réessayez.',
 }
 
 async function call(c: GithubConfig, suffix: string, init: RequestInit & { accept?: string } = {}) {
@@ -33,7 +33,7 @@ async function call(c: GithubConfig, suffix: string, init: RequestInit & { accep
       headers: { Authorization: `Bearer ${c.token}`, Accept: init.accept ?? 'application/vnd.github+json' },
     })
   } catch {
-    throw new Error('GitHub est injoignable : vérifiez la connexion.')
+    throw new Error('GitHub est injoignable : vérifiez la connexion.')
   }
   return response
 }
@@ -44,7 +44,7 @@ export async function pushBackup(c: GithubConfig, json: string) {
   const repo = await call(c, '')
   if (!repo.ok) throw failure(repo.status)
   // Des données intimes et non chiffrées : jamais vers un dépôt public.
-  if ((await repo.json()).private !== true) throw new Error('Ce dépôt n’est pas privé : envoi annulé.')
+  if ((await repo.json()).private !== true) throw new Error('Ce dépôt n’est pas privé : envoi annulé.')
 
   const current = await call(c, contents(c.path), { accept: 'application/vnd.github.object+json' })
   if (!current.ok && current.status !== 404) throw failure(current.status)
@@ -61,10 +61,10 @@ export async function pushBackup(c: GithubConfig, json: string) {
 export async function testConnection(c: GithubConfig): Promise<string> {
   const repo = await call(c, '')
   if (!repo.ok) throw failure(repo.status)
-  if ((await repo.json()).private !== true) throw new Error('Attention : ce dépôt est public, aucun envoi ne sera fait.')
+  if ((await repo.json()).private !== true) throw new Error('Attention : ce dépôt est public, aucun envoi ne sera fait.')
   const file = await call(c, contents(c.path), { accept: 'application/vnd.github.object+json' })
   if (!file.ok && file.status !== 404) throw failure(file.status)
-  return file.ok ? 'Connexion réussie : une sauvegarde existe déjà.' : 'Connexion réussie : aucun fichier pour l’instant.'
+  return file.ok ? 'Connexion réussie : une sauvegarde existe déjà.' : 'Connexion réussie : aucun fichier pour l’instant.'
 }
 
 export async function pullBackup(c: GithubConfig): Promise<string> {

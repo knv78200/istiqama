@@ -46,7 +46,7 @@ export default function Stats({ settings }: { settings: Settings }) {
 
       <dl className="grid grid-cols-2 gap-2">
         <Tile name="Jours sans écart" value={percent(a.cleanRate)} note={delta(a.cleanRate, previous?.cleanRate) ?? pluralize(a.tracked, 'jour renseigné', 'jours renseignés')} />
-        <Tile name="Série actuelle" value={`${a.streak} j`} note={`Meilleure : ${a.best} j`} />
+        <Tile name="Série actuelle" value={`${a.streak} j`} note={`Meilleure : ${a.best} j`} />
         <Tile name="Envies surmontées" value={number(a.urgeWins)} note={previous ? `${number(previous.urgeWins)} la période d’avant` : 'sur la période'} />
         <Tile name="Prières à la mosquée" value={percent(a.mosqueRate)} note={`${a.mosque} sur ${pluralize(a.prayerCount, 'prière notée', 'prières notées')}`} />
       </dl>
@@ -98,7 +98,7 @@ export default function Stats({ settings }: { settings: Settings }) {
           <Panel title="Détail par prière">
             {a.weakest && (
               <p className="mb-2 text-sm text-partielle">
-                La plus fragile : {a.weakest}
+                La plus fragile : {a.weakest}
                 {a.weakest === 'Fajr' || a.weakest === 'Icha' ? ' (la fatigue pèse souvent ici)' : ''}.
               </p>
             )}
@@ -131,9 +131,9 @@ export default function Stats({ settings }: { settings: Settings }) {
                 <li key={c.name}>
                   <p className="font-medium">{c.name}</p>
                   <p className="text-muted">
-                    Avec : {percent(c.with.rate)} ({c.with.n} j). Sans : {percent(c.without.rate)} ({c.without.n} j).
+                    Avec : {percent(c.with.rate)} ({c.with.n} j). Sans : {percent(c.without.rate)} ({c.without.n} j).
                   </p>
-                  {c.small && <p className="text-xs text-partielle">Échantillon inférieur à {MIN_SAMPLE} jours : à ne pas interpréter.</p>}
+                  {c.small && <p className="text-xs text-partielle">Échantillon inférieur à {MIN_SAMPLE} jours : à ne pas interpréter.</p>}
                 </li>
               ))}
             </ul>
@@ -194,7 +194,7 @@ export default function Stats({ settings }: { settings: Settings }) {
                 </th>
                 {a.heatmap[i].map((n, slot) => (
                   <td key={slot} className="h-11 p-0">
-                    <button type="button" aria-label={`${d}, ${SLOTS[slot].range} : ${n}`} aria-pressed={cell?.[0] === i && cell[1] === slot} onClick={() => setCell([i, slot])} className="relative size-full overflow-hidden rounded bg-vide">
+                    <button type="button" aria-label={`${d}, ${SLOTS[slot].range} : ${n}`} aria-pressed={cell?.[0] === i && cell[1] === slot} onClick={() => setCell([i, slot])} className="relative size-full overflow-hidden rounded bg-vide">
                       <span className="absolute inset-0 bg-ecart" style={{ opacity: n / heatMax }} />
                       <span className="relative">{n || ''}</span>
                     </button>
@@ -208,7 +208,7 @@ export default function Stats({ settings }: { settings: Settings }) {
           0 <span aria-hidden="true" className="h-2 w-24 rounded-full bg-linear-to-r from-vide to-ecart" /> {heatMax}
         </div>
         <p role="status" className="mt-1 text-center text-sm">
-          {cell && `${['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'][cell[0]]}, ${SLOTS[cell[1]].range} : ${pluralize(a.heatmap[cell[0]][cell[1]], 'écart', 'écarts')}`}
+          {cell && `${['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'][cell[0]]}, ${SLOTS[cell[1]].range} : ${pluralize(a.heatmap[cell[0]][cell[1]], 'écart', 'écarts')}`}
         </p>
       </Panel>
 
@@ -250,13 +250,13 @@ function ReportButton({ build }: { build: () => string }) {
             setState({ message: '' })
             toast('Bilan copié')
           } catch {
-            setState({ message: 'Copie refusée : sélectionnez le texte ci-dessous.', text })
+            setState({ message: 'Copie refusée : sélectionnez le texte ci-dessous.', text })
           }
         }}
       >
         <ClipboardCopy aria-hidden="true" className="size-4" /> Exporter mon bilan hebdo (Markdown)
       </button>
-      <p className="text-xs text-muted">Sans nom, note ni lieu. Il mentionne vos prières et vos déclencheurs : à vous de choisir où le coller.</p>
+      <p className="text-xs text-muted">Sans nom, note ni lieu. Il mentionne vos prières et vos déclencheurs : à vous de choisir où le coller.</p>
       <p role="status" className="text-sm">
         {state.message}
       </p>

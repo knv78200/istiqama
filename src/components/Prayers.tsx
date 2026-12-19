@@ -121,7 +121,7 @@ function MosqueSteps({ date, prayer }: { date: string; prayer: PrayerKey }) {
         ))}
       </div>
       <p className="mt-1 px-1 text-xs text-muted">
-        Mosquée cette semaine : {week ?? 0} / {(elapsed + 1) * 5}
+        Mosquée cette semaine : {week ?? 0} / {(elapsed + 1) * 5}
       </p>
     </details>
   )

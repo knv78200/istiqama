@@ -25,7 +25,7 @@ export function Objectives({ date, history }: { date: string; history?: boolean 
 
   return (
     <>
-      {soft && <p className="rounded-xl border border-line px-4 py-2 text-sm text-muted">Reprise douce : objectifs progressifs allégés ce jour-là.</p>}
+      {soft && <p className="rounded-xl border border-line px-4 py-2 text-sm text-muted">Reprise douce : objectifs progressifs allégés ce jour-là.</p>}
       {GROUPS.map((group) => {
         const items = objectives.filter(
           (o) => o.group === group && ((o.active && isLive(o, date)) || (history && logs.some((l) => l.objectiveId === o.id))),
@@ -127,7 +127,7 @@ function Pages({ onEdit, ...props }: CounterProps & { onEdit: () => void }) {
       <Counter
         {...props}
         extra={
-          <button type="button" aria-label={`Modifier : ${objective.title}`} onClick={onEdit} className="flex size-11 items-center justify-center text-muted">
+          <button type="button" aria-label={`Modifier : ${objective.title}`} onClick={onEdit} className="flex size-11 items-center justify-center text-muted">
             <Pencil aria-hidden="true" className="size-4" />
           </button>
         }

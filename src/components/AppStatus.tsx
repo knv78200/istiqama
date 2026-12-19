@@ -33,7 +33,7 @@ export function AppStatus() {
     <details className="card">
       <Summary title="Application et stockage" badge={`v${version}`} />
       <div className="mt-3 flex flex-col gap-2 text-sm">
-        <p>Stockage : {storage}</p>
+        <p>Stockage : {storage}</p>
         <button type="button" className="btn" onClick={update}>
           Vérifier les mises à jour
         </button>
