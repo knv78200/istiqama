@@ -38,7 +38,7 @@ const reminders = shape({ fajr: opt(lead), dhuhr: opt(lead), asr: opt(lead), mag
 const categoryNames = shape({ cat_a: opt(text), cat_b: opt(text), cat_a_discreet: opt(text), cat_b_discreet: opt(text) })
 
 const prayerPrefs = shape({
-  method: oneOf('uoif', 'mwl'),
+  method: oneOf('mosquee', 'uoif', 'mwl'),
   // Au-delà de 65°, plusieurs horaires ne sont plus calculables.
   latitude: between(-65, 65),
   longitude: between(-180, 180),

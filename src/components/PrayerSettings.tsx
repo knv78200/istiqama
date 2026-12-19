@@ -2,7 +2,7 @@ import { Summary } from './Summary.tsx'
 import { useState, type FormEvent } from 'react'
 import { saveSettings } from '../db/db.ts'
 import { PRAYER_KEYS, type PrayerPrefs } from '../db/schema.ts'
-import { DEFAULT_PREFS, METHOD_NAMES, PRAYER_NAMES, prayerTimes } from '../engine/prayers.ts'
+import { DEFAULT_PREFS, METHOD_NAMES, MOSQUE, PRAYER_NAMES, prayerTimes } from '../engine/prayers.ts'
 import { localTime } from '../lib/date.ts'
 
 const field = 'min-h-11 w-full rounded-xl border border-line bg-surface2 px-3'
@@ -29,7 +29,7 @@ export function PrayerSettings({ prefs = DEFAULT_PREFS }: { prefs?: PrayerPrefs 
 
   return (
     <details className="card">
-      <Summary title="Horaires de prière" badge={`${(prefs ?? DEFAULT_PREFS).place} · ${(prefs ?? DEFAULT_PREFS).method.toUpperCase()}`} />
+      <Summary title="Horaires de prière" badge={`${prefs.method === 'mosquee' ? MOSQUE : `${prefs.place} · ${prefs.method.toUpperCase()}`}`} />
       <div className="mt-3 flex flex-col gap-4">
         <label className="flex flex-col gap-1 text-sm">
           Méthode
@@ -41,6 +41,7 @@ export function PrayerSettings({ prefs = DEFAULT_PREFS }: { prefs?: PrayerPrefs 
             ))}
           </select>
         </label>
+        {prefs.method !== 'mosquee' && (
         <form key={`${prefs.latitude},${prefs.longitude},${prefs.place}`} onSubmit={onPlace} className="flex flex-col gap-2 text-sm">
           <label>
             Nom du lieu
@@ -63,6 +64,7 @@ export function PrayerSettings({ prefs = DEFAULT_PREFS }: { prefs?: PrayerPrefs 
           </button>
           <p role="status">{message}</p>
         </form>
+        )}
         <div className="flex flex-col gap-1">
           <p className="text-sm text-muted">Ajustement en minutes</p>
           {PRAYER_KEYS.map((key) => {
