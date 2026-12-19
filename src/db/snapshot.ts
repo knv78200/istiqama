@@ -12,5 +12,5 @@ export async function loadSnapshot(from: string, to: string): Promise<Snapshot> 
     db.urgeWins.where('date').between(from, to, true, true).toArray(),
     getSettings(),
   ])
-  return { objectives, dayLogs, prayerLogs, objectiveLogs, incidents, urgeWins, prayersRequired: settings.prayersRequired }
+  return { objectives, dayLogs, prayerLogs, objectiveLogs, incidents, urgeWins, prayersRequired: settings.prayersRequired, planStart: settings.planStart, phaseFloor: settings.phaseFloor }
 }

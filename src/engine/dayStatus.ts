@@ -1,4 +1,5 @@
 import type { Rows } from '../db/schema.ts'
+import { isHeld } from './plan.ts'
 
 export type DayStatus = 'reussie' | 'partielle' | 'ecart' | 'vide'
 
@@ -10,7 +11,14 @@ export type Snapshot = {
   incidents: Rows['incidents'][]
   urgeWins: Rows['urgeWins'][]
   prayersRequired?: number
+  /** Début du plan : à partir de cette date, « réussie » veut dire « journée tenue ». */
+  planStart?: string
+  phaseFloor?: number
 }
+
+const DAY_VALUES = ['note', 'coran', 'istighfar', 'salawat', 'rawatib', 'tasbih', 'am', 'pm', 'fast'] as const
+/** Une ligne de jour sans rien de saisi (jour allégé seul) ne remplit pas la journée. */
+export const hasEntry = (d: Rows['dayLogs']) => DAY_VALUES.some((k) => d[k])
 
 /** Statut déduit des saisies, jamais stocké : une correction rétroactive le change aussitôt. */
 export function getDayStatus(date: string, s: Snapshot): DayStatus {
@@ -20,7 +28,10 @@ export function getDayStatus(date: string, s: Snapshot): DayStatus {
   const prayers = on(s.prayerLogs)
   // Une case décochée ou un compteur remis à zéro n'est pas une saisie.
   const logs = on(s.objectiveLogs).filter((l) => l.done || l.count)
-  if (!prayers.length && !logs.length && !on(s.urgeWins).length && !on(s.dayLogs).some((d) => d.note)) return 'vide'
+  if (!prayers.length && !logs.length && !on(s.urgeWins).length && !on(s.dayLogs).some(hasEntry)) return 'vide'
+
+  if (s.planStart && date >= s.planStart)
+    return isHeld(date, { ...s, dayLogs: on(s.dayLogs), prayerLogs: prayers, objectiveLogs: logs }) ? 'reussie' : 'partielle'
 
   const kept = prayers.filter((p) => p.status !== 'manquee').length
   // Priorités : les « Socles » qui existaient ce jour-là. Un socle masqué ne compte que s'il a été coché.
@@ -49,6 +60,8 @@ export function splitByDay(s: Snapshot): (date: string) => Snapshot {
   return (date) => ({
     objectives: s.objectives,
     prayersRequired: s.prayersRequired,
+    planStart: s.planStart,
+    phaseFloor: s.phaseFloor,
     dayLogs: dayLogs(date),
     prayerLogs: prayerLogs(date),
     objectiveLogs: objectiveLogs(date),

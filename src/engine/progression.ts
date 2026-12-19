@@ -1,4 +1,5 @@
 import { getDayStatus, splitByDay, type Snapshot } from './dayStatus.ts'
+import { IMPOSED_KEYS, isGold, MINIMUM_PAGES, replayPlan } from './plan.ts'
 
 export const XP = {
   prayer: { mosquee: 30, maison: 20, retard: 10, manquee: 0 },
@@ -12,6 +13,9 @@ export const XP = {
   urgeWinsPerDay: 3,
   repentance: 15,
   greenDay: 40,
+  goldDay: 20,
+  adhkar: 10,
+  fast: 15,
   incidentDayCap: 80,
 }
 
@@ -34,6 +38,7 @@ export function replayProgress(s: Snapshot, today: string) {
     .sort()
   const objectives = new Map(s.objectives.map((o) => [o.id, o]))
 
+  const plan = replayPlan(s, today)
   let xp = 0
   let shields = 0
   let clean = 0 // jours propres depuis le dernier bouclier ou écart
@@ -61,6 +66,15 @@ export function replayProgress(s: Snapshot, today: string) {
     base += XP.urgeWin * Math.min(day.urgeWins.length, XP.urgeWinsPerDay)
     if (day.incidents.some((i) => i.repented)) base += XP.repentance
     if (status === 'reussie') base += XP.greenDay
+
+    const log = day.dayLogs[0]
+    if (log) {
+      const { levels, phase } = plan.at(date)
+      if ((log.coran ?? 0) >= MINIMUM_PAGES) base += XP.socle
+      for (const key of IMPOSED_KEYS) if (key !== 'coran' && (log[key] ?? 0) >= levels[key]) base += XP.progressif
+      base += XP.adhkar * (Number(!!log.am) + Number(!!log.pm)) + (log.fast ? XP.fast : 0)
+      if (status !== 'ecart' && s.planStart && date >= s.planStart && isGold(date, day, levels, phase)) base += XP.goldDay
+    }
 
     const gained = Math.round(base * multiplierFor(streak))
     xp += status === 'ecart' ? Math.min(gained, XP.incidentDayCap) : gained

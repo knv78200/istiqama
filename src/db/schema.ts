@@ -59,12 +59,12 @@ const dateTime = check<string>(
 export const TABLES = {
   settings: {
     index: 'id',
-    fields: { id: oneOf('app'), discreet: bool, pinHash: opt(hex(64)), pinSalt: opt(hex(32)), lastBackupAt: opt(dateTime), prayer: opt(prayerPrefs), prayersRequired: opt(between(1, 5)), dismissed: opt(listOf(shape({ id, until: isDate }))), favorites: opt(listOf(id)), reminders: opt(reminders), vibrations: opt(bool), reducedMotion: opt(bool), hijriOffset: opt(between(-2, 2)), hadithSize: opt(between(0, 2)), autoLock: opt(oneOf('now', '1', '5', 'never')), categoryNames: opt(categoryNames), showFiqh: opt(bool), coranBookmark: opt(text), defaultsVersion: opt(int) },
+    fields: { id: oneOf('app'), discreet: bool, pinHash: opt(hex(64)), pinSalt: opt(hex(32)), lastBackupAt: opt(dateTime), prayer: opt(prayerPrefs), prayersRequired: opt(between(1, 5)), dismissed: opt(listOf(shape({ id, until: isDate }))), favorites: opt(listOf(id)), reminders: opt(reminders), vibrations: opt(bool), reducedMotion: opt(bool), hijriOffset: opt(between(-2, 2)), hadithSize: opt(between(0, 2)), autoLock: opt(oneOf('now', '1', '5', 'never')), categoryNames: opt(categoryNames), showFiqh: opt(bool), coranBookmark: opt(text), defaultsVersion: opt(int), planStart: opt(isDate), phaseFloor: opt(between(1, 3)), riskTime: opt(time), bedtime: opt(time), bedtimeGoal: opt(time), protection: opt(listOf(id)), welcomed: opt(bool) },
   },
   // `status` n'est plus écrit (déduit par engine/dayStatus) ; gardé pour relire les anciens fichiers.
   dayLogs: {
     index: 'date',
-    fields: { date: isDate, status: opt(oneOf('reussie', 'partielle', 'ecart', 'vide')), note: opt(text), intention: opt(text), isDemo: opt(bool) },
+    fields: { date: isDate, status: opt(oneOf('reussie', 'partielle', 'ecart', 'vide')), note: opt(text), intention: opt(text), isDemo: opt(bool), coran: opt(int), istighfar: opt(int), salawat: opt(int), rawatib: opt(int), tasbih: opt(int), am: opt(bool), pm: opt(bool), light: opt(bool), fast: opt(bool) },
   },
   prayerLogs: {
     index: '[date+prayer], date',

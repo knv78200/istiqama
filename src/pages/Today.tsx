@@ -8,7 +8,6 @@ import { IncidentSheet } from '../components/IncidentSheet.tsx'
 import { NextPrayer } from '../components/NextPrayer.tsx'
 import { Objectives } from '../components/Objectives.tsx'
 import { Prayers } from '../components/Prayers.tsx'
-import { Proposals } from '../components/Proposals.tsx'
 import { RankCard } from '../components/RankCard.tsx'
 import { markRepented } from '../db/actions.ts'
 import { db } from '../db/db.ts'
@@ -31,7 +30,6 @@ export function Today({ settings }: { settings: Settings }) {
       <RankCard date={date} />
       <NextPrayer prefs={prefs} hijriOffset={settings.hijriOffset} />
       <Prayers date={date} prefs={prefs} />
-      <Proposals date={date} dismissed={settings.dismissed} />
       <Objectives date={date} />
 
       {incidents.length > 0 && (

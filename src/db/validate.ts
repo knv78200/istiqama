@@ -1,8 +1,8 @@
 import { shape, TABLES, type Rows, type TableName } from './schema.ts'
 
-export const SCHEMA_VERSION = 7
-// La v1 n'écrivait que les réglages, et les v3 à v7 n'ajoutent que des champs facultatifs : tout reste lisible.
-const READABLE: unknown[] = [1, 2, 3, 4, 5, 6, SCHEMA_VERSION]
+export const SCHEMA_VERSION = 8
+// La v1 n'écrivait que les réglages, et les v3 à v8 n'ajoutent que des champs facultatifs : tout reste lisible.
+const READABLE: unknown[] = [1, 2, 3, 4, 5, 6, 7, SCHEMA_VERSION]
 
 export type Backup = {
   app: 'istiqama'

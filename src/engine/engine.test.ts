@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import type { Rows, Trigger } from '../db/schema.ts'
 import { shiftDate } from '../lib/date.ts'
-import { getProposals, isSoftDay, softTarget } from './adaptive.ts'
+import { isSoftDay, softTarget } from './adaptive.ts'
 import type { Snapshot } from './dayStatus.ts'
 import { rankFor, rankThreshold, replayProgress, XP } from './progression.ts'
 
@@ -63,39 +63,3 @@ describe('progression', () => {
   })
 })
 
-describe('propositions', () => {
-  test('récurrence « Scroll » l’après-midi : pause sans téléphone ciblée', () => {
-    const s = empty()
-    s.incidents = [incident(day(3), '14:20', ['ecran']), incident(day(6), '15:40', ['ecran'])]
-    const [p] = getProposals(TODAY, s)
-    expect(p).toMatchObject({ id: 'prevention:ecran', draft: { group: 'bouclier', title: 'Pause sans téléphone 15 min entre 14 h et 16 h' } })
-    expect(p.why).toContain('l’après-midi')
-    expect(getProposals(TODAY, s, [{ id: 'prevention:ecran', until: TODAY }])).toEqual([])
-  })
-
-  test('les écarts de plus de 14 jours sont ignorés', () => {
-    const s = empty()
-    s.incidents = [incident(day(20), '14:20', ['ecran']), incident(day(30), '15:40', ['ecran'])]
-    expect(getProposals(TODAY, s)).toEqual([])
-  })
-
-  test('mosquée : la journée avant Icha et Fajr', () => {
-    const [p] = getProposals(TODAY, cleanDays(4))
-    expect(p).toMatchObject({ id: 'mosquee:dhuhr', draft: { title: 'Viser Dhor à la mosquée', until: TODAY } })
-  })
-
-  test('istighfar : monte, redescend, et attend après un changement', () => {
-    const run = (doneDays: number, target: number, targetSince?: string) => {
-      const s = cleanDays(5)
-      s.prayerLogs = s.prayerLogs.map((p) => ({ ...p, status: 'mosquee' as const }))
-      s.objectives = [{ id: 2, title: 'Istighfar', group: 'progressif', target, targetSince, active: true, createdOn: day(30) }]
-      s.objectiveLogs = Array.from({ length: doneDays }, (_, i) => ({ date: day(i + 1), objectiveId: 2, done: true, count: target }))
-      return getProposals(TODAY, s).find((p) => p.id === 'istighfar')
-    }
-    expect(run(5, 100)).toMatchObject({ target: 300 })
-    expect(run(1, 300)).toMatchObject({ target: 100 })
-    expect(run(3, 300)).toBeUndefined()
-    expect(run(5, 1000)).toBeUndefined()
-    expect(run(5, 300, day(2))).toBeUndefined()
-  })
-})

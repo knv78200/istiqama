@@ -1,3 +1,5 @@
+import { hasEntry } from '../engine/dayStatus.ts'
+import { LIGHT_DAYS_PER_MONTH, type ImposedKey } from '../engine/plan.ts'
 import { localDate, localTime } from '../lib/date.ts'
 import { db, getSettings, saveSettings } from './db.ts'
 import type { Category, Objective, PrayerKey, PrayerStatus, Rows, Trigger } from './schema.ts'
@@ -20,18 +22,14 @@ export async function setQada(date: string, prayer: PrayerKey, qada: boolean) {
   if (row) await db.prayerLogs.put({ ...row, qada })
 }
 
-const DEFAULT_OBJECTIVES = [
-  { title: 'Lire 2 pages de Coran', group: 'socle' },
-  { title: 'Istighfar', group: 'progressif', target: 100 },
-  { title: 'Téléphone hors de la chambre le soir', group: 'bouclier' },
-] as const
+const DEFAULT_OBJECTIVES = [{ title: 'Téléphone hors de la chambre le soir', group: 'bouclier' }] as const
 
 const DAY_SHIELD = { title: 'Pause sans écran de 10 min en journée', group: 'bouclier' } as const
-const DEFAULTS_VERSION = 2
+const DEFAULTS_VERSION = 3
 
-/** Défauts sur une table vide, puis mise à niveau v2 une seule fois : rien de supprimé n'est recréé. */
+/** Défauts sur une table vide, puis mises à niveau une seule fois : rien de supprimé n'est recréé. */
 export const ensureDefaultObjectives = () =>
-  db.transaction('rw', db.objectives, db.settings, async () => {
+  db.transaction('rw', db.objectives, db.objectiveLogs, db.dayLogs, db.settings, async () => {
     const create = (o: Pick<Objective, 'title' | 'group' | 'target' | 'unit'>) => add('objectives', { ...o, active: true, createdOn: localDate() })
     const fresh = !(await db.objectives.count())
     if (fresh) for (const o of DEFAULT_OBJECTIVES) await create(o)
@@ -43,7 +41,59 @@ export const ensureDefaultObjectives = () =>
       if (pages) await db.objectives.update(o.id, { unit: 'page', target: Number(/\d+/.exec(o.title)?.[0] ?? 1), title: 'Lecture du Coran' })
     }
     if (!all.some((o) => o.title === DAY_SHIELD.title)) await create(DAY_SHIELD)
+    await startPlan()
     await saveSettings({ defaultsVersion: DEFAULTS_VERSION })
+  })
+
+/** v3 : le Coran et l'istighfar deviennent des objectifs imposés ; la saisie du jour suit, l'historique reste. */
+async function startPlan() {
+  const today = localDate()
+  for (const o of await db.objectives.toArray()) {
+    const key = o.unit === 'page' && o.title === 'Lecture du Coran' ? 'coran' : o.target && o.title === 'Istighfar' ? 'istighfar' : undefined
+    if (!key || !o.active) continue
+    await db.objectives.update(o.id, { active: false })
+    const log = await objectiveLog(today, o.id)
+    if (!log) continue
+    const value = log.count ?? (log.done ? o.target! : 0)
+    if (value) await putDay(today, { [key]: value })
+    await db.objectiveLogs.where({ date: today, objectiveId: o.id }).delete()
+  }
+  const { planStart, prayer } = await getSettings()
+  // Réglage de calcul jamais personnalisé : on passe au calendrier de la mosquée.
+  const untouched = prayer?.method === 'uoif' && Object.values(prayer.adjustments).every((n) => !n)
+  await saveSettings({ planStart: planStart ?? today, ...(untouched && { prayer: { ...prayer, method: 'mosquee' as const } }) })
+}
+
+type DayPatch = Partial<Omit<Rows['dayLogs'], 'date' | 'isDemo' | 'status'>>
+
+/** Écrit dans la ligne du jour ; sans rien de saisi, pas de ligne et la journée redevient « vide ». */
+async function putDay(date: string, patch: DayPatch) {
+  const row = { ...(await db.dayLogs.get(date)), ...patch, date }
+  // Une ligne fictive réécrite par l'utilisateur devient réelle.
+  delete row.isDemo
+  if (hasEntry(row) || row.intention?.trim() || row.light) await db.dayLogs.put(row)
+  else await db.dayLogs.delete(date)
+}
+
+/** Ajoute à un compteur du jour (le pas peut être négatif) et renvoie de quoi annuler. */
+export const addDayValue = (date: string, key: ImposedKey | 'tasbih', step: number, max = 100_000) =>
+  db.transaction('rw', db.dayLogs, async () => {
+    const before = (await db.dayLogs.get(date))?.[key] ?? 0
+    const value = Math.min(max, Math.max(0, before + step))
+    await putDay(date, { [key]: value })
+    return { before, value, undo: () => db.transaction('rw', db.dayLogs, () => putDay(date, { [key]: before })) }
+  })
+
+export const setDayFlag = (date: string, key: 'am' | 'pm' | 'fast', on: boolean) => db.transaction('rw', db.dayLogs, () => putDay(date, { [key]: on }))
+
+/** Jour allégé (maladie, voyage) : limité par mois. Renvoie false si la limite est atteinte. */
+export const setLightDay = (date: string, light: boolean) =>
+  db.transaction('rw', db.dayLogs, async () => {
+    const month = date.slice(0, 7)
+    const used = await db.dayLogs.where('date').between(`${month}-01`, `${month}-31`, true, true).filter((d) => !!d.light && d.date !== date).count()
+    if (light && used >= LIGHT_DAYS_PER_MONTH) return false
+    await putDay(date, { light })
+    return true
   })
 
 const objectiveLog = (date: string, objectiveId: number) => db.objectiveLogs.where({ date, objectiveId }).first()
@@ -88,13 +138,6 @@ export const saveObjective = ({ id, ...fields }: ObjectiveInput) =>
     if (log?.count !== undefined && fields.target) await db.objectiveLogs.put({ ...log, done: log.count >= fields.target })
   })
 
-/** Ne plus montrer une proposition jusqu'à la date donnée incluse. */
-export const dismissProposal = (id: string, until: string) =>
-  db.transaction('rw', db.settings, async () => {
-    const others = ((await getSettings()).dismissed ?? []).filter((d) => d.id !== id && d.until >= localDate())
-    await saveSettings({ dismissed: [...others, { id, until }] })
-  })
-
 export async function toggleFavorite(hadithId: string): Promise<() => Promise<unknown>> {
   await db.transaction('rw', db.settings, async () => {
     const list = (await getSettings()).favorites ?? []
@@ -127,15 +170,8 @@ export async function deleteIncident(id: number) {
   return () => (before ? db.incidents.put(before) : undefined)
 }
 
-/** Note et intention partagent la ligne du jour ; vide = pas de ligne, la journée redevient « vide ». */
 export const saveDayText = (date: string, patch: { note?: string; intention?: string }) =>
-  db.transaction('rw', db.dayLogs, async () => {
-    const row = { ...(await db.dayLogs.get(date)), ...patch, date }
-    // Une ligne fictive réécrite par l'utilisateur devient réelle.
-    delete row.isDemo
-    if (row.note?.trim() || row.intention?.trim()) await db.dayLogs.put(row)
-    else await db.dayLogs.delete(date)
-  })
+  db.transaction('rw', db.dayLogs, () => putDay(date, patch))
 
 export const addUrgeWin = (date = localDate(), time = localTime()) => add('urgeWins', { date, time })
 export const deleteUrgeWin = (id: number) => db.urgeWins.delete(id)
