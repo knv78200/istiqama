@@ -6,7 +6,7 @@ import { Calendar } from './Calendar.tsx'
 const Stats = lazy(() => import('./Stats.tsx'))
 
 export function Progress({ settings }: { settings: Settings }) {
-  const stats = location.hash.endsWith('/stats')
+  const stats = location.hash.endsWith('stats')
   return (
     <div className="flex flex-col gap-3">
       <nav aria-label="Vue des progrès" className="grid grid-cols-2 gap-1 rounded-2xl bg-surface2 p-1">

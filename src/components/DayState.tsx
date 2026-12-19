@@ -11,7 +11,8 @@ import { Help } from './Help.tsx'
 /** Où en est la journée : ce qui manque pour la tenir, puis pour la réussir. */
 export function DayState({ date }: { date: string }) {
   const data = usePlan(date)
-  if (!data) return null
+  // Les jours d’avant le plan gardent l’ancienne règle : rien à réclamer.
+  if (!data || date < (data.snapshot.planStart ?? '')) return null
   const { day, snapshot, plan } = data
   const log = day.dayLogs[0]
   const { levels, phase } = plan.at(date)

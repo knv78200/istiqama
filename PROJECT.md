@@ -1,37 +1,28 @@
-# Istiqama — projet (version 2.0)
+# Istiqama — projet (version 3.0)
 
 ## Architecture
-React + TypeScript + Vite, Tailwind CSS 4 (tokens dans `src/index.css`), Lucide, Dexie, adhan, Recharts (chargé avec Stats), vite-plugin-pwa (hors-ligne). Polices Lora et Plus Jakarta Sans embarquées (@fontsource).
+React + TypeScript + Vite, Tailwind CSS 4 (tokens clair et sombre dans `src/index.css`, police du téléphone), Lucide, Dexie, adhan, Recharts (chargé avec Stats), vite-plugin-pwa (hors-ligne).
 
 ```
 src/
-  App.tsx          coquille, onglets (#hash), verrouillage
-  components/      BottomNav, PinPad, PatternBackdrop, Sheet (<dialog>)
-                   NextPrayer, Prayers, Objectives, IncidentSheet, SursautSheet, BackupBanner
-                   PrayerSettings, ObjectiveSettings, AdvancedSettings
-                   DaySheet, IncidentForm (saisie et édition d’un écart)
-                   RankCard, RankShowcase, Ornament, Proposals
-                   HadithCard, DailyHadith, Reminder
-                   ReminderExport, GithubSync, Guide
-                   Toaster, DayClose, ObjectiveForm, Preferences, AppStatus, Summary, Switch
-  pages/           Today, Calendar, Hadiths, Stats, Profil, LockScreen
-  engine/          prayers (adhan, hors-ligne), dayStatus (état d’un jour, résumé),
-                   progression (XP, rangs, boucliers), adaptive (propositions),
-                   analytics, weeklyReport, tests
-  db/              schema (source unique), db, actions (écritures), snapshot (lecture par plage), progress (rang mémorisé), demo, validate, backup, storage.test
-  lib/             date, clock, haptics, toast, hijri, groups, pin, labels, hadiths, ics, github,
-                   crypto (+ test), csv, pwa, download
-  utils/           formatFr (pluriels, nombres, pourcentages)
-  types/           hadith (schéma strict)
-  data/            hadiths.json
-scripts/           validate-hadiths, import-hadiths, clean-hadiths, classement, report, icones (icône)
+  App.tsx          coquille, onglets (#hash), bouton d’urgence, verrouillage
+  components/      NextPrayer, Prayers, DayGoals, DayState, FastCard, Quote, Help, DhikrList
+                   Urgence, Tawba, Breathing, IncidentSheet, IncidentForm, Protection, Onboarding
+                   Objectives, ObjectiveForm, DaySheet, RankCard, GithubSync, ReminderExport, Guide…
+  pages/           Today, Plan, Progress (Calendar + Stats), Hadiths, Profil, LockScreen
+  engine/          prayers (mosquée ou calcul), plan (phases et paliers), dayStatus, progression,
+                   adaptive (reprise douce), analytics, weeklyReport, tests
+  db/              schema (source unique), db, actions, snapshot, usePlan, rappel (import), backup…
+  lib/             date, daily (texte du jour, coucher), rappel (lecture de l’export), ics, hijri…
+  data/            hadiths.json, content.ts (textes repris de « rappel »), horaires.json (mosquée)
+scripts/           validate-hadiths, import-hadiths, clean-hadiths, horaires, icones…
 ```
 
 ## Schéma (base `istiqama`, version 1 ; détail dans `src/db/schema.ts`)
 | Table | Clé | Champs |
 |---|---|---|
-| settings | id = "app" | discreet, pinHash?, pinSalt?, lastBackupAt?, prayer? (method, latitude, longitude, place, adjustments), prayersRequired?, dismissed? (propositions ignorées), favorites? (ids de hadiths), reminders? (minutes avant, par prière) |
-| dayLogs | date "YYYY-MM-DD" | note? (`status` hérité, plus écrit) |
+| settings | id = "app" | discreet, pinHash?, pinSalt?, lastBackupAt?, prayer?, favorites?, reminders?, extraReminders?, planStart?, phaseFloor?, riskTime?, bedtime?, bedtimeGoal?, protection?, welcomed?… |
+| dayLogs | date "YYYY-MM-DD" | note?, coran?, istighfar?, salawat?, rawatib?, tasbih?, am?, pm?, fast?, light? (`status` hérité, plus écrit) |
 | prayerLogs | [date+prayer] | status : mosquee / maison / retard / manquee (non renseignée = pas de ligne) |
 | objectives | ++id | title, group : socle / progressif / bouclier, target? (compteur), targetSince?, until? (durée limitée), active, createdOn |
 | objectiveLogs | [date+objectiveId] | done, count? |
@@ -49,12 +40,12 @@ Les saisies quotidiennes (dayLogs à urgeWins) ont un champ `isDemo?`.
 - Date du jour = fuseau de l'appareil (Europe/Paris en France). Horodatages en heure locale.
 - Deux catégories, « Regard / images » et « Acte » (« Écart A » et « Écart B » en mode discret), renommables dans Profil.
 - PIN : SHA-256 salé. Verrou d'écran seulement, pas de chiffrement. Reverrouillage au lancement, puis selon le réglage (30 s par défaut).
-- Sauvegarde : `{ app, schemaVersion: 7, exportedAt, data }` (les fichiers v1 à v6 restent lisibles), chiffrement facultatif (AES-GCM 256, PBKDF2-SHA-256). Le PIN n'est jamais exporté ; l'import garde le PIN et la date de dernier export de l'appareil.
+- Sauvegarde : `{ app, schemaVersion: 8, exportedAt, data }` (les fichiers v1 à v7 restent lisibles), chiffrement facultatif (AES-GCM 256, PBKDF2-SHA-256). Le PIN n'est jamais exporté ; l'import garde le PIN et la date de dernier export de l'appareil.
 - Import : validation complète, confirmation, puis remplacement en une seule transaction.
-- Horaires : UOIF 12°/12° par défaut, MWL au choix, Mantes-la-Jolie, ajustements de ±60 min, latitude limitée à ±65°. Affichés dans le fuseau de l'appareil. Pas de géocodage : le nom du lieu est un simple libellé.
+- Horaires : calendrier de la mosquée Othmane (Mantes-la-Jolie) avec iqama et Jumua à 14:00, repris de Mawaqit ; calcul UOIF ou MWL au choix. Pas de mise à jour automatique : Mawaqit chiffre ses données contre la lecture automatisée. Remplacer le calendrier : `node scripts/horaires.mjs fichier.json [année]`.
 - Un objectif n'est jamais supprimé, seulement masqué (l'historique reste lisible). Trois objectifs sont créés si la table est vide.
 - Écart daté de la veille si l'heure saisie est dans le futur. 
-- Statut du jour **déduit, jamais stocké** (`getDayStatus(date, snapshot)`, à réutiliser dans Stats) : `ecart` si un incident ; `vide` sans aucune saisie (prière, objectif coché ou compté, envie surmontée, note) ; `reussie` si au moins `prayersRequired` prières non manquées (5 par défaut) et tous les « Socles » visibles créés à cette date sont validés ; sinon `partielle`. Changer les objectifs ou le seuil recalcule le passé.
+- Statut du jour **déduit, jamais stocké** : `ecart` si un incident ; `vide` sans saisie ; depuis `planStart`, `reussie` (« Tenue ») = 5 prières à l'heure, 2 pages, adhkar du matin et du soir, socles personnels ; sinon `partielle`. Les jours d'avant gardent l'ancienne règle.
 - La journée change à minuit (clé de date locale) ; pas de clôture manuelle, les jours passés restent modifiables.
 - Démo : 21 jours avant aujourd'hui, seulement sur les dates sans saisie. La purge retire les lignes `isDemo` ; une ligne fictive réécrite par l'utilisateur devient réelle. La démo ne déclenche pas le bandeau de sauvegarde.
 - Bandeau de sauvegarde : dès qu'il y a une saisie et aucun export depuis plus de 7 jours (ou jamais).
@@ -62,15 +53,18 @@ Les saisies quotidiennes (dayLogs à urgeWins) ont un champ `isDemo?`.
 
 ## Progression (constantes dans `engine/progression.ts`)
 - XP **recalculée** depuis tout l'historique ; rang = plus haut jamais atteint sur les données réelles (la démo n'est pas mémorisée). Seuil du rang n : 500 × (n − 1)².
-- Barème : mosquée 30, maison 20, retard 10 ; socle 20, progressif 10, bouclier 15, compteur 5 + 5 par centaine ; envie surmontée 50 (3 par jour) ; Repentir 15 ; journée réussie +40.
+- Barème : mosquée 30, maison 20, retard 10 ; socle 20, palier 10, bouclier 15, adhkar 10, jeûne 15, compteur 5 + 5 par centaine ; envie surmontée 50 (3 par jour) ; Repentir 15 ; journée tenue +40, réussie +20 de plus.
 - Bouclier : 1 tous les 7 jours propres terminés (max 2). Un écart en consomme un ; sans bouclier, le multiplicateur (+0,1 par semaine propre, max x1,5) revient à x1. Jour d'écart plafonné à 80 XP. Une journée vide ne compte ni ne casse.
 
-## Propositions (`engine/adaptive.ts`, 14 jours, sans réseau)
-- Istighfar 100 / 300 / 500 / 1000 : 5 derniers jours renseignés depuis le dernier changement ; ≥ 4 réussis monte, ≤ 2 descend.
-- Mosquée : Dhor, Asr, Maghrib d'abord, à partir de 3 fois « maison » ; objectif valable le jour même.
-- Prévention : déclencheur répété (≥ 2), avec créneau si ≥ 2 écarts dans la même tranche ; sinon créneau seul. Crée un bouclier permanent.
-- Reprise douce (lendemain d'écart, 48 h si non réussie, ou 2 partielles) : cibles progressives abaissées d'un palier ; seule la prévention est proposée.
-- Accepter ou ignorer masque la proposition 7 jours (mosquée : 1 jour).
+## Plan (`engine/plan.ts`)
+Seuils propres à l'application, pas des obligations religieuses.
+- Phases (mosquée) : Fajr + Icha, puis + Maghrib, puis les cinq. Passage après 20 jours réussis sur les 30 derniers ; une phase acquise ne se perd pas.
+- Paliers (départ, pas, maximum) : Coran 2, +1, 20 pages ; Istighfar 100, +50, 500 ; Prière sur le Prophète ﷺ 10, +10, 100 ; Rawatib 2, +2, 12 rak'at.
+- Chaque semaine : objectif atteint ≥ 5 jours sur 7, il monte (2 montées au plus par semaine) ; ≤ 2 jours, il redescend.
+- Journée « réussie » (dorée) : tenue, tous les paliers, prières de la phase à la mosquée.
+- Jour allégé (4 par mois au plus) : seul le minimum compte, les paliers ne baissent pas.
+- Tout est rejoué depuis l'historique à partir de `planStart` : corriger un jour passé recalcule la suite.
+- Reprise douce (`engine/adaptive.ts`) : cibles des objectifs personnels abaissées après un écart. Les propositions de la v2 ont été retirées.
 
 ## Hadiths
 
@@ -115,7 +109,7 @@ Dès qu'un texte vérifié existe, le hadith du jour et le rappel n'utilisent pl
 ## Stats, rappels, sync
 - Stats : « sans écart » = part des jours renseignés ; les jours vides ne comptent pas. Séries calculées sur tout l'historique. Comparaisons d'habitudes hors jour en cours, signalées sous 7 jours par groupe.
 - Bilan Markdown : ni note, ni titre d'objectif, ni lieu, catégories nommées A / B.
-- `.ics` : 7 ou 30 jours, heures locales flottantes (seul `DTSTAMP` est en UTC, imposé par la norme). Par défaut Fajr, Dhor, Icha à 10 min.
+- `.ics` : 7 ou 30 jours, heures locales flottantes (seul `DTSTAMP` est en UTC, imposé par la norme). Prières choisies, plus adhkar, heure à risque et coucher, aux titres neutres.
 - GitHub : manuel, config dans `localStorage` (jamais dans les sauvegardes), envoi refusé si le dépôt n'est pas privé, données chiffrées seulement si la case est cochée.
 - CSP (build seulement) : aucune connexion hors de l'application et d'`api.github.com`.
 
@@ -130,13 +124,15 @@ Passage en privé (exporter les données avant : la nouvelle adresse a son propr
 
 ## Reste à faire / limites
 - Hadiths repris de www.hadithdujour.com, non recoupés avec les recueils ; reproduction admise si non commerciale, sans modification et avec la source.
-- Objectifs surérogatoires : activables dans Préférences.
+- Duha et Witr : activables dans Préférences (les Rawatib sont devenus un palier).
 - Non testé sur un vrai téléphone : installation, vibration, téléchargements (.json, .ics) en mode installé iOS, presse-papiers.
 - Sync GitHub testée avec une API simulée, jamais avec un vrai dépôt.
-- Une proposition acceptée pendant une démo modifie de vrais objectifs (la purge ne les annule pas).
+- Import de l’historique « rappel » : testé sur un fichier d’exemple, pas sur un vrai export.
+- Horaires figés sur le calendrier 2026 de la mosquée : à vérifier début 2027.
 - `npm audit` : alertes modérées dans les outils de build, absentes de l'application livrée.
 
 ## Journal
+- 2026-12-19 — **Version 3.0**, inspirée de « rappel » : horaires de la mosquée, plan en 3 phases et paliers, jour allégé, style clair/sombre, onglets Mon plan et Progrès, protection du téléphone, parcours d’urgence et repentir, jeûne, import « rappel », rappels agenda.
 - 2026-12-19 — **Version 2.0** (lot 6) : accordéons résumés, catégories renommables, verrouillage réglable, export chiffré et CSV, test de connexion GitHub, préférences, état de l’application, `VITE_BASE_PATH`, nouvelle icône.
 - v2 lot 5 : Stats par prière, habitudes, top déclencheurs, fenêtres sensibles détaillées, comparaison à la période précédente. Créneau Midi : 12–14 h.
 - v2 lot 4 : corpus nettoyé (`node scripts/clean-hadiths.mjs`, idempotent, classement dans `scripts/classement.mjs`) : 51 hadiths, 14 d’étiquette/fiqh masqués par défaut. 3 entrées retirées, attribuées à tort à Bukhari (Bayhaqi, Al-Adab al-Mufrad, Tarikh).

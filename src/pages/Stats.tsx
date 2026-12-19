@@ -74,7 +74,7 @@ export default function Stats({ settings }: { settings: Settings }) {
                 <YAxis allowDecimals={false} {...axis} />
                 <Tooltip {...tooltip} />
                 <Legend {...legend} />
-                <Bar isAnimationActive={false} stackId="j" dataKey="reussie" name="Réussies" fill="var(--color-emerald)" />
+                <Bar isAnimationActive={false} stackId="j" dataKey="reussie" name="Tenues" fill="var(--color-emerald)" />
                 <Bar isAnimationActive={false} stackId="j" dataKey="partielle" name="Partielles" fill="var(--color-partielle)" />
                 <Bar isAnimationActive={false} stackId="j" dataKey="ecart" name="Écarts" fill="var(--color-ecart)" />
               </BarChart>

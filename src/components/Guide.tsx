@@ -38,6 +38,17 @@ export function Guide() {
             seul dépôt, avec la permission « Contents : Read and write ».
           </p>
         </Chapter>
+        <Chapter title="Horaires de la mosquée">
+          <p>Les heures de la mosquée Othmane sont le calendrier annuel de Mawaqit, rangé dans l’application : il n’est pas mis à jour tout seul.</p>
+          <p>
+            Si la mosquée change ses horaires, sur l’ordinateur qui contient le code : <code>node scripts/horaires.mjs fichier.json</code>, puis
+            redéployez.
+          </p>
+        </Chapter>
+        <Chapter title="Reprendre l’historique de « rappel »">
+          <p>Dans « rappel », touchez « Exporter ». Puis ici, rubrique sauvegarde du profil : « Ajouter l’historique de « rappel » ».</p>
+          <p>Rien de ce que vous avez déjà saisi n’est écrasé.</p>
+        </Chapter>
         <Chapter title="Importer de vrais hadiths">
           <p>Sur l’ordinateur qui contient le code, avec un fichier JSON tiré d’un recueil français vérifié :</p>
           <ol>
@@ -63,12 +74,11 @@ export function Guide() {
               Prière à la mosquée {XP.prayer.mosquee}, maison {XP.prayer.maison}, retard {XP.prayer.retard}.
             </li>
             <li>
-              Socle {XP.socle}, progressif {XP.progressif}, bouclier {XP.bouclier}, envie surmontée {XP.urgeWin}, repentir {XP.repentance}, journée
-              réussie +{XP.greenDay}.
+              Socle {XP.socle}, palier {XP.progressif}, bouclier {XP.bouclier}, adhkar {XP.adhkar}, jeûne {XP.fast}, envie surmontée {XP.urgeWin}, repentir{' '}
+              {XP.repentance}, journée tenue +{XP.greenDay}, journée réussie +{XP.goldDay} de plus.
             </li>
             <li>Jour d’écart : {XP.incidentDayCap} XP au plus. Le rang acquis ne redescend jamais.</li>
             <li>Un bouclier tous les 7 jours sans écart (2 au plus). Le dixième rang demande {rankThreshold(10)} XP.</li>
-            <li>Les propositions portent sur les 14 derniers jours et ne s’appliquent que si vous les acceptez.</li>
           </ul>
         </Chapter>
         <Chapter title="Passer à un dépôt privé">

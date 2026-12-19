@@ -49,6 +49,8 @@ export const ensureDefaultObjectives = () =>
 async function startPlan() {
   const today = localDate()
   for (const o of await db.objectives.toArray()) {
+    // Les Rawatib ont désormais leur palier : l’ancienne case ferait doublon.
+    if (o.active && o.title === 'Rawatib') await db.objectives.update(o.id, { active: false })
     const key = o.unit === 'page' && o.title === 'Lecture du Coran' ? 'coran' : o.target && o.title === 'Istighfar' ? 'istighfar' : undefined
     if (!key || !o.active) continue
     await db.objectives.update(o.id, { active: false })

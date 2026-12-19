@@ -7,7 +7,7 @@ import { Switch } from './Switch.tsx'
 
 const field = 'min-h-11 w-44 rounded-xl border border-line bg-surface2 px-3'
 const SIZES = ['Normal', 'Grand', 'Très grand']
-const EXTRA = ['Rawatib', 'Duha', 'Witr']
+const EXTRA = ['Duha', 'Witr']
 
 export function Preferences({ settings }: { settings: Settings }) {
   const objectives = useLiveQuery(() => db.objectives.toArray())
