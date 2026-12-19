@@ -5,7 +5,6 @@ import { Toaster } from './components/Toaster.tsx'
 import { setHaptics } from './lib/haptics.ts'
 import { setCategoryNames } from './lib/labels.ts'
 import { BottomNav, TABS, type TabId } from './components/BottomNav.tsx'
-import { PatternBackdrop } from './components/PatternBackdrop.tsx'
 import { useSettings } from './db/db.ts'
 import { Calendar } from './pages/Calendar.tsx'
 import { Hadiths } from './pages/Hadiths.tsx'
@@ -73,7 +72,6 @@ export function App() {
 
   return (
     <>
-      <PatternBackdrop />
       {showLock && <LockScreen settings={settings} onUnlock={() => setLocked(false)} />}
       {/* Masqué plutôt que démonté : un import en cours survit au verrouillage. */}
       <div hidden={showLock}>

@@ -15,7 +15,7 @@ const STATUSES: [PrayerStatus, string, string, string][] = [
   ['mosquee', 'Mosquée', 'bg-reussie text-bg', 'À la mosquée'],
   ['maison', 'Maison', 'bg-reussie text-bg', 'Maison, à l’heure'],
   ['retard', 'Retard', 'bg-partielle text-bg', 'En retard'],
-  ['manquee', 'Manquée', 'bg-ecart text-ink', 'Manquée'],
+  ['manquee', 'Manquée', 'bg-ecart text-white', 'Manquée'],
 ]
 
 export function Prayers({ date, prefs }: { date: string; prefs: PrayerPrefs }) {

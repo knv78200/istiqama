@@ -14,8 +14,8 @@ import { useClock } from '../lib/clock.ts'
 import { localDate } from '../lib/date.ts'
 import { label } from '../lib/labels.ts'
 
-const axis = { stroke: '#94A8A0', fontSize: 11, tickLine: false }
-const tooltip = { contentStyle: { background: '#162924', border: '1px solid rgba(201,168,76,0.18)', borderRadius: 12 }, cursor: { fill: '#24342F' } }
+const axis = { stroke: 'var(--color-muted)', fontSize: 11, tickLine: false }
+const tooltip = { contentStyle: { background: 'var(--color-surface2)', border: '1px solid rgba(201,168,76,0.18)', borderRadius: 12 }, cursor: { fill: 'var(--color-vide)' } }
 // Légende en texte clair : les couleurs sombres restent sur les pastilles.
 const legend = { wrapperStyle: { fontSize: 12 }, formatter: (name: string) => <span className="text-muted">{name}</span> }
 const delta = (now?: number, before?: number) =>
@@ -69,14 +69,14 @@ export default function Stats({ settings }: { settings: Settings }) {
           <Panel title="Évolution des journées">
             <ResponsiveContainer width="100%" height={200}>
               <BarChart data={a.series} margin={{ left: -28, right: 14 }}>
-                <CartesianGrid stroke="#24342F" vertical={false} />
+                <CartesianGrid stroke="var(--color-vide)" vertical={false} />
                 <XAxis dataKey="label" {...axis} minTickGap={8} />
                 <YAxis allowDecimals={false} {...axis} />
                 <Tooltip {...tooltip} />
                 <Legend {...legend} />
-                <Bar isAnimationActive={false} stackId="j" dataKey="reussie" name="Réussies" fill="#28A679" />
-                <Bar isAnimationActive={false} stackId="j" dataKey="partielle" name="Partielles" fill="#D4A13E" />
-                <Bar isAnimationActive={false} stackId="j" dataKey="ecart" name="Écarts" fill="#9E4747" />
+                <Bar isAnimationActive={false} stackId="j" dataKey="reussie" name="Réussies" fill="var(--color-emerald)" />
+                <Bar isAnimationActive={false} stackId="j" dataKey="partielle" name="Partielles" fill="var(--color-partielle)" />
+                <Bar isAnimationActive={false} stackId="j" dataKey="ecart" name="Écarts" fill="var(--color-ecart)" />
               </BarChart>
             </ResponsiveContainer>
           </Panel>
@@ -84,13 +84,13 @@ export default function Stats({ settings }: { settings: Settings }) {
           <Panel title="Mosquée et maison">
             <ResponsiveContainer width="100%" height={180}>
               <LineChart data={a.series} margin={{ left: -28, right: 14 }}>
-                <CartesianGrid stroke="#24342F" vertical={false} />
+                <CartesianGrid stroke="var(--color-vide)" vertical={false} />
                 <XAxis dataKey="label" {...axis} minTickGap={8} />
                 <YAxis allowDecimals={false} {...axis} />
                 <Tooltip {...tooltip} />
                 <Legend {...legend} />
-                <Line isAnimationActive={false} dataKey="mosquee" name="Mosquée" stroke="#C9A84C" strokeWidth={2} dot={false} />
-                <Line isAnimationActive={false} dataKey="maison" name="Maison" stroke="#28A679" strokeWidth={2} strokeDasharray="4 3" dot={false} />
+                <Line isAnimationActive={false} dataKey="mosquee" name="Mosquée" stroke="var(--color-gold2)" strokeWidth={2} dot={false} />
+                <Line isAnimationActive={false} dataKey="maison" name="Maison" stroke="var(--color-emerald)" strokeWidth={2} strokeDasharray="4 3" dot={false} />
               </LineChart>
             </ResponsiveContainer>
           </Panel>
@@ -108,10 +108,10 @@ export default function Stats({ settings }: { settings: Settings }) {
                 <YAxis type="category" dataKey="name" width={62} {...axis} />
                 <Tooltip {...tooltip} />
                 <Legend {...legend} />
-                <Bar isAnimationActive={false} stackId="p" dataKey="mosquee" name="Mosquée" fill="#C9A84C" />
-                <Bar isAnimationActive={false} stackId="p" dataKey="maison" name="Maison" fill="#28A679" />
-                <Bar isAnimationActive={false} stackId="p" dataKey="retard" name="Retard" fill="#D4A13E" />
-                <Bar isAnimationActive={false} stackId="p" dataKey="manquee" name="Manquée" fill="#9E4747" />
+                <Bar isAnimationActive={false} stackId="p" dataKey="mosquee" name="Mosquée" fill="var(--color-gold2)" />
+                <Bar isAnimationActive={false} stackId="p" dataKey="maison" name="Maison" fill="var(--color-emerald)" />
+                <Bar isAnimationActive={false} stackId="p" dataKey="retard" name="Retard" fill="var(--color-partielle)" />
+                <Bar isAnimationActive={false} stackId="p" dataKey="manquee" name="Manquée" fill="var(--color-ecart)" />
                 <Bar isAnimationActive={false} stackId="p" dataKey="qada" name="Qada" fill="#6B8E9E" />
               </BarChart>
             </ResponsiveContainer>

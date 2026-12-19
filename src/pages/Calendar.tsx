@@ -13,7 +13,7 @@ import { percent, pluralize } from '../utils/formatFr.ts'
 const STYLES: Record<DayStatus, [string, string]> = {
   reussie: ['Réussie', 'bg-reussie text-bg'],
   partielle: ['Partielle', 'bg-partielle text-bg'],
-  ecart: ['Écart', 'bg-ecart text-ink'],
+  ecart: ['Écart', 'bg-ecart text-white'],
   vide: ['Non renseigné', 'bg-vide text-muted'],
 }
 const VIEWS = [
@@ -32,7 +32,7 @@ function paint(view: View, day: Snapshot, status: DayStatus): { style: string; o
   if (view === 'global' || status === 'vide') return { style: STYLES[status][1], text: STYLES[status][0] }
   if (view === 'ecarts') {
     const n = day.incidents.length
-    return n ? { style: 'bg-ecart text-ink', text: pluralize(n, 'écart', 'écarts') } : { style: 'bg-surface2 text-ink', text: 'aucun écart' }
+    return n ? { style: 'bg-ecart text-white', text: pluralize(n, 'écart', 'écarts') } : { style: 'bg-surface2 text-ink', text: 'aucun écart' }
   }
   const n = view === 'mosquee' ? mosqueCount(day) : doneCount(day)
   const max = view === 'mosquee' ? 5 : Math.max(1, day.objectives.filter((o) => o.active).length)

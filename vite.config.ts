@@ -38,8 +38,8 @@ export default defineConfig({
         display: 'standalone',
         start_url: base,
         scope: base,
-        theme_color: '#0B1412',
-        background_color: '#0B1412',
+        theme_color: '#0f3b31',
+        background_color: '#0f3b31',
         icons: [
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
           { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
@@ -47,9 +47,8 @@ export default defineConfig({
           { src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' },
         ],
       },
-      // Seuls les sous-ensembles latins des polices sont utiles en français.
       // Les recueils sont embarqués dans le JS : relever la limite pour qu'ils restent disponibles hors-ligne.
-      workbox: { globPatterns: ['**/*.{js,css,html,svg,png}', '**/*latin*.woff2'], maximumFileSizeToCacheInBytes: 20 * 1024 * 1024 },
+      workbox: { globPatterns: ['**/*.{js,css,html,svg,png}'], maximumFileSizeToCacheInBytes: 20 * 1024 * 1024 },
     }),
   ],
 })
