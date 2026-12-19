@@ -1,10 +1,11 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Pencil, Trash2 } from 'lucide-react'
 import { useState } from 'react'
-import { deleteIncident, saveNote, updateIncident } from '../db/actions.ts'
+import { addIncident, deleteIncident, saveNote, updateIncident } from '../db/actions.ts'
 import type { Settings } from '../db/schema.ts'
 import { loadSnapshot } from '../db/snapshot.ts'
 import { DEFAULT_PREFS } from '../engine/prayers.ts'
+import { localDate, localTime } from '../lib/date.ts'
 import { label } from '../lib/labels.ts'
 import { IncidentForm, TRIGGER_NAMES } from './IncidentForm.tsx'
 import { Objectives } from './Objectives.tsx'
@@ -15,6 +16,7 @@ import { Sheet } from './Sheet.tsx'
 export function DaySheet({ date, settings, onClose }: { date: string; settings: Settings; onClose: () => void }) {
   const day = useLiveQuery(() => loadSnapshot(date, date), [date])
   const [editing, setEditing] = useState<number>()
+  const [adding, setAdding] = useState(false)
   const title = new Date(`${date}T12:00`).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })
 
   const istighfar = day?.objectiveLogs.reduce(
@@ -64,6 +66,24 @@ export function DaySheet({ date, settings, onClose }: { date: string; settings: 
                 )}
               </div>
             ))}
+            {date <= localDate() && (
+              <button type="button" className="btn" aria-expanded={adding} onClick={() => setAdding(!adding)}>
+                {adding ? 'Annuler l’ajout' : 'Ajouter un écart'}
+              </button>
+            )}
+            {adding && (
+              <div className="card flex flex-col gap-3 p-3">
+                <IncidentForm
+                  discreet={settings.discreet}
+                  initial={{ time: '', triggers: [] }}
+                  onSave={async (time, category, triggers) => {
+                    if (date === localDate() && time > localTime()) return alert('Cette heure n’est pas encore passée.')
+                    await addIncident(date, time, category, triggers)
+                    setAdding(false)
+                  }}
+                />
+              </div>
+            )}
           </section>
 
           <section className="flex flex-col gap-1">

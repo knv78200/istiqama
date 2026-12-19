@@ -35,9 +35,28 @@
 }
 
 @utility card {
-  @apply rounded-2xl border border-line bg-surface1 p-4;
+  @apply rounded-2xl border border-line bg-linear-to-b from-surface2 to-surface1 p-4 shadow-md shadow-black/20;
 }
 
 @utility btn {
-  @apply flex min-h-11 items-center justify-center gap-2 rounded-xl border border-line bg-surface2 px-4 font-medium;
+  @apply flex min-h-11 items-center justify-center gap-2 rounded-xl border border-line bg-surface2 px-4 font-medium transition active:scale-[0.97];
+}
+
+/* Apparition discrète à chaque changement d'onglet. */
+@media (prefers-reduced-motion: no-preference) {
+  .page {
+    animation: page 0.25s ease-out;
+  }
+}
+@keyframes page {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+nav [aria-current] svg {
+  box-sizing: content-box;
+  border-radius: 999px;
+  background: rgb(40 166 121 / 0.18);
+  padding: 2px 12px;
 }

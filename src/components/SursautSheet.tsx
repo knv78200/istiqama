@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { addUrgeWin } from '../db/actions.ts'
 import { clockText, nowSeconds, useClock } from '../lib/clock.ts'
 import { buzz } from '../lib/haptics.ts'
+import { Breathing } from './Breathing.tsx'
 import { Reminder } from './Reminder.tsx'
 import { Sheet } from './Sheet.tsx'
 
@@ -12,6 +13,7 @@ export function SursautSheet({ onClose }: { onClose: () => void }) {
   const [end, setEnd] = useState<number>()
   const [done, setDone] = useState<string[]>([])
   const [state, setState] = useState<'open' | 'saving' | 'won'>('open')
+  const [breathing, setBreathing] = useState(true)
   const now = useClock(nowSeconds)
   const left = end === undefined ? undefined : Math.max(0, end - Math.max(now, nowSeconds()))
   const over = left === 0
@@ -27,6 +29,13 @@ export function SursautSheet({ onClose }: { onClose: () => void }) {
         <button type="button" className="btn min-h-14 bg-emerald text-bg" onClick={onClose}>
           Revenir à ma journée
         </button>
+      </Sheet>
+    )
+
+  if (breathing)
+    return (
+      <Sheet title="Sursaut" full onClose={onClose}>
+        <Breathing onDone={() => setBreathing(false)} />
       </Sheet>
     )
 

@@ -49,7 +49,8 @@ export function App() {
       {/* Masqué plutôt que démonté : un import en cours survit au verrouillage. */}
       <div hidden={showLock}>
         <main className="mx-auto max-w-md px-4 pt-[calc(env(safe-area-inset-top)+1.5rem)] pb-[calc(env(safe-area-inset-bottom)+5.5rem)]">
-          <h1 className="mb-4 text-2xl">{TABS.find((t) => t.id === tab)!.label}</h1>
+          <div key={tab} className="page">
+          <h1 className="mb-4 text-3xl">{TABS.find((t) => t.id === tab)!.label}</h1>
           {tab === 'aujourdhui' ? (
             <Today settings={settings} />
           ) : tab === 'calendrier' ? (
@@ -63,6 +64,7 @@ export function App() {
               <Stats settings={settings} />
             </Suspense>
           )}
+          </div>
         </main>
         <BottomNav active={tab} />
       </div>

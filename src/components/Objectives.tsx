@@ -25,11 +25,15 @@ export function Objectives({ date, history }: { date: string; history?: boolean 
           (o) => o.group === group && ((o.active && isLive(o, date)) || (history && logs.some((l) => l.objectiveId === o.id))),
         )
         if (!items.length) return null
+        // Un groupe terminé se replie, sauf dans la fiche d'un jour passé.
+        const complete = !history && items.every((o) => logs.find((l) => l.objectiveId === o.id)?.done)
         return (
-          <section key={group} aria-labelledby={`titre-${group}`} className="flex flex-col gap-2">
-            <h2 id={`titre-${group}`} className="text-lg">
-              {GROUP_NAMES[group]}
-            </h2>
+          <details key={`${group}-${complete}`} open={!complete} className="group">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between font-serif text-lg">
+              <h2>{GROUP_NAMES[group]}</h2>
+              <span className={`font-sans text-sm ${complete ? 'text-emerald' : 'text-muted'}`}>{complete ? '✓ Terminé' : ''}</span>
+            </summary>
+            <div className="flex flex-col gap-2">
             {items.map((o) => {
               const log = logs.find((l) => l.objectiveId === o.id)
               return o.target ? (
@@ -50,7 +54,8 @@ export function Objectives({ date, history }: { date: string; history?: boolean 
                 </button>
               )
             })}
-          </section>
+            </div>
+          </details>
         )
       })}
     </>
