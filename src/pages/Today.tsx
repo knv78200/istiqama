@@ -11,6 +11,7 @@ import { IncidentSheet } from '../components/IncidentSheet.tsx'
 import { NextPrayer } from '../components/NextPrayer.tsx'
 import { Objectives } from '../components/Objectives.tsx'
 import { Prayers } from '../components/Prayers.tsx'
+import { Quote } from '../components/Quote.tsx'
 import { RankCard } from '../components/RankCard.tsx'
 import { markRepented } from '../db/actions.ts'
 import { db } from '../db/db.ts'
@@ -51,10 +52,7 @@ export function Today({ settings }: { settings: Settings }) {
       </header>
       <BackupBanner lastBackupAt={settings.lastBackupAt} />
       <NextPrayer prefs={prefs} hijriOffset={settings.hijriOffset} targets={targets} />
-      <figure className="card">
-        <blockquote className="leading-relaxed">« {quote.t} »</blockquote>
-        <figcaption className="mt-2 text-sm text-muted">{quote.r}</figcaption>
-      </figure>
+      <Quote q={quote} />
       {risen.length > 0 && (
         <p className="rounded-[20px] border border-gold px-4 py-3 text-sm text-gold">
           Nouveau palier cette semaine : {listFr(risen.map((k) => `${IMPOSED[k].label} ${number(data!.plan.levels[k])}`))}.

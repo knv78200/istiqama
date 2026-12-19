@@ -173,7 +173,7 @@ export async function deleteIncident(id: number) {
 export const saveDayText = (date: string, patch: { note?: string; intention?: string }) =>
   db.transaction('rw', db.dayLogs, () => putDay(date, patch))
 
-export const addUrgeWin = (date = localDate(), time = localTime()) => add('urgeWins', { date, time })
+export const addUrgeWin = (date = localDate(), time = localTime(), note?: string) => add('urgeWins', { date, time, ...(note && { note }) })
 export const deleteUrgeWin = (id: number) => db.urgeWins.delete(id)
 
 /** Des objectifs seuls ne comptent pas : ils sont créés d'office. */

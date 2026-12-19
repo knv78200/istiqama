@@ -3,6 +3,7 @@ import { addIncident, deleteIncident, markRepented } from '../db/actions.ts'
 import { dateOfPastTime, localDate, localTime } from '../lib/date.ts'
 import { IncidentForm } from './IncidentForm.tsx'
 import { Sheet } from './Sheet.tsx'
+import { Tawba } from './Tawba.tsx'
 
 export function IncidentSheet({ discreet, repenting: initial = false, onClose }: { discreet: boolean; repenting?: boolean; onClose: () => void }) {
   const [time] = useState(() => localTime())
@@ -12,16 +13,7 @@ export function IncidentSheet({ discreet, repenting: initial = false, onClose }:
   if (repenting)
     return (
       <Sheet title="Repentir & Reprise" full onClose={onClose}>
-        <p className="text-lg">Un écart n’efface pas vos efforts. Respirez, la porte reste ouverte.</p>
-        <ol className="card flex list-inside list-decimal flex-col gap-3">
-          <li>Faites vos ablutions.</li>
-          <li>Priez deux rak’a de repentir.</li>
-          <li>Demandez pardon, avec sincérité.</li>
-          <li>Reprenez à la prochaine prière ou au prochain objectif.</li>
-        </ol>
-        <button type="button" className="btn min-h-14 bg-emerald text-bg" onClick={onClose}>
-          Je reprends
-        </button>
+        <Tawba onClose={onClose} />
       </Sheet>
     )
 

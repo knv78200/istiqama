@@ -1,5 +1,5 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
-import { SursautSheet } from './components/SursautSheet.tsx'
+import { Urgence } from './components/Urgence.tsx'
 import { Toaster } from './components/Toaster.tsx'
 import { setHaptics } from './lib/haptics.ts'
 import { label, setCategoryNames } from './lib/labels.ts'
@@ -35,7 +35,7 @@ export function App() {
   // Les sous-pages (#progres/stats) redessinent aussi.
   useSyncExternalStore(subscribe, subPage)
   const [locked, setLocked] = useState<boolean | null>(null)
-  const [sursaut, setSursaut] = useState(false)
+  const [urge, setUrge] = useState(false)
   useEffect(() => {
     setHaptics(settings?.vibrations !== false)
     document.documentElement.classList.toggle('calm', !!settings?.reducedMotion)
@@ -99,13 +99,13 @@ export function App() {
         </main>
         {/* Toujours sous le pouce, au-dessus des onglets. */}
         <div className="fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+4.5rem)] z-20 mx-auto max-w-md px-4">
-          <button type="button" onClick={() => setSursaut(true)} className="min-h-13 w-full rounded-[18px] bg-linear-to-br from-[#e5534b] to-[#b3261e] text-lg font-extrabold text-white shadow-lg shadow-[#b3261e]/40 transition active:scale-[0.97]">
+          <button type="button" onClick={() => setUrge(true)} className="min-h-13 w-full rounded-[18px] bg-linear-to-br from-[#e5534b] to-[#b3261e] text-lg font-extrabold text-white shadow-lg shadow-[#b3261e]/40 transition active:scale-[0.97]">
             🆘 {label('sos', settings.discreet)}
           </button>
         </div>
         <BottomNav active={tab} />
         <Toaster />
-        {sursaut && <SursautSheet onClose={() => setSursaut(false)} />}
+        {urge && <Urgence discreet={settings.discreet} onClose={() => setUrge(false)} />}
         {!showLock && !settings.welcomed && <Onboarding discreet={settings.discreet} />}
       </div>
     </>
