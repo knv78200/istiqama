@@ -13,7 +13,7 @@ export function Proposals({ date, dismissed }: { date: string; dismissed: Settin
   return (
     <section aria-labelledby="titre-propositions" className="flex flex-col gap-2">
       <h2 id="titre-propositions" className="text-lg">
-        Propositions
+        Suggestions adaptatives
       </h2>
       {items.map((p) => (
         <Card key={p.id} date={date} proposal={p} />

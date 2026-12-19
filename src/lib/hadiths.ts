@@ -19,8 +19,15 @@ const preferVerified = (list: Hadith[]) => {
   return verified.length ? verified : list
 }
 
+export const cleanReference = (h: Hadith) => h.reference.replace(/\s*—\s*source.*$/i, '')
+
+/** Un texte qui commence au milieu d'une phrase n'a pas sa place à la une. */
+const complete = (h: Hadith) => !/^(«\s*)?(certes le premier|et |mais |puis )/i.test(h.texte_fr)
+
 export function dailyHadith(date: string, list = HADITHS): Hadith | undefined {
-  const pool = preferVerified(list)
+  const verified = preferVerified(list)
+  const chosen = verified.filter(complete)
+  const pool = chosen.length ? chosen : verified
   const day = Math.round((new Date(`${date}T12:00`).getTime() - new Date(2020, 0, 1, 12).getTime()) / 86_400_000)
   return pool[((day % pool.length) + pool.length) % pool.length]
 }

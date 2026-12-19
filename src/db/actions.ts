@@ -26,11 +26,24 @@ const DEFAULT_OBJECTIVES = [
   { title: 'Téléphone hors de la chambre le soir', group: 'bouclier' },
 ] as const
 
-/** Seulement sur une table vide : un objectif désactivé n'est jamais recréé. */
+const DAY_SHIELD = { title: 'Pause sans écran de 10 min en journée', group: 'bouclier' } as const
+const DEFAULTS_VERSION = 2
+
+/** Défauts sur une table vide, puis mise à niveau v2 une seule fois : rien de supprimé n'est recréé. */
 export const ensureDefaultObjectives = () =>
-  db.transaction('rw', db.objectives, async () => {
-    if (await db.objectives.count()) return
-    for (const o of DEFAULT_OBJECTIVES) await add('objectives', { ...o, active: true, createdOn: localDate() })
+  db.transaction('rw', db.objectives, db.settings, async () => {
+    const create = (o: Pick<Objective, 'title' | 'group' | 'target' | 'unit'>) => add('objectives', { ...o, active: true, createdOn: localDate() })
+    const fresh = !(await db.objectives.count())
+    if (fresh) for (const o of DEFAULT_OBJECTIVES) await create(o)
+    else if (((await getSettings()).defaultsVersion ?? 1) >= DEFAULTS_VERSION) return
+    const all = await db.objectives.toArray()
+    // La lecture du Coran passe d'une case à un compteur de pages ; les jours déjà cochés restent validés.
+    for (const o of all) {
+      const pages = !o.target && o.group === 'socle' && /coran/i.test(o.title) && /pages?/i.test(o.title)
+      if (pages) await db.objectives.update(o.id, { unit: 'page', target: Number(/\d+/.exec(o.title)?.[0] ?? 1), title: 'Lecture du Coran' })
+    }
+    if (!all.some((o) => o.title === DAY_SHIELD.title)) await create(DAY_SHIELD)
+    await saveSettings({ defaultsVersion: DEFAULTS_VERSION })
   })
 
 const objectiveLog = (date: string, objectiveId: number) => db.objectiveLogs.where({ date, objectiveId }).first()

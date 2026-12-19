@@ -4,10 +4,10 @@ import { dateOfPastTime, localDate, localTime } from '../lib/date.ts'
 import { IncidentForm } from './IncidentForm.tsx'
 import { Sheet } from './Sheet.tsx'
 
-export function IncidentSheet({ discreet, onClose }: { discreet: boolean; onClose: () => void }) {
+export function IncidentSheet({ discreet, repenting: initial = false, onClose }: { discreet: boolean; repenting?: boolean; onClose: () => void }) {
   const [time] = useState(() => localTime())
   const [savedId, setSavedId] = useState<number>()
-  const [repenting, setRepenting] = useState(false)
+  const [repenting, setRepenting] = useState(initial)
 
   if (repenting)
     return (

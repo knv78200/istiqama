@@ -129,6 +129,7 @@ Dès qu'un texte vérifié existe, le hadith du jour et le rappel n'utilisent pl
 - `npm audit` : alertes modérées dans les outils de build, absentes de l'application livrée.
 
 ## Journal
+- v2 lot 2 : « Aujourd’hui » refait (prière en cours, Qada, date hégirienne, pages de Coran, clôture de journée). Rangs : 0, 200, 600, 1300, 2500, 4500, 7500, 12000, 18000, 26000 XP. Le Coran devient un compteur de pages (`unit`), valeur XP inchangée.
 - v2 lot 1 : Sursaut flottant, annulation 5 s, contraste, barres de défilement, `utils/formatFr`. Schéma de sauvegarde 7 (champs facultatifs, index inchangés).
 - 2026-12-19 — Hadiths importés de www.hadithdujour.com (mentions légales : reproduction permise sans profit, sans modification, source citée). Uniquement Boukhari/Mouslim selon la référence du site ; non recoupés avec les recueils.
 - 2026-12-19 — Étape 1 terminée : socle PWA, design system, stockage, navigation, mode discret, PIN, export/import.

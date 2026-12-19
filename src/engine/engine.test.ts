@@ -58,8 +58,8 @@ describe('progression', () => {
     expect(replayProgress(s, TODAY).xp).toBe(5 * 30 + 3 * XP.urgeWin + XP.greenDay)
     expect(XP.prayer.mosquee).toBeGreaterThan(XP.prayer.maison)
     expect(XP.prayer.maison).toBeGreaterThan(XP.prayer.retard)
-    expect([rankFor(0), rankFor(499), rankFor(500), rankFor(1e9)]).toEqual([1, 1, 2, 10])
-    expect(rankThreshold(10)).toBe(40500)
+    expect([rankFor(0), rankFor(199), rankFor(200), rankFor(1e9)]).toEqual([1, 1, 2, 10])
+    expect(rankThreshold(10)).toBe(26000)
   })
 })
 

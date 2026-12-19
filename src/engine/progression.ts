@@ -16,9 +16,11 @@ export const XP = {
 }
 
 export const RANKS = ['Éveil', 'Intention', 'Pas', 'Discipline', 'Vigilance', 'Constance', 'Ancrage', 'Clarté', 'Fermeté', 'Istiqama']
-/** XP à partir duquel un rang (1 à 10) est atteint : 500 × (rang − 1)². */
-export const rankThreshold = (rank: number) => 500 * (rank - 1) ** 2
-export const rankFor = (xp: number) => Math.min(RANKS.length, Math.floor(Math.sqrt(xp / 500)) + 1)
+// Premier palier atteignable en un à deux jours, puis progression graduelle.
+const THRESHOLDS = [0, 200, 600, 1300, 2500, 4500, 7500, 12000, 18000, 26000]
+/** XP à partir duquel un rang (1 à 10) est atteint. */
+export const rankThreshold = (rank: number) => THRESHOLDS[rank - 1]
+export const rankFor = (xp: number) => THRESHOLDS.findLastIndex((t) => xp >= t) + 1
 
 export const MAX_SHIELDS = 2
 const SHIELD_EVERY = 7
@@ -52,7 +54,8 @@ export function replayProgress(s: Snapshot, today: string) {
     for (const log of day.objectiveLogs) {
       const objective = objectives.get(log.objectiveId)
       if (!log.done || !objective) continue
-      if (objective.target) base += XP.counterBase + XP.counterPerHundred * Math.min(10, Math.floor((log.count ?? 0) / 100))
+      // Les pages de Coran se comptent, mais valent comme un objectif coché.
+      if (objective.target && !objective.unit) base += XP.counterBase + XP.counterPerHundred * Math.min(10, Math.floor((log.count ?? 0) / 100))
       else base += XP[objective.group]
     }
     base += XP.urgeWin * Math.min(day.urgeWins.length, XP.urgeWinsPerDay)
