@@ -1,0 +1,63 @@
+[
+  {
+    "id": "placeholder-1",
+    "recueil": "Bukhari",
+    "reference": "[À REMPLACER PAR TEXTE VÉRIFIÉ]",
+    "chapitre": "[À REMPLACER PAR TEXTE VÉRIFIÉ]",
+    "titre_court": "Emplacement réservé 1",
+    "texte_fr": "[À REMPLACER PAR TEXTE VÉRIFIÉ] Emplacement réservé n° 1 : aucun hadith ne figure ici tant qu’un texte vérifié n’a pas été importé.",
+    "categorie_principale": "Espoir",
+    "tags": [
+      "espoir"
+    ],
+    "mood": "espoir",
+    "short_for_urge": true,
+    "a_verifier": true
+  },
+  {
+    "id": "placeholder-2",
+    "recueil": "Muslim",
+    "reference": "[À REMPLACER PAR TEXTE VÉRIFIÉ]",
+    "chapitre": "[À REMPLACER PAR TEXTE VÉRIFIÉ]",
+    "titre_court": "Emplacement réservé 2",
+    "texte_fr": "[À REMPLACER PAR TEXTE VÉRIFIÉ] Emplacement réservé n° 2 : aucun hadith ne figure ici tant qu’un texte vérifié n’a pas été importé.",
+    "categorie_principale": "Repentir",
+    "tags": [
+      "repentir"
+    ],
+    "mood": "repentir",
+    "short_for_urge": true,
+    "a_verifier": true
+  },
+  {
+    "id": "placeholder-3",
+    "recueil": "40 an-Nawawi",
+    "reference": "[À REMPLACER PAR TEXTE VÉRIFIÉ]",
+    "chapitre": "[À REMPLACER PAR TEXTE VÉRIFIÉ]",
+    "titre_court": "Emplacement réservé 3",
+    "texte_fr": "[À REMPLACER PAR TEXTE VÉRIFIÉ] Emplacement réservé n° 3 : aucun hadith ne figure ici tant qu’un texte vérifié n’a pas été importé.",
+    "categorie_principale": "Constance",
+    "tags": [
+      "constance"
+    ],
+    "mood": "constance",
+    "short_for_urge": false,
+    "a_verifier": true
+  },
+  {
+    "id": "placeholder-4",
+    "recueil": "Riyad as-Salihin",
+    "reference": "[À REMPLACER PAR TEXTE VÉRIFIÉ]",
+    "chapitre": "[À REMPLACER PAR TEXTE VÉRIFIÉ]",
+    "titre_court": "Emplacement réservé 4",
+    "texte_fr": "[À REMPLACER PAR TEXTE VÉRIFIÉ] Emplacement réservé n° 4 : aucun hadith ne figure ici tant qu’un texte vérifié n’a pas été importé.",
+    "categorie_principale": "Prière",
+    "tags": [
+      "prière",
+      "mosquée"
+    ],
+    "mood": "priere_groupe",
+    "short_for_urge": false,
+    "a_verifier": true
+  }
+]

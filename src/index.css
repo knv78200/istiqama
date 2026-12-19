@@ -1,0 +1,43 @@
+@import 'tailwindcss';
+
+/* Design system « Nocturne raffiné ». Chaque token est aussi une variable CSS. */
+@theme static {
+  --color-bg: #0b1412;
+  --color-surface1: #111f1b;
+  --color-surface2: #162924;
+  --color-line: rgba(201, 168, 76, 0.18);
+  --color-emerald: #28a679;
+  --color-gold: #c9a84c;
+  --color-ink: #ecf2ef;
+  --color-muted: #94a8a0;
+  --color-reussie: #28a679;
+  --color-partielle: #d4a13e;
+  --color-ecart: #9e4747;
+  --color-vide: #24342f;
+  --font-serif: 'Lora Variable', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-bg text-ink font-sans tabular-nums antialiased;
+  }
+  h1,
+  h2 {
+    @apply font-serif;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-gold;
+  }
+}
+
+@utility card {
+  @apply rounded-2xl border border-line bg-surface1 p-4;
+}
+
+@utility btn {
+  @apply flex min-h-11 items-center justify-center gap-2 rounded-xl border border-line bg-surface2 px-4 font-medium;
+}
