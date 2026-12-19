@@ -130,6 +130,7 @@ Dès qu'un texte vérifié existe, le hadith du jour et le rappel n'utilisent pl
 - `npm audit` : alertes modérées dans les outils de build, absentes de l'application livrée.
 
 ## Journal
+- v2 lot 5 : Stats par prière, habitudes, top déclencheurs, fenêtres sensibles détaillées, comparaison à la période précédente. Créneau Midi : 12–14 h.
 - v2 lot 4 : corpus nettoyé (`node scripts/clean-hadiths.mjs`, idempotent, classement dans `scripts/classement.mjs`) : 51 hadiths, 14 d’étiquette/fiqh masqués par défaut. 3 entrées retirées, attribuées à tort à Bukhari (Bayhaqi, Al-Adab al-Mufrad, Tarikh).
 - v2 lot 3 : calendrier avec deux repères, 4 vues, mois hégiriens, aperçu du jour, envies surmontées modifiables.
 - v2 lot 2 : « Aujourd’hui » refait (prière en cours, Qada, date hégirienne, pages de Coran, clôture de journée). Rangs : 0, 200, 600, 1300, 2500, 4500, 7500, 12000, 18000, 26000 XP. Le Coran devient un compteur de pages (`unit`), valeur XP inchangée.

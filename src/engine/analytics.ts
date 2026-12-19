@@ -7,11 +7,11 @@ export const PERIODS = [7, 30, 90, 'tout'] as const
 export type Period = (typeof PERIODS)[number]
 
 export const SLOTS = [
-  { name: 'Matin', from: 5 },
-  { name: 'Midi', from: 11 },
-  { name: 'Après-midi', from: 14 },
-  { name: 'Soir', from: 18 },
-  { name: 'Nuit', from: 22 },
+  { name: 'Matin', from: 5, range: '5–12 h' },
+  { name: 'Midi', from: 12, range: '12–14 h' },
+  { name: 'Après-midi', from: 14, range: '14–18 h' },
+  { name: 'Soir', from: 18, range: '18–22 h' },
+  { name: 'Nuit', from: 22, range: '22–5 h' },
 ]
 /** Avant 5 h, c'est encore la nuit. */
 const slotIndex = (time: string) => {
@@ -94,7 +94,37 @@ export function analyze(s: Snapshot, today: string, period: Period) {
   const heatmap = Array.from({ length: 7 }, () => SLOTS.map(() => 0))
   for (const i of incidents) heatmap[weekday(i.date)][slotIndex(i.time)]++
 
+  const byPrayer = PRAYER_KEYS.map((key) => {
+    const rows = prayers.filter((p) => p.prayer === key)
+    const at = (status: string) => rows.filter((p) => p.status === status && !p.qada).length
+    return { name: PRAYER_NAMES[key], mosquee: at('mosquee'), maison: at('maison'), retard: at('retard'), manquee: at('manquee'), qada: rows.filter((p) => p.qada).length }
+  })
+  // Fragile : la plus grande part de retards et de manquées, sur au moins une saisie.
+  const weakness = (p: (typeof byPrayer)[number]) => (p.retard + p.manquee + p.qada) / Math.max(1, p.mosquee + p.maison + p.retard + p.manquee + p.qada)
+  const weakest = byPrayer.filter((p) => weakness(p) > 0).sort((a, b) => weakness(b) - weakness(a))[0]
+
+  const logs = inPeriod(s.objectiveLogs)
+  const of = (match: (o: Snapshot['objectives'][number]) => boolean) => {
+    const ids = new Set(s.objectives.filter(match).map((o) => o.id))
+    return logs.filter((l) => ids.has(l.objectiveId))
+  }
+  const sum = (rows: typeof logs) => rows.reduce((n, l) => n + (l.count ?? 0), 0)
+  const istighfar = sum(of((o) => /istighfar/i.test(o.title)))
+  const shields = of((o) => o.group === 'bouclier')
+  const activeShields = s.objectives.filter((o) => o.group === 'bouclier' && o.active).length
+  const habitTotals = {
+    istighfar,
+    istighfarPerDay: days.length ? Math.round(istighfar / days.length) : 0,
+    pages: sum(of((o) => o.unit === 'page')),
+    shieldRate: percent(Math.min(shields.filter((l) => l.done).length, activeShields * days.length), activeShields * days.length),
+  }
+
   return {
+    byPrayer,
+    weakest: weakest?.name,
+    habitTotals,
+    mosque: prayers.filter((p) => p.status === 'mosquee').length,
+    prayerCount: prayers.length,
     from,
     tracked: days.length,
     cleanRate: percent(clean(days), days.length),
