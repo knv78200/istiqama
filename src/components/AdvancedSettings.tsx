@@ -1,3 +1,4 @@
+import { Summary } from './Summary.tsx'
 import { useState } from 'react'
 import { loadDemo, purgeDemo } from '../db/demo.ts'
 import { saveSettings } from '../db/db.ts'
@@ -6,7 +7,7 @@ export function AdvancedSettings({ prayersRequired = 5 }: { prayersRequired?: nu
   const [message, setMessage] = useState('')
   return (
     <details className="card">
-      <summary className="min-h-11 content-center font-serif text-lg">Avancé</summary>
+      <Summary title="Avancé" />
       <div className="mt-3 flex flex-col gap-3">
         <label className="flex flex-col gap-1 text-sm">
           Journée réussie : prières non manquées requises

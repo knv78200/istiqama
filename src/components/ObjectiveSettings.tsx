@@ -1,3 +1,6 @@
+import { isLive } from '../engine/adaptive.ts'
+import { pluralize } from '../utils/formatFr.ts'
+import { Summary } from './Summary.tsx'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useState } from 'react'
 import { db } from '../db/db.ts'
@@ -12,7 +15,7 @@ export function ObjectiveSettings() {
 
   return (
     <details className="card">
-      <summary className="min-h-11 content-center font-serif text-lg">Objectifs</summary>
+      <Summary title="Objectifs" badge={objectives && pluralize(objectives.filter((o) => o.active && isLive(o, localDate())).length, 'actif', 'actifs')} />
       <ul className="mt-3 flex flex-col gap-2">
         {objectives?.filter((o) => !o.until || o.until >= localDate()).map((o) => (
           <li key={o.id}>

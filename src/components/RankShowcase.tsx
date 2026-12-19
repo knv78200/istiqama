@@ -2,13 +2,14 @@ import { useProgress } from '../db/progress.ts'
 import { RANKS, rankThreshold } from '../engine/progression.ts'
 import { useClock } from '../lib/clock.ts'
 import { localDate } from '../lib/date.ts'
+import { Summary } from './Summary.tsx'
 import { Ornament } from './Ornament.tsx'
 
 export function RankShowcase() {
   const p = useProgress(useClock(localDate))
   return (
-    <details className="card">
-      <summary className="min-h-11 content-center font-serif text-lg">Rangs et ornements</summary>
+    <details className="card" open={location.hash.endsWith('/rangs') || undefined}>
+      <Summary title="Rangs et ornements" badge={p && `${RANKS[p.rank - 1]} · ${p.xp} XP`} />
       <ul className="mt-3 grid grid-cols-2 gap-2">
         {RANKS.map((name, i) => {
           const unlocked = !!p && i < p.rank

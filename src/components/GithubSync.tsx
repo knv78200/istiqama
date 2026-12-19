@@ -1,10 +1,16 @@
 import { useState, type ReactNode } from 'react'
-import { exportBackupJSON, importBackupJSON, markBackupDone } from '../db/backup.ts'
-import { configError, forgetGithub, loadGithub, pullBackup, pushBackup, storeGithub, type GithubConfig } from '../lib/github.ts'
+import { importBackupJSON, markBackupDone } from '../db/backup.ts'
+import { configError, forgetGithub, loadGithub, pullBackup, pushBackup, storeGithub, testConnection, type GithubConfig } from '../lib/github.ts'
 
 const field = 'min-h-11 w-full rounded-xl border border-line bg-surface2 px-3'
 
-export function GithubSync({ confirmImport }: { confirmImport: (exportedAt: string) => boolean }) {
+type Props = {
+  confirmImport: (exportedAt: string) => boolean
+  seal: () => Promise<string>
+  unseal: (text: string) => Promise<string>
+}
+
+export function GithubSync({ confirmImport, seal, unseal }: Props) {
   const [config, setConfig] = useState(loadGithub)
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
@@ -36,19 +42,22 @@ export function GithubSync({ confirmImport }: { confirmImport: (exportedAt: stri
       <summary className="min-h-11 content-center">Sync manuelle GitHub privé</summary>
       <div className="mt-2 flex flex-col gap-3 text-sm">
         <p className="text-muted">
-          Facultatif. Le token reste sur cet appareil et n’est envoyé qu’à api.github.com. La sauvegarde part <strong>non chiffrée</strong>, et
+          Facultatif. Le token reste sur cet appareil et n’est envoyé qu’à api.github.com. La sauvegarde part <strong>non chiffrée</strong> si le chiffrement n’est pas coché, et
           GitHub conserve les anciennes versions. Utilisez un dépôt privé réservé à cela.
         </p>
         {input('repo', 'Dépôt (propriétaire/nom)', { placeholder: 'moi/istiqama-sauvegarde' })}
         {input('path', 'Chemin du fichier', {})}
         {input('token', 'Token fine-grained', { type: 'password' })}
+        <button type="button" disabled={busy} className="btn" onClick={() => run(() => testConnection(config))}>
+          Tester la connexion
+        </button>
         <button
           type="button"
           disabled={busy}
           className="btn"
           onClick={() =>
             run(async () => {
-              await pushBackup(config, await exportBackupJSON())
+              await pushBackup(config, await seal())
               await markBackupDone()
               return 'Sauvegarde envoyée.'
             })
@@ -60,7 +69,7 @@ export function GithubSync({ confirmImport }: { confirmImport: (exportedAt: stri
           type="button"
           disabled={busy}
           className="btn"
-          onClick={() => run(async () => ((await importBackupJSON(await pullBackup(config), confirmImport)) ? 'Sauvegarde récupérée.' : 'Import annulé.'))}
+          onClick={() => run(async () => ((await importBackupJSON(await unseal(await pullBackup(config)), confirmImport)) ? 'Sauvegarde récupérée.' : 'Import annulé.'))}
         >
           Récupérer ma sauvegarde
         </button>

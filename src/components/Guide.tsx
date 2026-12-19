@@ -27,7 +27,8 @@ export function Guide() {
         <Chapter title="Sauvegarder et récupérer">
           <ul>
             <li>Vos données n’existent que sur cet appareil. Exportez au moins une fois par semaine.</li>
-            <li>Gardez le fichier en lieu sûr : il n’est pas chiffré.</li>
+            <li>Cochez « Chiffrer l’export » pour protéger le fichier par mot de passe (8 caractères au moins).</li>
+            <li>Restaurer un fichier chiffré : saisissez le mot de passe, puis « Importer ». Sans lui, le fichier est perdu.</li>
             <li>Importer remplace toutes les données, après confirmation.</li>
             <li>Le code PIN et le token GitHub ne sont jamais dans la sauvegarde.</li>
             <li>Effacer les données du navigateur efface tout, y compris le code.</li>
@@ -42,6 +43,9 @@ export function Guide() {
           <ol>
             <li>
               <code>npm run import:hadiths -- recueil.json --retirer-placeholders</code>
+            </li>
+            <li>
+              <code>node scripts/clean-hadiths.mjs</code>
             </li>
             <li>
               <code>npm run validate:hadiths</code>
@@ -66,6 +70,16 @@ export function Guide() {
             <li>Un bouclier tous les 7 jours sans écart (2 au plus). Le dixième rang demande {rankThreshold(10)} XP.</li>
             <li>Les propositions portent sur les 14 derniers jours et ne s’appliquent que si vous les acceptez.</li>
           </ul>
+        </Chapter>
+        <Chapter title="Passer à un dépôt privé">
+          <ol>
+            <li>Sur GitHub : Settings, puis Change visibility, « Private ». Le site GitHub Pages gratuit s’arrête alors.</li>
+            <li>Sur Cloudflare Pages ou Vercel, importez le dépôt.</li>
+            <li>
+              Ajoutez la variable <code>VITE_BASE_PATH</code> avec la valeur <code>/</code>.
+            </li>
+            <li>Exportez vos données sur l’ancienne adresse, puis importez-les sur la nouvelle : chaque adresse a son propre stockage.</li>
+          </ol>
         </Chapter>
         <Chapter title="Héberger gratuitement">
           <ol>

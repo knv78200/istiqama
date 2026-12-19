@@ -1,4 +1,4 @@
-import { Download, Upload } from 'lucide-react'
+import { Download, Pencil, Upload } from 'lucide-react'
 import { useEffect, useRef, useState, type ChangeEvent } from 'react'
 import { AdvancedSettings } from '../components/AdvancedSettings.tsx'
 import { GithubSync } from '../components/GithubSync.tsx'
@@ -9,45 +9,71 @@ import { PinPad } from '../components/PinPad.tsx'
 import { RankShowcase } from '../components/RankShowcase.tsx'
 import { PrayerSettings } from '../components/PrayerSettings.tsx'
 import { exportBackupJSON, importBackupJSON, markBackupDone } from '../db/backup.ts'
+import { AppStatus } from '../components/AppStatus.tsx'
+import { Preferences } from '../components/Preferences.tsx'
+import { Switch } from '../components/Switch.tsx'
 import { saveSettings } from '../db/db.ts'
-import type { Settings } from '../db/schema.ts'
-import { localDate } from '../lib/date.ts'
+import { CATEGORIES, type Settings } from '../db/schema.ts'
+import { loadSnapshot } from '../db/snapshot.ts'
+import { dailyCsv } from '../lib/csv.ts'
+import { decrypt, encrypt } from '../lib/crypto.ts'
+import { isBackupStale, localDate } from '../lib/date.ts'
 import { download } from '../lib/download.ts'
 import { label } from '../lib/labels.ts'
 import { hashPin, newSalt } from '../lib/pin.ts'
 
+const field = 'mt-1 min-h-11 w-full rounded-xl border border-line bg-surface2 px-3'
 const frenchDateTime = (local: string) => new Date(local).toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' })
 
 export function Profil({ settings }: { settings: Settings }) {
   return (
     <div className="flex flex-col gap-4">
-      <section className="card">
-        <h2 className="mb-2 text-lg">Confidentialité</h2>
-        <button
-          type="button"
-          role="switch"
-          aria-checked={settings.discreet}
-          onClick={() => saveSettings({ discreet: !settings.discreet })}
-          className="flex min-h-11 w-full items-center justify-between gap-3"
-        >
-          Mode discret
-          <span aria-hidden="true" className={`flex h-7 w-12 rounded-full p-1 ${settings.discreet ? 'justify-end bg-emerald' : 'bg-vide'}`}>
-            <span className="size-5 rounded-full bg-ink" />
-          </span>
-        </button>
-        <p className="mt-2 text-sm text-muted">
-          Catégories suivies : {label('cat_a', settings.discreet)} · {label('cat_b', settings.discreet)}
-        </p>
-      </section>
       <RankShowcase />
       <PrayerSettings prefs={settings.prayer} />
       <ObjectiveSettings />
       <ReminderExport settings={settings} />
+      <Preferences settings={settings} />
+      <Privacy settings={settings} />
       <PinSection settings={settings} />
       <BackupSection settings={settings} />
       <Guide />
       <AdvancedSettings prayersRequired={settings.prayersRequired} />
+      <AppStatus />
     </div>
+  )
+}
+
+function Privacy({ settings }: { settings: Settings }) {
+  const [editing, setEditing] = useState(false)
+  const names = settings.categoryNames ?? {}
+  return (
+    <section className="card flex flex-col gap-2">
+      <h2 className="text-lg">Confidentialité</h2>
+      <Switch label="Mode discret" on={settings.discreet} onChange={(discreet) => void saveSettings({ discreet })} />
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-sm text-muted">
+          Catégories : {label('cat_a', settings.discreet)} · {label('cat_b', settings.discreet)}
+        </p>
+        <button type="button" aria-label="Renommer les catégories" aria-expanded={editing} onClick={() => setEditing(!editing)} className="flex size-11 shrink-0 items-center justify-center text-muted">
+          <Pencil aria-hidden="true" className="size-4" />
+        </button>
+      </div>
+      {editing &&
+        CATEGORIES.flatMap((c, i) =>
+          ([c, `${c}_discreet`] as const).map((key) => (
+            <label key={key} className="text-sm">
+              Catégorie {i ? 'B' : 'A'}
+              {key.endsWith('discreet') ? ', en mode discret' : ''}
+              <input
+                defaultValue={names[key]}
+                placeholder={label(c, key.endsWith('discreet'))}
+                onChange={(e) => void saveSettings({ categoryNames: { ...names, [key]: e.target.value } })}
+                className={field}
+              />
+            </label>
+          )),
+        )}
+    </section>
   )
 }
 
@@ -96,28 +122,50 @@ function PinSection({ settings }: { settings: Settings }) {
           </button>
         </>
       )}
+      {settings.pinHash && (
+        <label className="text-sm">
+          Verrouillage automatique
+          <select value={settings.autoLock ?? ''} onChange={(e) => void saveSettings({ autoLock: (e.target.value || undefined) as Settings['autoLock'] })} className={field}>
+            <option value="now">Immédiat, dès que l’application est quittée</option>
+            <option value="">Après 30 secondes</option>
+            <option value="1">Après 1 minute</option>
+            <option value="5">Après 5 minutes</option>
+            <option value="never">Jamais (seulement au lancement)</option>
+          </select>
+        </label>
+      )}
     </section>
   )
 }
 
 function BackupSection({ settings }: { settings: Settings }) {
   const [message, setMessage] = useState('')
+  const [encrypted, setEncrypted] = useState(false)
+  const [password, setPassword] = useState('')
   const fileInput = useRef<HTMLInputElement>(null)
   const section = useRef<HTMLElement>(null)
+  const stale = isBackupStale(settings.lastBackupAt)
 
   // Arrivée depuis le bandeau de « Aujourd'hui ».
   useEffect(() => {
     if (location.hash.endsWith('/sauvegarde')) section.current?.scrollIntoView()
   }, [])
 
+  async function seal() {
+    if (!encrypted) return exportBackupJSON()
+    if (password.length < 8) throw new Error('Choisissez un mot de passe d’au moins 8 caractères.')
+    return encrypt(await exportBackupJSON(), password)
+  }
+  const unseal = (text: string) => decrypt(text, password)
+
   async function onExport() {
     setMessage('')
     try {
-      download(`istiqama-${localDate()}.backup.json`, await exportBackupJSON(), 'application/json')
+      download(`istiqama-${localDate()}.backup.json`, await seal(), 'application/json')
       await markBackupDone()
       setMessage('Fichier de sauvegarde créé.')
-    } catch {
-      setMessage('L’export a échoué.')
+    } catch (e) {
+      setMessage(e instanceof Error && e.message.startsWith('Choisissez') ? e.message : 'L’export a échoué.')
     }
   }
 
@@ -130,7 +178,7 @@ function BackupSection({ settings }: { settings: Settings }) {
     if (!file) return
     setMessage('')
     try {
-      const done = await importBackupJSON(await file.text(), confirmImport)
+      const done = await importBackupJSON(await unseal(await file.text()), confirmImport)
       setMessage(done ? 'Sauvegarde importée.' : 'Import annulé.')
     } catch (e) {
       const known = e instanceof Error && e.message.startsWith('Sauvegarde refusée')
@@ -140,23 +188,38 @@ function BackupSection({ settings }: { settings: Settings }) {
     }
   }
 
+  async function onCsv() {
+    download(`istiqama-${localDate()}.csv`, dailyCsv(await loadSnapshot('0000-00-00', '9999-99-99')), 'text/csv')
+  }
+
   return (
     <section ref={section} className="card flex flex-col gap-3">
       <h2 className="text-lg">Sauvegarde</h2>
-      <p className="text-sm text-muted">
-        Dernier export : {settings.lastBackupAt ? frenchDateTime(settings.lastBackupAt) : 'jamais'}. Le fichier n’est pas chiffré.
+      <p className="flex items-center gap-2 text-sm text-muted">
+        <span aria-hidden="true" className={`size-2.5 shrink-0 rounded-full ${stale ? 'bg-partielle' : 'bg-emerald'}`} />
+        Dernier export : {settings.lastBackupAt ? frenchDateTime(settings.lastBackupAt) : 'jamais'}
+        {stale ? ' (à refaire)' : ''}
       </p>
+      {crypto.subtle && <Switch label="Chiffrer l’export avec un mot de passe" on={encrypted} onChange={setEncrypted} />}
+      <label className="text-sm">
+        Mot de passe (chiffrer, ou ouvrir un fichier chiffré)
+        <input type="password" autoComplete="off" value={password} onChange={(e) => setPassword(e.target.value)} className={field} />
+      </label>
+      <p className="text-xs text-muted">Mot de passe perdu : le fichier chiffré est irrécupérable.</p>
       <button type="button" className="btn" onClick={onExport}>
         <Download aria-hidden="true" className="size-4" /> Exporter (JSON)
       </button>
       <button type="button" className="btn" onClick={() => fileInput.current?.click()}>
         <Upload aria-hidden="true" className="size-4" /> Importer (JSON)
       </button>
+      <button type="button" className="btn text-sm text-muted" onClick={onCsv}>
+        Exporter les journées (CSV)
+      </button>
       <input ref={fileInput} type="file" accept=".json,application/json" hidden onChange={onImport} />
       <p role="status" className="text-sm">
         {message}
       </p>
-      <GithubSync confirmImport={confirmImport} />
+      <GithubSync confirmImport={confirmImport} seal={seal} unseal={unseal} />
     </section>
   )
 }

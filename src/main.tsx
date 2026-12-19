@@ -1,3 +1,4 @@
+import './lib/pwa.ts'
 import '@fontsource-variable/lora'
 import '@fontsource-variable/plus-jakarta-sans'
 import { StrictMode } from 'react'

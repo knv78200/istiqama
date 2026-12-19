@@ -1,3 +1,4 @@
+import { toBase64 } from './crypto.ts'
 // Seule sortie réseau de l'application, vers api.github.com, uniquement sur action de l'utilisateur.
 export type GithubConfig = { repo: string; path: string; token: string }
 
@@ -13,12 +14,6 @@ export function configError({ repo, path, token }: GithubConfig): string | undef
   if (!/^[\x21-\x7e]+$/.test(token)) return 'Token manquant ou mal copié.'
 }
 
-const toBase64 = (text: string) => {
-  const bytes = new TextEncoder().encode(text)
-  let binary = ''
-  for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000))
-  return btoa(binary)
-}
 
 const MESSAGES: Record<number, string> = {
   401: 'Token refusé ou expiré.',
@@ -57,9 +52,19 @@ export async function pushBackup(c: GithubConfig, json: string) {
 
   const response = await call(c, contents(c.path), {
     method: 'PUT',
-    body: JSON.stringify({ message: 'Sauvegarde Istiqama', content: toBase64(json), sha }),
+    body: JSON.stringify({ message: 'Sauvegarde Istiqama', content: toBase64(new TextEncoder().encode(json)), sha }),
   })
   if (!response.ok) throw failure(response.status)
+}
+
+/** Vérifie l'accès sans rien écrire. */
+export async function testConnection(c: GithubConfig): Promise<string> {
+  const repo = await call(c, '')
+  if (!repo.ok) throw failure(repo.status)
+  if ((await repo.json()).private !== true) throw new Error('Attention : ce dépôt est public, aucun envoi ne sera fait.')
+  const file = await call(c, contents(c.path), { accept: 'application/vnd.github.object+json' })
+  if (!file.ok && file.status !== 404) throw failure(file.status)
+  return file.ok ? 'Connexion réussie : une sauvegarde existe déjà.' : 'Connexion réussie : aucun fichier pour l’instant.'
 }
 
 export async function pullBackup(c: GithubConfig): Promise<string> {

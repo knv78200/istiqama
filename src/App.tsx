@@ -3,6 +3,7 @@ import { Waves } from 'lucide-react'
 import { SursautSheet } from './components/SursautSheet.tsx'
 import { Toaster } from './components/Toaster.tsx'
 import { setHaptics } from './lib/haptics.ts'
+import { setCategoryNames } from './lib/labels.ts'
 import { BottomNav, TABS, type TabId } from './components/BottomNav.tsx'
 import { PatternBackdrop } from './components/PatternBackdrop.tsx'
 import { useSettings } from './db/db.ts'
@@ -15,8 +16,8 @@ import { Today } from './pages/Today.tsx'
 // Les graphiques pèsent lourd : chargés à la première visite, mis en cache pour le hors-ligne.
 const Stats = lazy(() => import('./pages/Stats.tsx'))
 
-// Délai avant reverrouillage : ouvrir le sélecteur de fichiers masque brièvement l'application.
-const GRACE_MS = 30_000
+// Délai avant reverrouillage ; 30 s par défaut car ouvrir le sélecteur de fichiers masque l'application.
+const LOCK_AFTER = { now: 0, '1': 60_000, '5': 300_000, never: Infinity }
 
 // Onglet dans l'URL : le bouton retour du téléphone fonctionne.
 const subscribe = (onChange: () => void) => {
@@ -37,16 +38,35 @@ export function App() {
   if (settings && locked === null) setLocked(!!settings.pinHash)
 
   const hasPin = !!settings?.pinHash
+  const grace = settings?.autoLock ? LOCK_AFTER[settings.autoLock] : 30_000
+  // Avant le rendu des enfants : ils lisent les libellés en s'affichant.
+  setCategoryNames(settings?.categoryNames)
   useEffect(() => {
-    if (!hasPin) return
+    if (!hasPin || grace === Infinity) return
     let hiddenAt = 0
+    // Inactivité : seulement pour les délais choisis en minutes.
+    let idle: ReturnType<typeof setTimeout> | undefined
+    const rearm = () => {
+      clearTimeout(idle)
+      if (grace >= 60_000) idle = setTimeout(() => setLocked(true), grace)
+    }
+    rearm()
+    addEventListener('pointerdown', rearm)
+    addEventListener('keydown', rearm)
     const onVisibility = () => {
-      if (document.hidden) hiddenAt = Date.now()
-      else if (hiddenAt && Date.now() - hiddenAt > GRACE_MS) setLocked(true)
+      if (document.hidden) {
+        hiddenAt = Date.now()
+        if (grace === 0) setLocked(true)
+      } else if (hiddenAt && Date.now() - hiddenAt > grace) setLocked(true)
     }
     document.addEventListener('visibilitychange', onVisibility)
-    return () => document.removeEventListener('visibilitychange', onVisibility)
-  }, [hasPin])
+    return () => {
+      clearTimeout(idle)
+      removeEventListener('pointerdown', rearm)
+      removeEventListener('keydown', rearm)
+      document.removeEventListener('visibilitychange', onVisibility)
+    }
+  }, [hasPin, grace])
 
   if (!settings || locked === null) return null
   const showLock = locked && hasPin

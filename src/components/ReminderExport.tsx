@@ -1,3 +1,4 @@
+import { Summary } from './Summary.tsx'
 import { CalendarPlus } from 'lucide-react'
 import { useState } from 'react'
 import { saveSettings } from '../db/db.ts'
@@ -20,7 +21,7 @@ export function ReminderExport({ settings }: { settings: Settings }) {
 
   return (
     <details className="card">
-      <summary className="min-h-11 content-center font-serif text-lg">Rappels de prière (.ics)</summary>
+      <Summary title="Rappels (.ics)" badge={PRAYER_KEYS.filter((k) => reminders[k] !== undefined).map((k) => PRAYER_NAMES[k]).join(', ') || 'aucun'} />
       <div className="mt-3 flex flex-col gap-3">
         {PRAYER_KEYS.map((key) => (
           <label key={key} className="flex min-h-11 items-center justify-between gap-3">

@@ -1,3 +1,4 @@
+import { Summary } from './Summary.tsx'
 import { useState, type FormEvent } from 'react'
 import { saveSettings } from '../db/db.ts'
 import { PRAYER_KEYS, type PrayerPrefs } from '../db/schema.ts'
@@ -28,7 +29,7 @@ export function PrayerSettings({ prefs = DEFAULT_PREFS }: { prefs?: PrayerPrefs 
 
   return (
     <details className="card">
-      <summary className="min-h-11 content-center font-serif text-lg">Horaires de prière</summary>
+      <Summary title="Horaires de prière" badge={`${(prefs ?? DEFAULT_PREFS).place} · ${(prefs ?? DEFAULT_PREFS).method.toUpperCase()}`} />
       <div className="mt-3 flex flex-col gap-4">
         <label className="flex flex-col gap-1 text-sm">
           Méthode
