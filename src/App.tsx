@@ -1,4 +1,8 @@
 import { lazy, Suspense, useEffect, useState, useSyncExternalStore } from 'react'
+import { Waves } from 'lucide-react'
+import { SursautSheet } from './components/SursautSheet.tsx'
+import { Toaster } from './components/Toaster.tsx'
+import { setHaptics } from './lib/haptics.ts'
 import { BottomNav, TABS, type TabId } from './components/BottomNav.tsx'
 import { PatternBackdrop } from './components/PatternBackdrop.tsx'
 import { useSettings } from './db/db.ts'
@@ -25,6 +29,11 @@ export function App() {
   const settings = useSettings()
   const tab = useSyncExternalStore(subscribe, currentTab)
   const [locked, setLocked] = useState<boolean | null>(null)
+  const [sursaut, setSursaut] = useState(false)
+  useEffect(() => {
+    setHaptics(settings?.vibrations !== false)
+    document.documentElement.classList.toggle('calm', !!settings?.reducedMotion)
+  }, [settings?.vibrations, settings?.reducedMotion])
   if (settings && locked === null) setLocked(!!settings.pinHash)
 
   const hasPin = !!settings?.pinHash
@@ -48,7 +57,7 @@ export function App() {
       {showLock && <LockScreen settings={settings} onUnlock={() => setLocked(false)} />}
       {/* Masqué plutôt que démonté : un import en cours survit au verrouillage. */}
       <div hidden={showLock}>
-        <main className="mx-auto max-w-md px-4 pt-[calc(env(safe-area-inset-top)+1.5rem)] pb-[calc(env(safe-area-inset-bottom)+5.5rem)]">
+        <main className="mx-auto max-w-md px-4 pt-[calc(env(safe-area-inset-top)+1.5rem)] pb-[calc(env(safe-area-inset-bottom)+9rem)]">
           <div key={tab} className="page">
           <h1 className="mb-4 text-3xl">{TABS.find((t) => t.id === tab)!.label}</h1>
           {tab === 'aujourdhui' ? (
@@ -66,7 +75,15 @@ export function App() {
           )}
           </div>
         </main>
+        {/* Aligné sur la colonne centrale, au-dessus des onglets. */}
+        <div className="pointer-events-none fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+4.75rem)] z-20 mx-auto flex max-w-md justify-end px-4">
+          <button type="button" onClick={() => setSursaut(true)} className="btn pointer-events-auto min-h-12 rounded-full border-transparent bg-emerald px-5 text-bg shadow-lg shadow-black/40">
+            <Waves aria-hidden="true" className="size-5" /> Sursaut
+          </button>
+        </div>
         <BottomNav active={tab} />
+        <Toaster />
+        {sursaut && <SursautSheet onClose={() => setSursaut(false)} />}
       </div>
     </>
   )

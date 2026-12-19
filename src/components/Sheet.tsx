@@ -1,5 +1,6 @@
 import { X } from 'lucide-react'
 import { useEffect, useId, useRef, type ReactNode } from 'react'
+import { Toaster } from './Toaster.tsx'
 
 // <dialog> natif : piège de focus, Échap et bouton retour d'Android fournis par le navigateur.
 export function Sheet({ title, full, onClose, children }: { title: string; full?: boolean; onClose: () => void; children: ReactNode }) {
@@ -22,6 +23,7 @@ export function Sheet({ title, full, onClose, children }: { title: string; full?
         </div>
         {children}
       </div>
+      <Toaster />
     </dialog>
   )
 }

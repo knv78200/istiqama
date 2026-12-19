@@ -5,11 +5,11 @@
   --color-bg: #0b1412;
   --color-surface1: #111f1b;
   --color-surface2: #162924;
-  --color-line: rgba(201, 168, 76, 0.18);
+  --color-line: rgba(201, 168, 76, 0.26);
   --color-emerald: #28a679;
   --color-gold: #c9a84c;
   --color-ink: #ecf2ef;
-  --color-muted: #94a8a0;
+  --color-muted: #b1c1ba;
   --color-reussie: #28a679;
   --color-partielle: #d4a13e;
   --color-ecart: #9e4747;
@@ -21,6 +21,8 @@
 @layer base {
   :root {
     color-scheme: dark;
+    scrollbar-width: thin;
+    scrollbar-color: #24342f #0b1412;
   }
   body {
     @apply bg-bg text-ink font-sans tabular-nums antialiased;
@@ -59,4 +61,33 @@ nav [aria-current] svg {
   border-radius: 999px;
   background: rgb(40 166 121 / 0.18);
   padding: 2px 12px;
+}
+
+/* Carrousel de filtres : sans barre, fondu à droite pour signaler la suite. */
+@utility carousel {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding-right: 2.5rem;
+  mask-image: linear-gradient(to right, black calc(100% - 2.5rem), transparent);
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Animations réduites : réglage du système ou de l'application. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+.calm *, .calm *::before, .calm *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }

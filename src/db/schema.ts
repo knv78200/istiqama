@@ -35,6 +35,8 @@ export const TRIGGERS = ['ennui', 'fatigue', 'ecran', 'stress', 'solitude', 'soi
 const lead = check<number>((v) => Number.isInteger(v) && (v as number) >= 0 && (v as number) <= 60)
 const reminders = shape({ fajr: opt(lead), dhuhr: opt(lead), asr: opt(lead), maghrib: opt(lead), isha: opt(lead) })
 
+const categoryNames = shape({ cat_a: opt(text), cat_b: opt(text), cat_a_discreet: opt(text), cat_b_discreet: opt(text) })
+
 const prayerPrefs = shape({
   method: oneOf('uoif', 'mwl'),
   // Au-delà de 65°, plusieurs horaires ne sont plus calculables.
@@ -57,16 +59,16 @@ const dateTime = check<string>(
 export const TABLES = {
   settings: {
     index: 'id',
-    fields: { id: oneOf('app'), discreet: bool, pinHash: opt(hex(64)), pinSalt: opt(hex(32)), lastBackupAt: opt(dateTime), prayer: opt(prayerPrefs), prayersRequired: opt(between(1, 5)), dismissed: opt(listOf(shape({ id, until: isDate }))), favorites: opt(listOf(id)), reminders: opt(reminders) },
+    fields: { id: oneOf('app'), discreet: bool, pinHash: opt(hex(64)), pinSalt: opt(hex(32)), lastBackupAt: opt(dateTime), prayer: opt(prayerPrefs), prayersRequired: opt(between(1, 5)), dismissed: opt(listOf(shape({ id, until: isDate }))), favorites: opt(listOf(id)), reminders: opt(reminders), vibrations: opt(bool), reducedMotion: opt(bool), hijriOffset: opt(between(-2, 2)), hadithSize: opt(between(0, 2)), autoLock: opt(oneOf('now', '1', '5', 'never')), categoryNames: opt(categoryNames), showFiqh: opt(bool), coranBookmark: opt(text), defaultsVersion: opt(int) },
   },
   // `status` n'est plus écrit (déduit par engine/dayStatus) ; gardé pour relire les anciens fichiers.
   dayLogs: {
     index: 'date',
-    fields: { date: isDate, status: opt(oneOf('reussie', 'partielle', 'ecart', 'vide')), note: opt(text), isDemo: opt(bool) },
+    fields: { date: isDate, status: opt(oneOf('reussie', 'partielle', 'ecart', 'vide')), note: opt(text), intention: opt(text), isDemo: opt(bool) },
   },
   prayerLogs: {
     index: '[date+prayer], date',
-    fields: { date: isDate, prayer: oneOf(...PRAYER_KEYS), status: oneOf(...PRAYER_STATUSES), isDemo: opt(bool) },
+    fields: { date: isDate, prayer: oneOf(...PRAYER_KEYS), status: oneOf(...PRAYER_STATUSES), qada: opt(bool), isDemo: opt(bool) },
   },
   objectives: {
     index: '++id',
@@ -75,6 +77,7 @@ export const TABLES = {
       title: id,
       group: oneOf(...GROUPS),
       target: opt(int),
+      unit: opt(oneOf('page')),
       targetSince: opt(isDate),
       until: opt(isDate),
       active: bool,

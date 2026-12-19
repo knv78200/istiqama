@@ -5,6 +5,7 @@ import { PRAYER_KEYS, type PrayerPrefs, type PrayerStatus } from '../db/schema.t
 import { PRAYER_NAMES, prayerTimes } from '../engine/prayers.ts'
 import { localTime } from '../lib/date.ts'
 import { buzz } from '../lib/haptics.ts'
+import { toast } from '../lib/toast.ts'
 
 const STATUSES: [PrayerStatus, string, string, string?][] = [
   ['mosquee', 'Mosquée', 'bg-reussie text-bg'],
@@ -38,7 +39,7 @@ export function Prayers({ date, prefs }: { date: string; prefs: PrayerPrefs }) {
                   onClick={() => {
                     buzz()
                     // Un second appui sur le statut choisi le retire.
-                    void setPrayer(date, key, current === status ? undefined : status)
+                    void setPrayer(date, key, current === status ? undefined : status).then((undo) => toast(`${PRAYER_NAMES[key]} mise à jour`, undo))
                   }}
                   className={`flex min-h-12 flex-col items-center justify-center rounded-lg text-xs font-medium transition active:scale-95 ${current === status ? selected : 'bg-surface2 text-muted'}`}
                 >

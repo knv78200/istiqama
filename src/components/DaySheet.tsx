@@ -1,11 +1,12 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { Pencil, Trash2 } from 'lucide-react'
 import { useState } from 'react'
-import { addIncident, deleteIncident, saveNote, updateIncident } from '../db/actions.ts'
+import { addIncident, deleteIncident, saveDayText, updateIncident } from '../db/actions.ts'
 import type { Settings } from '../db/schema.ts'
 import { loadSnapshot } from '../db/snapshot.ts'
 import { DEFAULT_PREFS } from '../engine/prayers.ts'
 import { localDate, localTime } from '../lib/date.ts'
+import { toast } from '../lib/toast.ts'
 import { label } from '../lib/labels.ts'
 import { IncidentForm, TRIGGER_NAMES } from './IncidentForm.tsx'
 import { Objectives } from './Objectives.tsx'
@@ -50,7 +51,7 @@ export function DaySheet({ date, settings, onClose }: { date: string; settings: 
                   <button type="button" aria-label={`Modifier l’écart de ${i.time}`} aria-expanded={editing === i.id} onClick={() => setEditing(editing === i.id ? undefined : i.id)} className="btn size-11 px-0">
                     <Pencil aria-hidden="true" className="size-4" />
                   </button>
-                  <button type="button" aria-label={`Supprimer l’écart de ${i.time}`} onClick={() => confirm('Supprimer cet écart ?') && void deleteIncident(i.id)} className="btn size-11 px-0">
+                  <button type="button" aria-label={`Supprimer l’écart de ${i.time}`} onClick={() => void deleteIncident(i.id).then((undo) => toast('Écart supprimé', undo))} className="btn size-11 px-0">
                     <Trash2 aria-hidden="true" className="size-4" />
                   </button>
                 </div>
@@ -96,7 +97,7 @@ export function DaySheet({ date, settings, onClose }: { date: string; settings: 
             {/* Non contrôlé : le curseur ne saute pas pendant l'enregistrement. */}
             <textarea
               defaultValue={day.dayLogs[0]?.note}
-              onChange={(e) => void saveNote(date, e.target.value)}
+              onChange={(e) => void saveDayText(date, { note: e.target.value })}
               rows={4}
               className="rounded-xl border border-line bg-surface2 p-3 font-sans text-base"
             />

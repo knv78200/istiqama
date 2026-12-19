@@ -7,6 +7,7 @@ import { isLive, isSoftDay, softTarget } from '../engine/adaptive.ts'
 import { GROUPS, type Objective, type Rows } from '../db/schema.ts'
 import { shiftDate } from '../lib/date.ts'
 import { buzz } from '../lib/haptics.ts'
+import { toast } from '../lib/toast.ts'
 
 export const GROUP_NAMES: Record<Objective['group'], string> = { socle: 'Socles', progressif: 'Progressifs', bouclier: 'Boucliers' }
 
@@ -45,7 +46,7 @@ export function Objectives({ date, history }: { date: string; history?: boolean 
                   aria-pressed={!!log?.done}
                   onClick={() => {
                     buzz()
-                    void setObjectiveDone(date, o.id, !log?.done)
+                    void setObjectiveDone(date, o.id, !log?.done).then((undo) => toast(log?.done ? 'Objectif décoché' : 'Objectif validé', undo))
                   }}
                   className="card flex min-h-14 items-center gap-3 text-left transition active:scale-[0.98]"
                 >
@@ -91,7 +92,11 @@ function Tasbih({ date, objective, log }: { date: string; objective: Objective; 
           <button
             key={step}
             type="button"
-            onClick={async () => buzz((await addCount(date, objective, step)) ? [30, 60, 30] : 10)}
+            onClick={async () => {
+              const { reached, undo } = await addCount(date, objective, step)
+              buzz(reached ? [30, 60, 30] : 10)
+              toast(`+${step} ajouté`, undo)
+            }}
             className="btn min-h-12 px-0 transition active:scale-95"
           >
             +{step}
@@ -101,7 +106,7 @@ function Tasbih({ date, objective, log }: { date: string; objective: Objective; 
           type="button"
           aria-label={`Remettre à zéro : ${objective.title}`}
           disabled={!count}
-          onClick={() => confirm('Remettre le compteur du jour à zéro ?') && void resetCount(date, objective.id)}
+          onClick={() => void resetCount(date, objective.id).then((undo) => toast('Compteur remis à zéro', undo))}
           className="btn min-h-12 px-0 text-muted disabled:opacity-40"
         >
           <RotateCcw aria-hidden="true" className="size-4" />

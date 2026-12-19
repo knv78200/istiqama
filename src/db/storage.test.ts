@@ -33,7 +33,7 @@ test('les sauvegardes douteuses sont refusées', () => {
     'pas du json',
     'null',
     file(empty(), { app: 'autre' }),
-    file(empty(), { schemaVersion: 7 }),
+    file(empty(), { schemaVersion: 8 }),
     bad('incidents', { id: 1, date: '2026-12-19', time: '25:00', category: 'cat_a', triggers: [] }),
     bad('incidents', { id: 1, date: '2026-12-19', time: '23:00', category: 'cat_a', triggers: ['inconnu'] }),
     bad('settings', { id: 'app', discreet: false, prayer: { method: 'uoif', latitude: 90 } }),
@@ -66,7 +66,7 @@ test('le mode discret remplace les libellés sensibles', () => {
 test('les fichiers v1 et v2 sont lisibles', () => {
   const data = empty()
   data.settings.push({ id: 'app', discreet: true })
-  for (const schemaVersion of [1, 2, 3, 4, 5, 6]) assert.equal(parseBackup(file(data, { schemaVersion })).data.settings.length, 1)
+  for (const schemaVersion of [1, 2, 3, 4, 5, 6, 7]) assert.equal(parseBackup(file(data, { schemaVersion })).data.settings.length, 1)
 })
 
 test('horaires à Mantes-la-Jolie et prochaine prière', () => {

@@ -3,6 +3,7 @@ import { Heart, NotebookPen } from 'lucide-react'
 import { useState } from 'react'
 import { saveHadithNote, toggleFavorite } from '../db/actions.ts'
 import { db, useSettings } from '../db/db.ts'
+import { toast } from '../lib/toast.ts'
 import type { Hadith } from '../types/hadith.ts'
 
 export function HadithCard({ hadith: h, manuscript }: { hadith: Hadith; manuscript?: boolean }) {
@@ -27,7 +28,7 @@ export function HadithCard({ hadith: h, manuscript }: { hadith: Hadith; manuscri
         ))}
       </p>
       <div className="flex flex-wrap justify-center gap-2">
-        <button type="button" aria-pressed={favorite} onClick={() => void toggleFavorite(h.id)} className="btn flex-1 text-sm">
+        <button type="button" aria-pressed={favorite} onClick={() => void toggleFavorite(h.id).then((undo) => toast(favorite ? 'Retiré des favoris' : 'Ajouté aux favoris', undo))} className="btn flex-1 text-sm">
           <Heart aria-hidden="true" className={`size-4 ${favorite ? 'fill-gold text-gold' : ''}`} /> Favori
         </button>
         <button type="button" aria-expanded={open} onClick={() => setOpen(!open)} className="btn flex-1 text-sm whitespace-nowrap">

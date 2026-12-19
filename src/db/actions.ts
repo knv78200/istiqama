@@ -6,8 +6,19 @@ import type { Category, Objective, PrayerKey, PrayerStatus, Rows, Trigger } from
 const add = <T extends 'objectives' | 'incidents' | 'urgeWins'>(table: T, row: Omit<Rows[T], 'id'>) =>
   db.table<Omit<Rows[T], 'id'>, number>(table).add(row)
 
-export const setPrayer = (date: string, prayer: PrayerKey, status: PrayerStatus | undefined) =>
-  status ? db.prayerLogs.put({ date, prayer, status }) : db.prayerLogs.where({ date, prayer }).delete()
+/** Les écritures annulables renvoient de quoi revenir à l'état précédent. */
+export async function setPrayer(date: string, prayer: PrayerKey, status: PrayerStatus | undefined) {
+  const before = await db.prayerLogs.where({ date, prayer }).first()
+  if (status) await db.prayerLogs.put({ date, prayer, status })
+  else await db.prayerLogs.where({ date, prayer }).delete()
+  return () => (before ? db.prayerLogs.put(before) : db.prayerLogs.where({ date, prayer }).delete())
+}
+
+/** Rattrapage : la prière reste « manquée » dans l'historique. */
+export async function setQada(date: string, prayer: PrayerKey, qada: boolean) {
+  const row = await db.prayerLogs.where({ date, prayer }).first()
+  if (row) await db.prayerLogs.put({ ...row, qada })
+}
 
 const DEFAULT_OBJECTIVES = [
   { title: 'Lire 2 pages de Coran', group: 'socle' },
@@ -22,22 +33,34 @@ export const ensureDefaultObjectives = () =>
     for (const o of DEFAULT_OBJECTIVES) await add('objectives', { ...o, active: true, createdOn: localDate() })
   })
 
-export const setObjectiveDone = (date: string, objectiveId: number, done: boolean) =>
-  db.objectiveLogs.put({ date, objectiveId, done })
+const objectiveLog = (date: string, objectiveId: number) => db.objectiveLogs.where({ date, objectiveId }).first()
+const restoreLog = (date: string, objectiveId: number, before: Rows['objectiveLogs'] | undefined) => () =>
+  before ? db.objectiveLogs.put(before) : db.objectiveLogs.where({ date, objectiveId }).delete()
 
-/** Transaction : des appuis rapprochés s'additionnent sans se perdre. Renvoie true si la cible vient d'être atteinte. */
+export async function setObjectiveDone(date: string, objectiveId: number, done: boolean) {
+  const before = await objectiveLog(date, objectiveId)
+  await db.objectiveLogs.put({ date, objectiveId, done })
+  return restoreLog(date, objectiveId, before)
+}
+
+/** Transaction : des appuis rapprochés s'additionnent sans se perdre. `step` peut être négatif. */
 export const addCount = (date: string, { id, target = 0 }: Objective, step: number) =>
   db.transaction('rw', db.objectiveLogs, async () => {
-    const before = (await db.objectiveLogs.where({ date, objectiveId: id }).first())?.count ?? 0
-    const count = before + step
+    const row = await objectiveLog(date, id)
+    // Un objectif coché avant de devenir un compteur vaut sa cible.
+    const before = row?.count ?? (row?.done ? target : 0)
+    const count = Math.max(0, before + step)
     await db.objectiveLogs.put({ date, objectiveId: id, count, done: count >= target })
-    return before < target && count >= target
+    return { reached: before < target && count >= target, undo: restoreLog(date, id, row) }
   })
 
-export const resetCount = (date: string, objectiveId: number) =>
-  db.objectiveLogs.put({ date, objectiveId, count: 0, done: false })
+export async function resetCount(date: string, objectiveId: number) {
+  const before = await objectiveLog(date, objectiveId)
+  await db.objectiveLogs.put({ date, objectiveId, count: 0, done: false })
+  return restoreLog(date, objectiveId, before)
+}
 
-type ObjectiveInput = Pick<Objective, 'title' | 'group' | 'target' | 'until' | 'active'> & { id?: number }
+type ObjectiveInput = Pick<Objective, 'title' | 'group' | 'target' | 'unit' | 'until' | 'active'> & { id?: number }
 
 export const saveObjective = ({ id, ...fields }: ObjectiveInput) =>
   db.transaction('rw', db.objectives, db.objectiveLogs, async () => {
@@ -59,11 +82,13 @@ export const dismissProposal = (id: string, until: string) =>
     await saveSettings({ dismissed: [...others, { id, until }] })
   })
 
-export const toggleFavorite = (hadithId: string) =>
-  db.transaction('rw', db.settings, async () => {
+export async function toggleFavorite(hadithId: string): Promise<() => Promise<unknown>> {
+  await db.transaction('rw', db.settings, async () => {
     const list = (await getSettings()).favorites ?? []
     await saveSettings({ favorites: list.includes(hadithId) ? list.filter((x) => x !== hadithId) : [...list, hadithId] })
   })
+  return () => toggleFavorite(hadithId)
+}
 
 /** Une note par hadith, rattachée à son id : elle survit aux imports. Vide = supprimée. */
 export const saveHadithNote = (hadithId: string, text: string) =>
@@ -83,13 +108,24 @@ export const addIncident = (date: string, time: string, category: Category, trig
 export const updateIncident = (id: number, time: string, category: Category, triggers: Trigger[]) =>
   db.incidents.update(id, { time, category, triggers })
 
-export const deleteIncident = (id: number) => db.incidents.delete(id)
+export async function deleteIncident(id: number) {
+  const before = await db.incidents.get(id)
+  await db.incidents.delete(id)
+  return () => (before ? db.incidents.put(before) : undefined)
+}
 
-/** Note vide = pas de ligne, pour que la journée redevienne « vide ». */
-export const saveNote = (date: string, note: string) =>
-  note.trim() ? db.dayLogs.put({ date, note }) : db.dayLogs.delete(date)
+/** Note et intention partagent la ligne du jour ; vide = pas de ligne, la journée redevient « vide ». */
+export const saveDayText = (date: string, patch: { note?: string; intention?: string }) =>
+  db.transaction('rw', db.dayLogs, async () => {
+    const row = { ...(await db.dayLogs.get(date)), ...patch, date }
+    // Une ligne fictive réécrite par l'utilisateur devient réelle.
+    delete row.isDemo
+    if (row.note?.trim() || row.intention?.trim()) await db.dayLogs.put(row)
+    else await db.dayLogs.delete(date)
+  })
 
-export const addUrgeWin = () => add('urgeWins', { date: localDate(), time: localTime() })
+export const addUrgeWin = (date = localDate(), time = localTime()) => add('urgeWins', { date, time })
+export const deleteUrgeWin = (id: number) => db.urgeWins.delete(id)
 
 /** Des objectifs seuls ne comptent pas : ils sont créés d'office. */
 export async function hasUserData() {
