@@ -15,7 +15,7 @@ export function HadithCard({ hadith: h, manuscript }: { hadith: Hadith; manuscri
     <article className={manuscript ? 'flex flex-col gap-4 rounded-2xl border-4 border-double border-gold/60 bg-surface1 p-5 text-center' : 'card flex flex-col gap-3'}>
       {h.a_verifier && <p className="text-xs font-medium text-partielle">À vérifier</p>}
       <h3 className="text-sm text-gold">{h.titre_court}</h3>
-      <p className="font-serif text-xl leading-relaxed">{h.texte_fr}</p>
+      <p className="font-serif text-xl leading-relaxed whitespace-pre-line">{h.texte_fr}</p>
       <p className="text-sm text-muted">
         {h.recueil} · {h.reference}
       </p>

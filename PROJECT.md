@@ -129,6 +129,7 @@ Dès qu'un texte vérifié existe, le hadith du jour et le rappel n'utilisent pl
 - `npm audit` : alertes modérées dans les outils de build, absentes de l'application livrée.
 
 ## Journal
+- 2026-12-19 — Hadiths importés de www.hadithdujour.com (mentions légales : reproduction permise sans profit, sans modification, source citée). Uniquement Boukhari/Mouslim selon la référence du site ; non recoupés avec les recueils.
 - 2026-12-19 — Étape 1 terminée : socle PWA, design system, stockage, navigation, mode discret, PIN, export/import.
   Vérifié : 5 tests, build, aperçu 375 px et parcours Profil dans le navigateur intégré (dont rechargement hors-ligne).
   Non vérifié : installation et téléchargement de fichier sur un vrai téléphone (iOS / Android).
