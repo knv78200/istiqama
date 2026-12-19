@@ -16,8 +16,10 @@ import { saveSettings } from '../db/db.ts'
 import { CATEGORIES, type Settings } from '../db/schema.ts'
 import { loadSnapshot } from '../db/snapshot.ts'
 import { dailyCsv } from '../lib/csv.ts'
+import { importRappel } from '../db/rappel.ts'
 import { decrypt, encrypt } from '../lib/crypto.ts'
 import { isBackupStale, localDate } from '../lib/date.ts'
+import { pluralize } from '../utils/formatFr.ts'
 import { download } from '../lib/download.ts'
 import { label } from '../lib/labels.ts'
 import { hashPin, newSalt } from '../lib/pin.ts'
@@ -188,6 +190,20 @@ function BackupSection({ settings }: { settings: Settings }) {
     }
   }
 
+  async function onRappel(event: ChangeEvent<HTMLInputElement>) {
+    const input = event.target
+    const file = input.files?.[0]
+    if (!file) return
+    try {
+      setMessage(`Historique de « rappel » ajouté : ${pluralize(await importRappel(await file.text()), 'jour', 'jours')}.`)
+    } catch (e) {
+      const known = e instanceof Error && e.message.startsWith('Sauvegarde refusée')
+      setMessage(known ? e.message : 'L’import a échoué, vos données sont inchangées.')
+    } finally {
+      input.value = ''
+    }
+  }
+
   async function onCsv() {
     download(`istiqama-${localDate()}.csv`, dailyCsv(await loadSnapshot('0000-00-00', '9999-99-99')), 'text/csv')
   }
@@ -216,6 +232,10 @@ function BackupSection({ settings }: { settings: Settings }) {
         Exporter les journées (CSV)
       </button>
       <input ref={fileInput} type="file" accept=".json,application/json" hidden onChange={onImport} />
+      <label className="btn cursor-pointer text-sm">
+        Ajouter l’historique de « rappel »
+        <input type="file" accept=".json,application/json" className="sr-only" onChange={onRappel} />
+      </label>
       <p role="status" className="text-sm">
         {message}
       </p>

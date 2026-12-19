@@ -14,7 +14,10 @@ const floating = (d: Date) => `${localDate(d).replaceAll('-', '')}T${localTime(d
 const stamp = (d: Date) =>
   `${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}T${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}00Z`
 
-export function buildIcs(prefs: PrayerPrefs, reminders: Reminders, days: number, now = new Date()): string {
+export const EXTRA_NAMES = { adhkar: 'Adhkar du matin et du soir', risk: 'Heure à risque', bed: 'Heure du coucher' }
+export type Extras = { kinds: (keyof typeof EXTRA_NAMES)[]; riskTime?: string; bedAt?: (date: string) => string }
+
+export function buildIcs(prefs: PrayerPrefs, reminders: Reminders, days: number, now = new Date(), extras?: Extras): string {
   const events: string[] = []
   for (let i = 0; i < days; i++) {
     const day = addDays(now, i)
@@ -34,6 +37,35 @@ export function buildIcs(prefs: PrayerPrefs, reminders: Reminders, days: number,
         'ACTION:DISPLAY',
         `DESCRIPTION:${name}`,
         `TRIGGER:-PT${lead}M`,
+        'END:VALARM',
+        'END:VEVENT',
+      )
+    }
+  }
+  // Rappels sans alarme préalable, aux titres neutres : un agenda se lit par-dessus l'épaule.
+  for (let i = 0; extras && i < days; i++) {
+    const day = addDays(now, i)
+    const date = localDate(day)
+    const at = (time: string) => new Date(day.getFullYear(), day.getMonth(), day.getDate(), Number(time.slice(0, 2)), Number(time.slice(3)))
+    const times = prayerTimes(day, prefs)
+    const later = (d: Date) => new Date(d.getTime() + 20 * 60000)
+    const rows: [string, Date, string][] = []
+    if (extras.kinds.includes('adhkar')) rows.push(['adhkar-am', later(times.fajr), 'Adhkar du matin'], ['adhkar-pm', later(times.asr), 'Adhkar du soir'])
+    if (extras.kinds.includes('risk')) rows.push(['risque', at(extras.riskTime ?? '16:45'), 'Moment pour un dhikr'])
+    if (extras.kinds.includes('bed') && extras.bedAt) rows.push(['coucher', at(extras.bedAt(date)), 'Au lit, téléphone hors de la chambre'])
+    for (const [id, start, name] of rows) {
+      if (start < now) continue
+      events.push(
+        'BEGIN:VEVENT',
+        `UID:${date}-${id}@istiqama`,
+        `DTSTAMP:${stamp(now)}`,
+        `DTSTART:${floating(start)}`,
+        'DURATION:PT10M',
+        `SUMMARY:${name}`,
+        'BEGIN:VALARM',
+        'ACTION:DISPLAY',
+        `DESCRIPTION:${name}`,
+        'TRIGGER:PT0M',
         'END:VALARM',
         'END:VEVENT',
       )

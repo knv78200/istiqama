@@ -1,4 +1,4 @@
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { lazy, Suspense, useEffect, useState, useSyncExternalStore } from 'react'
 import { Urgence } from './components/Urgence.tsx'
 import { Toaster } from './components/Toaster.tsx'
 import { setHaptics } from './lib/haptics.ts'
@@ -6,7 +6,6 @@ import { label, setCategoryNames } from './lib/labels.ts'
 import { Onboarding } from './components/Onboarding.tsx'
 import { BottomNav, TABS, type TabId } from './components/BottomNav.tsx'
 import { useSettings } from './db/db.ts'
-import { Hadiths } from './pages/Hadiths.tsx'
 import { LockScreen } from './pages/LockScreen.tsx'
 import { Plan } from './pages/Plan.tsx'
 import { Profil } from './pages/Profil.tsx'
@@ -21,6 +20,9 @@ const subscribe = (onChange: () => void) => {
   addEventListener('hashchange', onChange)
   return () => removeEventListener('hashchange', onChange)
 }
+// Le recueil pèse : chargé à la première visite, mis en cache pour le hors-ligne.
+const Hadiths = lazy(() => import('./pages/Hadiths.tsx').then((m) => ({ default: m.Hadiths })))
+
 // Les anciennes adresses restent valables.
 const ALIASES: Record<string, TabId> = { '#calendrier': 'progres', '#stats': 'progres' }
 const currentTab = (): TabId => {
@@ -91,7 +93,9 @@ export function App() {
           ) : tab === 'progres' ? (
             <Progress settings={settings} />
           ) : tab === 'hadiths' ? (
-            <Hadiths settings={settings} />
+            <Suspense fallback={<p className="text-muted">Chargement…</p>}>
+              <Hadiths settings={settings} />
+            </Suspense>
           ) : (
             <Profil settings={settings} />
           )}

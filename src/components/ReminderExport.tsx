@@ -6,7 +6,8 @@ import { PRAYER_KEYS, type PrayerKey, type Settings } from '../db/schema.ts'
 import { DEFAULT_PREFS, PRAYER_NAMES } from '../engine/prayers.ts'
 import { localDate } from '../lib/date.ts'
 import { download } from '../lib/download.ts'
-import { buildIcs, DEFAULT_REMINDERS } from '../lib/ics.ts'
+import { bedtime } from '../lib/daily.ts'
+import { buildIcs, DEFAULT_REMINDERS, EXTRA_NAMES, type Extras } from '../lib/ics.ts'
 
 export function ReminderExport({ settings }: { settings: Settings }) {
   const reminders = settings.reminders ?? DEFAULT_REMINDERS
@@ -14,15 +15,23 @@ export function ReminderExport({ settings }: { settings: Settings }) {
   const set = (key: PrayerKey, lead: number | undefined) => saveSettings({ reminders: { ...reminders, [key]: lead } })
 
   function generate(days: number) {
-    download(`rappels-${localDate()}.ics`, buildIcs(settings.prayer ?? DEFAULT_PREFS, reminders, days), 'text/calendar')
+    download(`rappels-${localDate()}.ics`, buildIcs(settings.prayer ?? DEFAULT_PREFS, reminders, days, new Date(), extras), 'text/calendar')
     setMessage('Fichier créé : ouvrez-le avec votre agenda.')
   }
-  const none = PRAYER_KEYS.every((k) => reminders[k] === undefined)
+  const kinds = settings.extraReminders ?? (Object.keys(EXTRA_NAMES) as Extras['kinds'])
+  const extras: Extras = { kinds, riskTime: settings.riskTime, bedAt: (date) => bedtime(settings.planStart ?? date, date, settings.bedtime, settings.bedtimeGoal) }
+  const none = !kinds.length && PRAYER_KEYS.every((k) => reminders[k] === undefined)
 
   return (
     <details className="card">
       <Summary title="Rappels (.ics)" badge={PRAYER_KEYS.filter((k) => reminders[k] !== undefined).map((k) => PRAYER_NAMES[k]).join(', ') || 'aucun'} />
       <div className="mt-3 flex flex-col gap-3">
+        {(Object.keys(EXTRA_NAMES) as Extras['kinds']).map((kind) => (
+          <label key={kind} className="flex min-h-11 items-center gap-3">
+            <input type="checkbox" checked={kinds.includes(kind)} onChange={(e) => void saveSettings({ extraReminders: e.target.checked ? [...kinds, kind] : kinds.filter((k) => k !== kind) })} className="size-6 accent-emerald" />
+            {EXTRA_NAMES[kind]}
+          </label>
+        ))}
         {PRAYER_KEYS.map((key) => (
           <label key={key} className="flex min-h-11 items-center justify-between gap-3">
             {PRAYER_NAMES[key]}
