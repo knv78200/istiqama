@@ -9,10 +9,9 @@ export function report(data, name) {
     return false
   }
   console.log(`${name} : ${data.length} hadith(s), dont ${data.filter((h) => h.a_verifier).length} à vérifier`)
-  for (const [title, key] of [['Par recueil', 'recueil'], ['Par besoin', 'mood'], ['Par thème', 'categorie_principale']]) {
+  for (const [title, key] of [['Par recueil', 'recueil'], ['Par besoin', 'mood'], ['Par pertinence', 'pertinence']]) {
     console.log(`\n${title}`)
-    const counts = Object.groupBy(data, (h) => h[key])
-    for (const [value, rows] of Object.entries(counts)) console.log(`  ${value} : ${rows.length}`)
+    console.table(Object.fromEntries(Object.entries(Object.groupBy(data, (h) => h[key] ?? 'non classé')).map(([value, rows]) => [value, rows.length])))
   }
   return true
 }

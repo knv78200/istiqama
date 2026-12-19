@@ -71,7 +71,7 @@ Les saisies quotidiennes (dayLogs à urgeWins) ont un champ `isDemo?`.
 
 ## Hadiths
 
-**Règle absolue : aucun texte rédigé ou complété de mémoire** (ni par une personne pressée, ni par une IA). Chaque texte vient d'un recueil français vérifiable. Les 4 entrées livrées sont des emplacements vides.
+**Règle absolue : aucun texte rédigé ou complété de mémoire** (ni par une personne pressée, ni par une IA). Chaque texte vient d'un recueil français vérifiable. Le corpus livré vient de www.hadithdujour.com (non recoupé avec les recueils).
 
 ### Format attendu (tableau JSON, UTF-8 ; tous les champs obligatoires, aucun autre)
 ```json
@@ -103,6 +103,7 @@ npm run validate:hadiths
 npm test
 npm run build
 ```
+Après un import : `node scripts/clean-hadiths.mjs` (typographie). Champs facultatifs : `source_url` (https), `pertinence` (soutien, exhortation, etiquette_fiqh). Favoris et notes, rattachés à l’`id`, sont conservés.
 Même `id` : remplacé ; nouvel `id` : ajouté. Rien n'est écrit si un problème est détecté (le fichier externe et le résultat fusionné sont contrôlés). Ensuite, redéployer.
 
 ### Dans l'application
@@ -129,6 +130,7 @@ Dès qu'un texte vérifié existe, le hadith du jour et le rappel n'utilisent pl
 - `npm audit` : alertes modérées dans les outils de build, absentes de l'application livrée.
 
 ## Journal
+- v2 lot 4 : corpus nettoyé (`node scripts/clean-hadiths.mjs`, idempotent, classement dans `scripts/classement.mjs`) : 51 hadiths, 14 d’étiquette/fiqh masqués par défaut. 3 entrées retirées, attribuées à tort à Bukhari (Bayhaqi, Al-Adab al-Mufrad, Tarikh).
 - v2 lot 3 : calendrier avec deux repères, 4 vues, mois hégiriens, aperçu du jour, envies surmontées modifiables.
 - v2 lot 2 : « Aujourd’hui » refait (prière en cours, Qada, date hégirienne, pages de Coran, clôture de journée). Rangs : 0, 200, 600, 1300, 2500, 4500, 7500, 12000, 18000, 26000 XP. Le Coran devient un compteur de pages (`unit`), valeur XP inchangée.
 - v2 lot 1 : Sursaut flottant, annulation 5 s, contraste, barres de défilement, `utils/formatFr`. Schéma de sauvegarde 7 (champs facultatifs, index inchangés).

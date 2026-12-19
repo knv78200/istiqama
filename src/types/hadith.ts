@@ -1,6 +1,7 @@
 // Schéma strict des hadiths : partagé entre l'application et les scripts (Node exécute ce fichier tel quel).
 export const RECUEILS = ['Bukhari', 'Muslim', '40 an-Nawawi', 'Riyad as-Salihin'] as const
 export const MOODS = ['consolation', 'repentir', 'espoir', 'lutte', 'priere_groupe', 'constance'] as const
+export const PERTINENCES = ['soutien', 'exhortation', 'etiquette_fiqh'] as const
 export const PLACEHOLDER = '[À REMPLACER PAR TEXTE VÉRIFIÉ]'
 
 export type Recueil = (typeof RECUEILS)[number]
@@ -18,6 +19,8 @@ export type Hadith = {
   mood: Mood
   short_for_urge: boolean
   a_verifier: boolean
+  source_url?: string
+  pertinence?: (typeof PERTINENCES)[number]
 }
 
 const text = (v: unknown) => typeof v === 'string' && v.trim() !== ''
@@ -35,6 +38,8 @@ const FIELDS: Record<keyof Hadith, (v: unknown) => boolean> = {
   mood: (v) => (MOODS as readonly unknown[]).includes(v),
   short_for_urge: bool,
   a_verifier: bool,
+  source_url: (v) => v === undefined || (typeof v === 'string' && /^https:\/\/\S+$/.test(v)),
+  pertinence: (v) => v === undefined || (PERTINENCES as readonly unknown[]).includes(v),
 }
 
 /** Renvoie la liste des problèmes ; vide si le fichier est conforme. */
@@ -61,6 +66,10 @@ export function hadithErrors(data: unknown): string[] {
       if (twin) errors.push(`${name} : même texte que ${twin}`)
       else texts.set(key, name)
     }
+    if (typeof row.reference === 'string' && /https?:|www\./i.test(row.reference)) errors.push(`${name} : URL dans la référence (champ source_url)`)
+    if (typeof row.reference === 'string' && /Bayhaqi|Adab Al Moufrad|Tarikh/i.test(row.reference)) errors.push(`${name} : référence hors des recueils admis`)
+    if (row.a_verifier === false && typeof row.texte_fr === 'string' && (row.texte_fr.trim().length < 20 || /(\.\.\.|…|,)$/.test(row.texte_fr.trim())))
+      errors.push(`${name} : texte vide ou tronqué`)
     if (row.a_verifier === false && JSON.stringify(row).includes(PLACEHOLDER))
       errors.push(`${name} : un emplacement réservé doit garder a_verifier à true`)
   })

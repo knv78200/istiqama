@@ -19,22 +19,39 @@ const preferVerified = (list: Hadith[]) => {
   return verified.length ? verified : list
 }
 
-export const cleanReference = (h: Hadith) => h.reference.replace(/\s*—\s*source.*$/i, '')
+/** Les règles d'étiquette et de fiqh restent consultables, mais ne sont pas proposées d'office. */
+export const supportive = (h: Hadith) => h.pertinence !== 'etiquette_fiqh'
 
 /** Un texte qui commence au milieu d'une phrase n'a pas sa place à la une. */
+export const TAG_NAMES: Record<string, string> = {
+  consolation: 'Consolation',
+  repentir: 'Repentir',
+  espoir: 'Espoir',
+  lutte: 'Lutte',
+  priere_groupe: 'Prière en groupe',
+  fajr_icha: 'Fajr et Icha',
+  baisser_regard: 'Baisser le regard',
+  dhikr: 'Dhikr',
+  coran: 'Coran',
+  constance: 'Constance',
+  mosquee: 'Mosquée',
+}
+const RANK = { soutien: 0, exhortation: 1, etiquette_fiqh: 2 }
+export const byRelevance = (a: Hadith, b: Hadith) => RANK[a.pertinence ?? 'soutien'] - RANK[b.pertinence ?? 'soutien']
+
 const complete = (h: Hadith) => !/^(«\s*)?(certes le premier|et |mais |puis )/i.test(h.texte_fr)
 
 export function dailyHadith(date: string, list = HADITHS): Hadith | undefined {
-  const verified = preferVerified(list)
+  const verified = preferVerified(list.filter(supportive))
   const chosen = verified.filter(complete)
   const pool = chosen.length ? chosen : verified
   const day = Math.round((new Date(`${date}T12:00`).getTime() - new Date(2020, 0, 1, 12).getTime()) / 86_400_000)
   return pool[((day % pool.length) + pool.length) % pool.length]
 }
 
-const URGE: string[] = ['lutte', 'espoir', 'repentir']
+const URGE: string[] = ['lutte', 'espoir', 'repentir', 'baisser_regard']
 export function urgePool(list = HADITHS) {
-  const pool = preferVerified(list)
+  const pool = preferVerified(list.filter(supportive))
   const short = pool.filter((h) => h.short_for_urge)
   const themed = short.length ? short : pool.filter((h) => URGE.includes(h.mood) || h.tags.some((t) => URGE.includes(t)))
   return themed.length ? themed : pool

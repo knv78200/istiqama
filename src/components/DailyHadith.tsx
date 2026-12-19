@@ -2,7 +2,7 @@ import { Heart } from 'lucide-react'
 import { useState } from 'react'
 import { toggleFavorite } from '../db/actions.ts'
 import { useSettings } from '../db/db.ts'
-import { cleanReference, dailyHadith, MOOD_NAMES } from '../lib/hadiths.ts'
+import { dailyHadith, MOOD_NAMES } from '../lib/hadiths.ts'
 import { toast } from '../lib/toast.ts'
 import { HadithCard } from './HadithCard.tsx'
 import { Sheet } from './Sheet.tsx'
@@ -31,7 +31,7 @@ export function DailyHadith({ date }: { date: string }) {
         </button>
       </div>
       <p className={`font-serif text-lg whitespace-pre-line ${h.texte_fr.length > 280 ? 'line-clamp-5' : ''}`}>{h.texte_fr}</p>
-      <p className="text-xs text-muted">{cleanReference(h)}</p>
+      <p className="text-xs text-muted">{h.reference}</p>
       <button type="button" className="btn text-sm" onClick={() => setOpen(true)}>
         Lire en entier
       </button>

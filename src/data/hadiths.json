@@ -2,811 +2,892 @@
   {
     "id": "hdj-157",
     "recueil": "Bukhari",
-    "reference": "Rapporté par Boukhari dans son Sahih n°911 et Mouslim dans son Sahih n°2177 — source : www.hadithdujour.com",
+    "reference": "Sahih al-Bukhari n° 911 · Muslim n° 2177",
     "chapitre": "Mosquée",
     "titre_court": "Parmi les comportements à observer à la mosquée",
-    "texte_fr": "D'après Abdallah Ibn Omar (qu'Allah les agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) a interdit qu'un homme fasse lever son frère de l'endroit où il était assis puis il s'y assoit.\nIbn Jourayj a dit: J'ai dit à Nafi' (le rapporteur d'après Ibn Omar): Pour le vendredi ? Il a répondu: Pour le vendredi et autre.",
+    "texte_fr": "D’après Abdallah Ibn Omar (qu’Allah les agrée), le Prophète (que la prière d’Allah et Son salut soient sur lui) a interdit qu’un homme fasse lever son frère de l’endroit où il était assis puis il s’y assoit.\nIbn Jourayj a dit : J’ai dit à Nafi’ (le rapporteur d’après Ibn Omar) : Pour le vendredi ? Il a répondu : Pour le vendredi et autre.",
     "categorie_principale": "Mosquée",
     "tags": [
-      "mosquée"
+      "mosquee"
     ],
     "mood": "priere_groupe",
     "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "etiquette_fiqh"
   },
   {
     "id": "hdj-170",
     "recueil": "Bukhari",
-    "reference": "Rapporté par Boukhari dans son Sahih n°3256 et Mouslim dans son Sahih n°2831 — source : www.hadithdujour.com",
+    "reference": "Sahih al-Bukhari n° 3256 · Muslim n° 2831",
     "chapitre": "Paradis",
     "titre_court": "Les habitants du Paradis",
-    "texte_fr": "D'après Abou Said Al Khoudri (qu'Allah l'agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) a dit : « Certes les gens du paradis apercevront les gens des appartements au dessus d'eux comme vous voyez l'étoile filante dans l'horizon qui traverse l'horizon d'est en ouest, ceci à cause de la différence qu'il y a entre eux ».\nIls ont dit: Ô Messager d'Allah! Ceux-ci sont les degrés des prophètes, personne d'autre qu'eux ne peut les atteindre ?\nLe Prophète (que la prière d'Allah et Son salut soient sur lui) a dit: « Certes si, par celui qui détient mon âme dans sa main! Ce sont des hommes qui ont cru en Allah et ont rendus les prophètes véridiques ».",
+    "texte_fr": "D’après Abou Said Al Khoudri (qu’Allah l’agrée), le Prophète (que la prière d’Allah et Son salut soient sur lui) a dit : « Certes les gens du paradis apercevront les gens des appartements au dessus d’eux comme vous voyez l’étoile filante dans l’horizon qui traverse l’horizon d’est en ouest, ceci à cause de la différence qu’il y a entre eux ».\nIls ont dit : Ô Messager d’Allah ! Ceux-ci sont les degrés des prophètes, personne d’autre qu’eux ne peut les atteindre ?\nLe Prophète (que la prière d’Allah et Son salut soient sur lui) a dit : « Certes si, par celui qui détient mon âme dans sa main ! Ce sont des hommes qui ont cru en Allah et ont rendus les prophètes véridiques ».",
     "categorie_principale": "Paradis",
     "tags": [
-      "paradis"
+      "espoir"
     ],
     "mood": "espoir",
     "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "soutien"
   },
   {
     "id": "hdj-172",
     "recueil": "Bukhari",
-    "reference": "Rapporté par Boukhari dans son Sahih n°930 et Mouslim dans son Sahih n°875 — source : www.hadithdujour.com",
+    "reference": "Sahih al-Bukhari n° 930 · Muslim n° 875",
     "chapitre": "Mosquée",
     "titre_court": "Le fidèle qui entre à la mosquée durant le prêche du vendredi doit exécuter deux raka’as",
-    "texte_fr": "D'après Jabir Ibn Abdillah (qu'Allah l'agrée), un homme est venu alors que le Prophète (que la prière d'Allah et Son salut soient sur lui) faisait le sermon le jour du vendredi. Le Prophète (que la prière d'Allah et Son salut soient sur lui) lui a dit: « Est-ce que tu as prié ô untel ? ».\nIl a dit: Non.\nLe Prophète (que la prière d'Allah et Son salut soient sur lui) a dit: « Lève toi et prie deux raka'as ».",
+    "texte_fr": "D’après Jabir Ibn Abdillah (qu’Allah l’agrée), un homme est venu alors que le Prophète (que la prière d’Allah et Son salut soient sur lui) faisait le sermon le jour du vendredi. Le Prophète (que la prière d’Allah et Son salut soient sur lui) lui a dit : « Est-ce que tu as prié ô untel ? ».\nIl a dit : Non.\nLe Prophète (que la prière d’Allah et Son salut soient sur lui) a dit : « Lève toi et prie deux raka’as ».",
     "categorie_principale": "Mosquée",
     "tags": [
-      "mosquée"
+      "mosquee"
     ],
     "mood": "priere_groupe",
     "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "etiquette_fiqh"
   },
   {
     "id": "hdj-174",
     "recueil": "Bukhari",
-    "reference": "Rapporté par Boukhari dans son Sahih n°3241 et Mouslim dans son Sahih n°2737 — source : www.hadithdujour.com",
+    "reference": "Sahih al-Bukhari n° 3241 · Muslim n° 2737",
     "chapitre": "Paradis",
-    "titre_court": "Le paradis et l'enfer",
-    "texte_fr": "D'après Ibn Abbas (qu'Allah l'agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) a dit:\n« J'ai regardé dans le paradis et j'ai vu que la plupart de ses habitants sont des pauvres et je suis monté dans le feu et j'ai vu que la plupart de ses habitants sont des femmes ».",
+    "titre_court": "Le paradis et l’enfer",
+    "texte_fr": "D’après Ibn Abbas (qu’Allah l’agrée), le Prophète (que la prière d’Allah et Son salut soient sur lui) a dit :\n« J’ai regardé dans le paradis et j’ai vu que la plupart de ses habitants sont des pauvres et je suis monté dans le feu et j’ai vu que la plupart de ses habitants sont des femmes ».",
     "categorie_principale": "Paradis",
     "tags": [
-      "paradis"
+      "lutte"
     ],
     "mood": "espoir",
     "short_for_urge": true,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "exhortation"
   },
   {
     "id": "hdj-203",
     "recueil": "Muslim",
-    "reference": "Rapporté par Mouslim dans son Sahih n°881 — source : www.hadithdujour.com",
+    "reference": "Sahih Muslim n° 881",
     "chapitre": "Prière",
     "titre_court": "Les prières surérogatoires le vendredi",
-    "texte_fr": "D'après Abou Houreira (qu'Allah l'agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) a dit:\n« Celui d'entre vous qui prie après le joumou'a qu'il fasse 4 unités de prière ».",
+    "texte_fr": "D’après Abou Houreira (qu’Allah l’agrée), le Prophète (que la prière d’Allah et Son salut soient sur lui) a dit :\n« Celui d’entre vous qui prie après le joumou’a qu’il fasse 4 unités de prière ».",
     "categorie_principale": "Prière",
     "tags": [
-      "prière"
+      "constance"
     ],
     "mood": "constance",
     "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "etiquette_fiqh"
   },
   {
     "id": "hdj-224",
     "recueil": "Bukhari",
-    "reference": "Rapporté par Boukhari dans son Sahih n°7185 — source : www.hadithdujour.com",
+    "reference": "Sahih al-Bukhari n° 7185",
     "chapitre": "Péché et repentir",
     "titre_court": "De celui qui plaide intentionnellement une mauvaise cause et du péché qu’il commet",
-    "texte_fr": "D'après Oum Salama (qu'Allah l'agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) a dit:\n« Certes je ne suis qu'un homme auprès de qui on vient plaider. Peut-être que certains d'entre vous sont plus éloquents que d'autres alors je crois qu'il a dit vrai et je juge en sa faveur. Celui en faveur de qui j'ai jugé du droit d'un musulman alors il s'agit certes d'une partie du feu, qu'il la prenne ou qu'il la laisse ».",
+    "texte_fr": "D’après Oum Salama (qu’Allah l’agrée), le Prophète (que la prière d’Allah et Son salut soient sur lui) a dit :\n« Certes je ne suis qu’un homme auprès de qui on vient plaider. Peut-être que certains d’entre vous sont plus éloquents que d’autres alors je crois qu’il a dit vrai et je juge en sa faveur. Celui en faveur de qui j’ai jugé du droit d’un musulman alors il s’agit certes d’une partie du feu, qu’il la prenne ou qu’il la laisse ».",
     "categorie_principale": "Péché et repentir",
     "tags": [
-      "péché et repentir"
+      "repentir"
     ],
     "mood": "repentir",
     "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "exhortation"
   },
   {
     "id": "hdj-229",
     "recueil": "Bukhari",
-    "reference": "Rapporté par Boukhari dans son Sahih n°3327 et Mouslim dans son Sahih n°2834 — source : www.hadithdujour.com",
+    "reference": "Sahih al-Bukhari n° 3327 · Muslim n° 2834",
     "chapitre": "Paradis",
     "titre_court": "Les groupes qui entreront au Paradis",
-    "texte_fr": "D'après Abou Houreira (qu'Allah l'agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) a dit:\n« Certes le premier groupe qui va rentrer dans le paradis sera à l'image de la lune la nuit où elle est pleine, puis ceux qui les suivront seront plus lumineux que l'étoile la plus lumineuse du ciel.\nIls n'urineront pas, ne feront pas leurs besoins, ne cracheront pas et ne se moucheront pas. Leurs peignes seront en or, leurs transpiration sera du musc, leur encensoir est de bois.\nLeurs épouses seront les houris, leurs comportements seront comme celui d'un seul homme, ils seront à l'image de leur père Adam, 60 coudées dans le ciel ».",
+    "texte_fr": "D’après Abou Houreira (qu’Allah l’agrée), le Prophète (que la prière d’Allah et Son salut soient sur lui) a dit :\n« Certes le premier groupe qui va rentrer dans le paradis sera à l’image de la lune la nuit où elle est pleine, puis ceux qui les suivront seront plus lumineux que l’étoile la plus lumineuse du ciel.\nIls n’urineront pas, ne feront pas leurs besoins, ne cracheront pas et ne se moucheront pas. Leurs peignes seront en or, leurs transpiration sera du musc, leur encensoir est de bois.\nLeurs épouses seront les houris, leurs comportements seront comme celui d’un seul homme, ils seront à l’image de leur père Adam, 60 coudées dans le ciel ».",
     "categorie_principale": "Paradis",
     "tags": [
-      "paradis"
+      "espoir"
     ],
     "mood": "espoir",
     "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "soutien"
   },
   {
     "id": "hdj-259",
     "recueil": "Bukhari",
-    "reference": "Rapporté par Boukhari dans son Sahih n°953 — source : www.hadithdujour.com",
+    "reference": "Sahih al-Bukhari n° 953",
     "chapitre": "Prière",
-    "titre_court": "Le fait de manger des dattes le jour du 'Id Al Fitr avant de se rendre au moussalla pour la prière",
-    "texte_fr": "D'après Anas (qu'Allah l'agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) ne sortait pas le jour du fitr avant d'avoir mangé des dattes.",
+    "titre_court": "Le fait de manger des dattes le jour du ’Id Al Fitr avant de se rendre au moussalla pour la prière",
+    "texte_fr": "D’après Anas (qu’Allah l’agrée), le Prophète (que la prière d’Allah et Son salut soient sur lui) ne sortait pas le jour du fitr avant d’avoir mangé des dattes.",
     "categorie_principale": "Prière",
     "tags": [
-      "prière"
+      "constance"
     ],
     "mood": "constance",
     "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "etiquette_fiqh"
   },
   {
     "id": "hdj-287",
     "recueil": "Muslim",
-    "reference": "Rapporté par Mouslim dans son Sahih n°85 — source : www.hadithdujour.com",
+    "reference": "Sahih Muslim n° 85",
     "chapitre": "Prière",
     "titre_court": "Le mérite de la prière accomplie en son temps",
-    "texte_fr": "D'après Abdallah Ibn Mas'oud (qu'Allah l'agrée), j'ai questionné le Prophète (que la prière d'Allah et Son salut soient sur lui): Quel est l'oeuvre la plus aimée par Allah ?\nLe Prophète (que la prière d'Allah et Son salut soient sur lui) a dit: « La prière à son heure ».\nJ'ai dit: puis quoi ?\nLe Prophète (que la prière d'Allah et Son salut soient sur lui) a dit: « Puis le bon comportement avec les parents ».\nJ'ai dit: Puis quoi ?\nLe Prophète (que la prière d'Allah et Son salut soient sur lui): « Puis le djihad dans le sentier d'Allah ».",
+    "texte_fr": "D’après Abdallah Ibn Mas’oud (qu’Allah l’agrée), j’ai questionné le Prophète (que la prière d’Allah et Son salut soient sur lui) : Quel est l’oeuvre la plus aimée par Allah ?\nLe Prophète (que la prière d’Allah et Son salut soient sur lui) a dit : « La prière à son heure ».\nJ’ai dit : puis quoi ?\nLe Prophète (que la prière d’Allah et Son salut soient sur lui) a dit : « Puis le bon comportement avec les parents ».\nJ’ai dit : Puis quoi ?\nLe Prophète (que la prière d’Allah et Son salut soient sur lui) : « Puis le djihad dans le sentier d’Allah ».",
     "categorie_principale": "Prière",
     "tags": [
-      "prière"
+      "constance",
+      "priere_groupe"
     ],
     "mood": "constance",
     "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "soutien"
   },
   {
     "id": "hdj-289",
     "recueil": "Bukhari",
-    "reference": "Rapporté par Boukhari dans son Sahih n°3251 — source : www.hadithdujour.com",
+    "reference": "Sahih al-Bukhari n° 3251",
     "chapitre": "Paradis",
     "titre_court": "L’arbre du Paradis",
-    "texte_fr": "D'après Anas Ibn Malik (qu'Allah l'agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) a dit:\n« Il y a certes dans le paradis un arbre si grand que si un cavalier avançait dans son ombre durant 100 ans il ne l'aurait pas traversé ; si vous voulez lisez: -Dans une ombre étendue, une eau qui coule- [Sourate Al Waqi'a n°56 verset 30/31] ».",
+    "texte_fr": "D’après Anas Ibn Malik (qu’Allah l’agrée), le Prophète (que la prière d’Allah et Son salut soient sur lui) a dit :\n« Il y a certes dans le paradis un arbre si grand que si un cavalier avançait dans son ombre durant 100 ans il ne l’aurait pas traversé ; si vous voulez lisez : -Dans une ombre étendue, une eau qui coule- [Sourate Al Waqi’a n°56 verset 30/31] ».",
     "categorie_principale": "Paradis",
     "tags": [
-      "paradis"
+      "espoir"
     ],
     "mood": "espoir",
     "short_for_urge": true,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "soutien"
   },
   {
     "id": "hdj-305",
     "recueil": "Muslim",
-    "reference": "Rapporté par Mouslim dans son Sahih n°2312 — source : www.hadithdujour.com",
+    "reference": "Sahih Muslim n° 2312",
     "chapitre": "Prière",
-    "titre_court": "La générosité du prophète (que la prière d'Allah et son salut soient sur lui)",
-    "texte_fr": "D'après Anas Ibn Malik (qu'Allah l'agrée), on n'a jamais demandé une chose au Prophète (que la prière d'Allah et Son salut soient sur lui) pour l'islam sans qu'il ne l'ai donné. Un homme et venu et il lui a donné tout le bétail qu'il y avait entre deux montagnes. Alors cet homme est retourné vers son peuple et a dit: Ô vous le peuple, rentrez dans l'islam ! Certes Muhammad fait des dons et ne craint pas la pauvreté.",
+    "titre_court": "La générosité du prophète (que la prière d’Allah et son salut soient sur lui)",
+    "texte_fr": "D’après Anas Ibn Malik (qu’Allah l’agrée), on n’a jamais demandé une chose au Prophète (que la prière d’Allah et Son salut soient sur lui) pour l’islam sans qu’il ne l’ai donné. Un homme et venu et il lui a donné tout le bétail qu’il y avait entre deux montagnes. Alors cet homme est retourné vers son peuple et a dit : Ô vous le peuple, rentrez dans l’islam ! Certes Muhammad fait des dons et ne craint pas la pauvreté.",
     "categorie_principale": "Prière",
     "tags": [
-      "prière"
+      "constance"
     ],
     "mood": "constance",
     "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "soutien"
   },
   {
     "id": "hdj-313",
     "recueil": "Muslim",
-    "reference": "Rapporté par l'imam Mouslim dans son Sahih n°181 — source : www.hadithdujour.com",
+    "reference": "Sahih Muslim n° 181",
     "chapitre": "Paradis",
     "titre_court": "Une fois que les gens du Paradis y seront entrés",
-    "texte_fr": "D'après Souhayb (qu'Allah l'agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) a dit: « Lorsque les gens du paradis vont rentrer dans le paradis, Allah va dire: Voulez vous que je vous rajoute quelque chose? Ils vont dire: N'as-tu pas blanchit nos visages? Ne nous as-tu pas fait rentrer dans le paradis et tu nous a sauvé du feu?\nAlors il va lever le voile et il ne leur a pas été donné une chose qui est plus aimée que de regarder leur Seigneur ».\nPuis le Prophète (que la prière d'Allah et Son salut soient sur lui) récita le verset: -Pour ceux qui ont agis en bienfaisance il y a la belle récompense et un rajout- [Sourate Younous n°10 verset 26].",
+    "texte_fr": "D’après Souhayb (qu’Allah l’agrée), le Prophète (que la prière d’Allah et Son salut soient sur lui) a dit : « Lorsque les gens du paradis vont rentrer dans le paradis, Allah va dire : Voulez vous que je vous rajoute quelque chose ? Ils vont dire : N’as-tu pas blanchit nos visages ? Ne nous as-tu pas fait rentrer dans le paradis et tu nous a sauvé du feu ?\nAlors il va lever le voile et il ne leur a pas été donné une chose qui est plus aimée que de regarder leur Seigneur ».\nPuis le Prophète (que la prière d’Allah et Son salut soient sur lui) récita le verset : -Pour ceux qui ont agis en bienfaisance il y a la belle récompense et un rajout- [Sourate Younous n°10 verset 26].",
     "categorie_principale": "Paradis",
     "tags": [
-      "paradis"
+      "espoir",
+      "consolation"
     ],
     "mood": "espoir",
     "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "soutien"
   },
   {
     "id": "hdj-318",
     "recueil": "Muslim",
-    "reference": "Rapporté par Mouslim dans son Sahih n°2835 — source : www.hadithdujour.com",
+    "reference": "Sahih Muslim n° 2835",
     "chapitre": "Paradis",
     "titre_court": "Les délices dont jouissent les habitants du Paradis",
-    "texte_fr": "D'après Jabir (qu'Allah l'agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) a dit: « Certes les gens du paradis mangent et boivent mais ils ne crachent pas, ne font pas leurs besoins et n'urinent pas ».\nIls ont dit: Que devient la nourriture?\nLe Prophète (que la prière d'Allah et Son salut soient sur lui) a dit: « Ils rotent et ont de la sueur ayant le parfum du musc. Le tesbih et le tahmid leur est inspiré comme la respiration leur est inspirée ».",
+    "texte_fr": "D’après Jabir (qu’Allah l’agrée), le Prophète (que la prière d’Allah et Son salut soient sur lui) a dit : « Certes les gens du paradis mangent et boivent mais ils ne crachent pas, ne font pas leurs besoins et n’urinent pas ».\nIls ont dit : Que devient la nourriture ?\nLe Prophète (que la prière d’Allah et Son salut soient sur lui) a dit : « Ils rotent et ont de la sueur ayant le parfum du musc. Le tesbih et le tahmid leur est inspiré comme la respiration leur est inspirée ».",
     "categorie_principale": "Paradis",
     "tags": [
-      "paradis"
+      "espoir"
     ],
     "mood": "espoir",
     "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "soutien"
   },
   {
     "id": "hdj-338",
     "recueil": "Bukhari",
-    "reference": "Rapporté par Boukhari dans son Sahih n°5976 et Mouslim dans son Sahih n°88 — source : www.hadithdujour.com",
+    "reference": "Sahih al-Bukhari n° 5976 · Muslim n° 88",
     "chapitre": "Péché et repentir",
     "titre_court": "Les plus graves de tous les péchés",
-    "texte_fr": "D'après Abou Bakra (qu'Allah l'agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) a dit : « Ne vais-je pas vous informer des plus grands des grands péchés ? ».\nNous avons dit: Certes ô Messager d'Allah !\nIl a dit: « L'association à Allah, le mauvais comportement avec les parents ». Le Prophète (que la prière d'Allah et Son salut soient sur lui) était appuyé alors il s'est assis et a dit: « Certes la fausse parole et le faux témoignage, certes la fausse parole et le faux témoignage ».",
+    "texte_fr": "D’après Abou Bakra (qu’Allah l’agrée), le Prophète (que la prière d’Allah et Son salut soient sur lui) a dit : « Ne vais-je pas vous informer des plus grands des grands péchés ? ».\nNous avons dit : Certes ô Messager d’Allah !\nIl a dit : « L’association à Allah, le mauvais comportement avec les parents ». Le Prophète (que la prière d’Allah et Son salut soient sur lui) était appuyé alors il s’est assis et a dit : « Certes la fausse parole et le faux témoignage, certes la fausse parole et le faux témoignage ».",
     "categorie_principale": "Péché et repentir",
     "tags": [
-      "péché et repentir"
+      "repentir",
+      "lutte"
     ],
     "mood": "repentir",
     "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "exhortation"
   },
   {
     "id": "hdj-353",
     "recueil": "Muslim",
-    "reference": "Rapporté par Mouslim dans son Sahih n°663 — source : www.hadithdujour.com",
+    "reference": "Sahih Muslim n° 663",
     "chapitre": "Mosquée",
     "titre_court": "Les plus éloignés de la mosquée",
-    "texte_fr": "D'après Ubay Ibn Ka'b (qu'Allah l'agrée), il y avait un homme parmi les ansars dont personne n'habitait plus loin de la mosquée que lui et malgré cela il ne manquait aucune prière. Il lui a été dit: Si tu achetais un âne afin que tu le monte lorsque tu fais les trajets dans l'obscurité et sous la forte chaleur? Il a dit: Il ne me plairais pas que ma maison soit aux abords de la mosquée, certes je veux qu'il me soit écrit ma marche vers la mosquée et mon retour lorsque je retourne vers ma famille. Le Prophète (que la prière d'Allah et Son salut soient sur lui) lui a dit alors: « Certes Allah t'a rassemblé tout cela ».",
+    "texte_fr": "D’après Ubay Ibn Ka’b (qu’Allah l’agrée), il y avait un homme parmi les ansars dont personne n’habitait plus loin de la mosquée que lui et malgré cela il ne manquait aucune prière. Il lui a été dit : Si tu achetais un âne afin que tu le monte lorsque tu fais les trajets dans l’obscurité et sous la forte chaleur ? Il a dit : Il ne me plairais pas que ma maison soit aux abords de la mosquée, certes je veux qu’il me soit écrit ma marche vers la mosquée et mon retour lorsque je retourne vers ma famille. Le Prophète (que la prière d’Allah et Son salut soient sur lui) lui a dit alors : « Certes Allah t’a rassemblé tout cela ».",
     "categorie_principale": "Mosquée",
     "tags": [
-      "mosquée"
+      "mosquee",
+      "priere_groupe"
     ],
     "mood": "priere_groupe",
     "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "soutien"
   },
   {
     "id": "hdj-396",
     "recueil": "Bukhari",
-    "reference": "Rapporté par Boukhari dans son Sahih n°645 et Mouslim dans son Sahih n°650 — source : www.hadithdujour.com",
+    "reference": "Sahih al-Bukhari n° 645 · Muslim n° 650",
     "chapitre": "Prière",
     "titre_court": "Le mérite de la prière en commun par rapport à la prière effectuée seul",
-    "texte_fr": "D'après 'Abdallah Ibn 'Omar (qu'Allah les agrée lui et son père), le Prophète (que la prière d'Allah et Son salut soient sur lui) a dit: « La prière en groupe dépasse la prière de la personne seule de vingt sept degrés ».",
+    "texte_fr": "D’après ’Abdallah Ibn ’Omar (qu’Allah les agrée lui et son père), le Prophète (que la prière d’Allah et Son salut soient sur lui) a dit : « La prière en groupe dépasse la prière de la personne seule de vingt sept degrés ».",
     "categorie_principale": "Prière",
     "tags": [
-      "prière"
+      "priere_groupe",
+      "mosquee"
     ],
-    "mood": "constance",
+    "mood": "priere_groupe",
     "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "soutien"
   },
   {
     "id": "hdj-420",
     "recueil": "Muslim",
-    "reference": "Rapporté par Mouslim dans son Sahih n°224 — source : www.hadithdujour.com",
+    "reference": "Sahih Muslim n° 224",
     "chapitre": "Prière",
     "titre_court": "La prière sans ablutions et l’aumône provenant d’un escroc",
-    "texte_fr": "D'après Ibn Omar (qu'Allah les agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) a dit: « Une prière sans purification n'est pas acceptée de même qu'une aumône avec de l'argent volé ».",
+    "texte_fr": "D’après Ibn Omar (qu’Allah les agrée), le Prophète (que la prière d’Allah et Son salut soient sur lui) a dit : « Une prière sans purification n’est pas acceptée de même qu’une aumône avec de l’argent volé ».",
     "categorie_principale": "Prière",
     "tags": [
-      "prière"
+      "constance"
     ],
     "mood": "constance",
     "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "etiquette_fiqh"
   },
   {
     "id": "hdj-427",
     "recueil": "Muslim",
-    "reference": "Rapporté par Mouslim dans son Sahih n°494 — source : www.hadithdujour.com",
+    "reference": "Sahih Muslim n° 494",
     "chapitre": "Prière",
     "titre_court": "Comment accomplir la prosternation dans la prière",
-    "texte_fr": "D'après Al Bara Ibn Azib (qu'Allah l'agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) a dit: « Lorsque tu te prosternes alors pose tes mains et lève tes coudes ».",
+    "texte_fr": "D’après Al Bara Ibn Azib (qu’Allah l’agrée), le Prophète (que la prière d’Allah et Son salut soient sur lui) a dit : « Lorsque tu te prosternes alors pose tes mains et lève tes coudes ».",
     "categorie_principale": "Prière",
     "tags": [
-      "prière"
+      "constance"
     ],
     "mood": "constance",
     "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "etiquette_fiqh"
   },
   {
     "id": "hdj-430",
     "recueil": "Bukhari",
-    "reference": "Rapporté par Boukhari dans son Sahih n°637 et Mouslim dans son Sahih n°604 — source : www.hadithdujour.com",
+    "reference": "Sahih al-Bukhari n° 637 · Muslim n° 604",
     "chapitre": "Prière",
-    "titre_court": "Quand les fidèles doivent-ils se lever pour la prière ?",
-    "texte_fr": "D'après Abou Qatada (qu'Allah l'agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) a dit: « Lorsque l'on fait l'iqama pour la prière ne vous levez pas avant de me voir ».",
+    "titre_court": "Quand les fidèles doivent-ils se lever pour la prière ?",
+    "texte_fr": "D’après Abou Qatada (qu’Allah l’agrée), le Prophète (que la prière d’Allah et Son salut soient sur lui) a dit : « Lorsque l’on fait l’iqama pour la prière ne vous levez pas avant de me voir ».",
     "categorie_principale": "Prière",
     "tags": [
-      "prière"
+      "mosquee"
     ],
-    "mood": "constance",
+    "mood": "priere_groupe",
     "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "etiquette_fiqh"
   },
   {
     "id": "hdj-437",
     "recueil": "Bukhari",
-    "reference": "Rapporté par Boukhari dans son Sahih n°470 — source : www.hadithdujour.com",
+    "reference": "Sahih al-Bukhari n° 470",
     "chapitre": "Mosquée",
     "titre_court": "Le fait de hausser le ton dans la mosquée",
-    "texte_fr": "D'après Sa'id Ibn Yazid, j'étais assis dans la mosquée lorsque j'ai reçu un petit cailloux. J'ai regardé et j'ai vu Omar Ibn Al Khattab qui m'a dit alors: Va me chercher ces deux hommes. Alors je les ai apporté et il a dit: D'où est-ce que vous venez? Ils sont dit: Nous sommes des gens de Taïf. Alors il a dit: « Si vous étiez des gens d'ici je vous aurais frappé, vous élevez vos voix dans la mosquée du Prophète (que la prière d'Allah et Son salut soient sur lui) ».",
+    "texte_fr": "D’après Sa’id Ibn Yazid, j’étais assis dans la mosquée lorsque j’ai reçu un petit cailloux. J’ai regardé et j’ai vu Omar Ibn Al Khattab qui m’a dit alors : Va me chercher ces deux hommes. Alors je les ai apporté et il a dit : D’où est-ce que vous venez ? Ils sont dit : Nous sommes des gens de Taïf. Alors il a dit : « Si vous étiez des gens d’ici je vous aurais frappé, vous élevez vos voix dans la mosquée du Prophète (que la prière d’Allah et Son salut soient sur lui) ».",
     "categorie_principale": "Mosquée",
     "tags": [
-      "mosquée"
+      "mosquee"
     ],
     "mood": "priere_groupe",
     "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "etiquette_fiqh"
   },
   {
     "id": "hdj-448",
     "recueil": "Bukhari",
-    "reference": "Rapporté par Boukhari dans son Sahih n°3211 — source : www.hadithdujour.com",
+    "reference": "Sahih al-Bukhari n° 3211",
     "chapitre": "Mosquée",
     "titre_court": "Les anges aux portes des mosquées le vendredi",
-    "texte_fr": "D'après Abou Houreira (qu'Allah l'agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) a dit: « Quand c'est le jour du vendredi il y a à chacune des portes de la mosquée des anges qui notent les gens dans l'ordre. Lorsque l'imam s’assoit ils plient les feuillets et viennent écouter le rappel ».",
+    "texte_fr": "D’après Abou Houreira (qu’Allah l’agrée), le Prophète (que la prière d’Allah et Son salut soient sur lui) a dit : « Quand c’est le jour du vendredi il y a à chacune des portes de la mosquée des anges qui notent les gens dans l’ordre. Lorsque l’imam s’assoit ils plient les feuillets et viennent écouter le rappel ».",
     "categorie_principale": "Mosquée",
     "tags": [
-      "mosquée"
+      "mosquee"
     ],
     "mood": "priere_groupe",
     "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "soutien"
   },
   {
     "id": "hdj-493",
     "recueil": "Bukhari",
-    "reference": "Rapporté par Boukhari dans son Sahih n°6548 et Mouslim dans son Sahih n°2850 et les mots sont ceux de Mouslim — source : www.hadithdujour.com",
+    "reference": "Sahih al-Bukhari n° 6548 · Muslim n° 2850 (termes de Muslim)",
     "chapitre": "Paradis",
-    "titre_court": "L'éternité dans le paradis ou dans l'enfer",
-    "texte_fr": "D'après Ibn Omar (qu'Allah les agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) a dit: « Allah va faire entrer les gens du paradis dans le paradis et les gens du feu dans le feu. Puis un crieur parmi eux va se lever et va dire : ô gens du Paradis il n'y a pas de mort, ô gens de l'enfer il n'y a pas de mort. Chacun sera éternellement là où il est ».",
+    "titre_court": "L’éternité dans le paradis ou dans l’enfer",
+    "texte_fr": "D’après Ibn Omar (qu’Allah les agrée), le Prophète (que la prière d’Allah et Son salut soient sur lui) a dit : « Allah va faire entrer les gens du paradis dans le paradis et les gens du feu dans le feu. Puis un crieur parmi eux va se lever et va dire : ô gens du Paradis il n’y a pas de mort, ô gens de l’enfer il n’y a pas de mort. Chacun sera éternellement là où il est ».",
     "categorie_principale": "Paradis",
     "tags": [
-      "paradis"
+      "espoir"
     ],
     "mood": "espoir",
     "short_for_urge": true,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "soutien"
   },
   {
     "id": "hdj-505",
     "recueil": "Bukhari",
-    "reference": "Rapporté par Al Boukhari dans son Sahih n°6569 — source : www.hadithdujour.com",
+    "reference": "Sahih al-Bukhari n° 6569",
     "chapitre": "Paradis",
-    "titre_court": "La place qu'il aurait eu dans le paradis et dans le feu",
-    "texte_fr": "D'après Abou Houreira (qu'Allah l'agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) a dit:\n« Personne n'entre dans le paradis sans que la place qu'il aurait eu dans le feu s'il avait désobéi lui soit montrée, ceci afin qu'il augmente en remerciement. Et personne n'entre dans le feu sans que la place qu'il aurait eu dans le paradis s'il avait obéi lui soit montrée afin qu'elle soit une peine pour lui ».",
+    "titre_court": "La place qu’il aurait eu dans le paradis et dans le feu",
+    "texte_fr": "D’après Abou Houreira (qu’Allah l’agrée), le Prophète (que la prière d’Allah et Son salut soient sur lui) a dit :\n« Personne n’entre dans le paradis sans que la place qu’il aurait eu dans le feu s’il avait désobéi lui soit montrée, ceci afin qu’il augmente en remerciement. Et personne n’entre dans le feu sans que la place qu’il aurait eu dans le paradis s’il avait obéi lui soit montrée afin qu’elle soit une peine pour lui ».",
     "categorie_principale": "Paradis",
     "tags": [
-      "paradis"
+      "espoir",
+      "repentir"
     ],
     "mood": "espoir",
     "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "soutien"
   },
   {
     "id": "hdj-600",
     "recueil": "Bukhari",
-    "reference": "Rapporté par Boukhari n°1147 et Mouslim n°738 — source : www.hadithdujour.com",
+    "reference": "Sahih al-Bukhari n° 1147 · Muslim n° 738",
     "chapitre": "Prière",
     "titre_court": "La prière du Prophète durant le Ramadan",
-    "texte_fr": "Abou Salama Ibn 'Abder Rahman (qu'Allah l'agrée) a interrogé 'Aicha (qu'Allah l'agrée) sur la prière du Prophète (que la prière d'Allah et Son salut soient sur lui) durant le Ramadan, elle a répondu: « Le Prophète (que la prière d'Allah et Son salut soient sur lui) ne priait pas plus de 11 unités de prières que ce soit durant le Ramadan ou hors du Ramadan. Il priait 4 unités de prière, ne demande pas sur leurs perfections et leurs longueurs. Puis il priait 4 unités de prière, ne demande pas sur leurs perfections et leurs longueurs. Puis il priait 3 unités de prière ».",
+    "texte_fr": "Abou Salama Ibn ’Abder Rahman (qu’Allah l’agrée) a interrogé ’Aicha (qu’Allah l’agrée) sur la prière du Prophète (que la prière d’Allah et Son salut soient sur lui) durant le Ramadan, elle a répondu : « Le Prophète (que la prière d’Allah et Son salut soient sur lui) ne priait pas plus de 11 unités de prières que ce soit durant le Ramadan ou hors du Ramadan. Il priait 4 unités de prière, ne demande pas sur leurs perfections et leurs longueurs. Puis il priait 4 unités de prière, ne demande pas sur leurs perfections et leurs longueurs. Puis il priait 3 unités de prière ».",
     "categorie_principale": "Prière",
     "tags": [
-      "prière"
+      "constance"
     ],
     "mood": "constance",
     "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "etiquette_fiqh"
   },
   {
     "id": "hdj-660",
     "recueil": "Bukhari",
-    "reference": "Rapporté par Boukhari dans son Sahih n°528 et Mouslim dans son Sahih n°667 — source : www.hadithdujour.com",
+    "reference": "Sahih al-Bukhari n° 528 · Muslim n° 667",
     "chapitre": "Péché et repentir",
     "titre_court": "Les 5 prières par lesquelles Allah efface les péchés",
-    "texte_fr": "D'après Abou Houreira (qu'Allah l'agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) a dit: « Voyez-vous si l'un de vous avait devant sa porte un fleuve et qu'il s'y baigne 5 fois par jour, resterait-il une quelconque saleté? ».\nIls ont dit: Il ne va rester aucune saleté.\nLe Prophète (que la prière d'Allah et Son salut soient sur lui) a dit alors: « Ceci est l'exemple des 5 prières par lesquelles Allah efface les péchés ».",
+    "texte_fr": "D’après Abou Houreira (qu’Allah l’agrée), le Prophète (que la prière d’Allah et Son salut soient sur lui) a dit : « Voyez-vous si l’un de vous avait devant sa porte un fleuve et qu’il s’y baigne 5 fois par jour, resterait-il une quelconque saleté ? ».\nIls ont dit : Il ne va rester aucune saleté.\nLe Prophète (que la prière d’Allah et Son salut soient sur lui) a dit alors : « Ceci est l’exemple des 5 prières par lesquelles Allah efface les péchés ».",
     "categorie_principale": "Péché et repentir",
     "tags": [
-      "péché et repentir"
+      "repentir",
+      "espoir",
+      "constance"
     ],
     "mood": "repentir",
     "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "soutien"
   },
   {
     "id": "hdj-820",
     "recueil": "Muslim",
-    "reference": "Rapporté par Mouslim dans son Sahih n°2759 — source : www.hadithdujour.com",
+    "reference": "Sahih Muslim n° 2759",
     "chapitre": "Péché et repentir",
     "titre_court": "Certes Allah tend sa main la nuit pour que se repente celui qui a péché ...",
-    "texte_fr": "D'après Abou Moussa (qu'Allah l'agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) a dit: « Certes Allah tend sa main la nuit pour que se repente celui qui a péché la journée et il tend sa main la journée pour que se repente celui qui a péché la nuit jusqu'à ce que le soleil se lève de son coucher ».",
+    "texte_fr": "D’après Abou Moussa (qu’Allah l’agrée), le Prophète (que la prière d’Allah et Son salut soient sur lui) a dit : « Certes Allah tend sa main la nuit pour que se repente celui qui a péché la journée et il tend sa main la journée pour que se repente celui qui a péché la nuit jusqu’à ce que le soleil se lève de son coucher ».",
     "categorie_principale": "Péché et repentir",
     "tags": [
-      "péché et repentir"
+      "repentir",
+      "espoir"
     ],
     "mood": "repentir",
     "short_for_urge": true,
-    "a_verifier": false
-  },
-  {
-    "id": "hdj-851",
-    "recueil": "Bukhari",
-    "reference": "Rapporté par Boukhari dans son livre Tarikh et authentifié par Cheikh Albani dans Sahih Targhib n°2816 — source : www.hadithdujour.com",
-    "chapitre": "Prière",
-    "titre_court": "Il n'a pas été oeuvré une chose meilleure que la prière ...",
-    "texte_fr": "D'après Abou Houreira (qu'Allah l'agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) a dit: « Il n'a pas été oeuvré une chose meilleure que la prière, réconcilier entre les gens et pratiquer un bon comportement entre les musulmans ».",
-    "categorie_principale": "Prière",
-    "tags": [
-      "prière"
-    ],
-    "mood": "constance",
-    "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "soutien"
   },
   {
     "id": "hdj-949",
     "recueil": "Bukhari",
-    "reference": "Rapporté par Boukhari dans son Sahih n°1147 et Mouslim dans son Sahih n°738 — source : www.hadithdujour.com",
+    "reference": "Sahih al-Bukhari n° 1147 · Muslim n° 738",
     "chapitre": "Prière",
     "titre_court": "La prière de nuit du Prophète durant le Ramadan",
-    "texte_fr": "Abou Salama Ibn Abder Rahman a interrogé Aicha (qu'Allah l'agrée) sur la prière du Prophète (que la prière d'Allah et Son salut soient sur lui) durant le Ramadan.\nElle a répondu: « Le Prophète (que la prière d'Allah et Son salut soient sur lui) ne priait pas plus de 11 unités de prières que ce soit durant le ramadan ou hors du ramadan. Il priait 4 unités de prière, ne demande pas sur leur perfection et leurs longeurs. Puis il priait 4 unités de prière, ne demande pas sur leur perfection et leurs longueurs. Puis il priait 3 unités de prière ».",
+    "texte_fr": "Abou Salama Ibn Abder Rahman a interrogé Aicha (qu’Allah l’agrée) sur la prière du Prophète (que la prière d’Allah et Son salut soient sur lui) durant le Ramadan.\nElle a répondu : « Le Prophète (que la prière d’Allah et Son salut soient sur lui) ne priait pas plus de 11 unités de prières que ce soit durant le ramadan ou hors du ramadan. Il priait 4 unités de prière, ne demande pas sur leur perfection et leurs longeurs. Puis il priait 4 unités de prière, ne demande pas sur leur perfection et leurs longueurs. Puis il priait 3 unités de prière ».",
     "categorie_principale": "Prière",
     "tags": [
-      "prière"
+      "constance"
     ],
     "mood": "constance",
     "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "etiquette_fiqh"
   },
   {
     "id": "hdj-1053",
     "recueil": "Bukhari",
-    "reference": "Rapporté par Boukhari dans son Sahih n°3820 et Mouslim dans son Sahih n°2432 — source : www.hadithdujour.com",
+    "reference": "Sahih al-Bukhari n° 3820 · Muslim n° 2432",
     "chapitre": "Paradis",
-    "titre_court": "Annonce lui la bonne nouvelle d'un palais de perles au paradis ...",
-    "texte_fr": "D'après Abou Houreira (qu'Allah l'agrée), Jibril est venu un jour au Prophète (que la prière d'Allah et Son salut soient sur lui) et lui dit: « Ô Messager d'Allah, voici Khadidja qui vient à toi portant un récipient contenant un condiment, de la nourriture ou de l'eau. Quand elle arrivera, transmets lui le salam de son Seigneur ainsi que le mien et annonce lui la bonne nouvelle d'un palais de perles au paradis exempt de tout bruit et de toute fatigue ».",
+    "titre_court": "Annonce lui la bonne nouvelle d’un palais de perles au paradis ...",
+    "texte_fr": "D’après Abou Houreira (qu’Allah l’agrée), Jibril est venu un jour au Prophète (que la prière d’Allah et Son salut soient sur lui) et lui dit : « Ô Messager d’Allah, voici Khadidja qui vient à toi portant un récipient contenant un condiment, de la nourriture ou de l’eau. Quand elle arrivera, transmets lui le salam de son Seigneur ainsi que le mien et annonce lui la bonne nouvelle d’un palais de perles au paradis exempt de tout bruit et de toute fatigue ».",
     "categorie_principale": "Paradis",
     "tags": [
-      "paradis"
+      "consolation",
+      "espoir"
     ],
-    "mood": "espoir",
+    "mood": "consolation",
     "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "soutien"
   },
   {
     "id": "hdj-1154",
     "recueil": "Muslim",
-    "reference": "Rapporté par Mouslim dans son Sahih n°2738 — source : www.hadithdujour.com",
+    "reference": "Sahih Muslim n° 2738",
     "chapitre": "Paradis",
     "titre_court": "Certes les femmes sont les moins nombreuses des habitants du paradis",
-    "texte_fr": "D'après Imran Ibn Husayn (qu'Allah les l'agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) a dit: « Certes les femmes sont les moins nombreuses des habitants du paradis ».",
+    "texte_fr": "D’après Imran Ibn Husayn (qu’Allah les l’agrée), le Prophète (que la prière d’Allah et Son salut soient sur lui) a dit : « Certes les femmes sont les moins nombreuses des habitants du paradis ».",
     "categorie_principale": "Paradis",
     "tags": [
-      "paradis"
+      "lutte"
     ],
     "mood": "espoir",
     "short_for_urge": true,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "exhortation"
   },
   {
     "id": "hdj-1207",
     "recueil": "Muslim",
-    "reference": "Rapporté par l'imam Mouslim dans son Sahih n°181 — source : www.hadithdujour.com",
+    "reference": "Sahih Muslim n° 181",
     "chapitre": "Paradis",
     "titre_court": "Le plus grand des bienfaits dans le paradis",
-    "texte_fr": "D'après Souhayb (qu'Allah l'agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) a dit: « Lorsque les gens du paradis vont rentrer dans le paradis, Allah va dire: Voulez vous que je vous rajoute quelque chose ?\nIls vont dire: N'as-tu pas blanchi nos visages ? Ne nous as-tu pas fait rentrer dans le paradis et tu nous a sauvé du feu ?\nAlors il va lever le voile et il ne leur sera pas été donné une chose qui leur sera plus aimée que de regarder leur Seigneur » puis le Prophète (que la prière d'Allah et Son salut soient sur lui) récita le verset: - Pour ceux qui ont agis en bienfaisance il y a la belle récompense et un rajout- [Sourate Younous n°10 verset 26].",
+    "texte_fr": "D’après Souhayb (qu’Allah l’agrée), le Prophète (que la prière d’Allah et Son salut soient sur lui) a dit : « Lorsque les gens du paradis vont rentrer dans le paradis, Allah va dire : Voulez vous que je vous rajoute quelque chose ?\nIls vont dire : N’as-tu pas blanchi nos visages ? Ne nous as-tu pas fait rentrer dans le paradis et tu nous a sauvé du feu ?\nAlors il va lever le voile et il ne leur sera pas été donné une chose qui leur sera plus aimée que de regarder leur Seigneur » puis le Prophète (que la prière d’Allah et Son salut soient sur lui) récita le verset : - Pour ceux qui ont agis en bienfaisance il y a la belle récompense et un rajout- [Sourate Younous n°10 verset 26].",
     "categorie_principale": "Paradis",
     "tags": [
-      "paradis"
+      "espoir"
     ],
     "mood": "espoir",
     "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "soutien"
   },
   {
     "id": "hdj-1213",
     "recueil": "Muslim",
-    "reference": "Rapporté par Mouslim dans son Sahih n°82 — source : www.hadithdujour.com",
+    "reference": "Sahih Muslim n° 82",
     "chapitre": "Prière",
-    "titre_court": "L'abandon de la prière",
-    "texte_fr": "D'après Jabir (qu'Allah l'agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) a dit: « Certes entre un homme et l'association et la mécréance il y a l'abandon de la prière ».",
+    "titre_court": "L’abandon de la prière",
+    "texte_fr": "D’après Jabir (qu’Allah l’agrée), le Prophète (que la prière d’Allah et Son salut soient sur lui) a dit : « Certes entre un homme et l’association et la mécréance il y a l’abandon de la prière ».",
     "categorie_principale": "Prière",
     "tags": [
-      "prière"
+      "constance",
+      "lutte"
     ],
     "mood": "constance",
-    "short_for_urge": false,
-    "a_verifier": false
+    "short_for_urge": true,
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "exhortation"
   },
   {
     "id": "hdj-1268",
     "recueil": "Bukhari",
-    "reference": "Rapporté par Al Boukhari dans son Sahih n°6675 — source : www.hadithdujour.com",
+    "reference": "Sahih al-Bukhari n° 6675",
     "chapitre": "Péché et repentir",
     "titre_court": "Parmi les grands péchés",
-    "texte_fr": "D'après Abdallah Ibn 'Amr Ibn Al 'As (qu'Allah les agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) a dit: « Les grands péchés sont: l'association à Allah, le mauvais comportement envers les parents, tuer une âme et le serment mensonger pour prendre l'argent d'un musulman ».",
+    "texte_fr": "D’après Abdallah Ibn ’Amr Ibn Al ’As (qu’Allah les agrée), le Prophète (que la prière d’Allah et Son salut soient sur lui) a dit : « Les grands péchés sont : l’association à Allah, le mauvais comportement envers les parents, tuer une âme et le serment mensonger pour prendre l’argent d’un musulman ».",
     "categorie_principale": "Péché et repentir",
     "tags": [
-      "péché et repentir"
+      "repentir"
     ],
     "mood": "repentir",
     "short_for_urge": true,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "exhortation"
   },
   {
     "id": "hdj-1469",
     "recueil": "Muslim",
-    "reference": "Rapporté par Mouslim dans son Sahih n°190 — source : www.hadithdujour.com",
+    "reference": "Sahih Muslim n° 190",
     "chapitre": "Péché et repentir",
-    "titre_court": "J'ai fait des péchés que je ne vois pas ici",
-    "texte_fr": "D'après Abou Dhar (qu'Allah l'agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) a dit : « Je connais certes le dernier des gens de l'enfer qui en sortira et le dernier des gens du paradis qui y rentrera.\nC'est un homme qui sera amené le jour du jugement et il sera dit : Présentez lui ses petits péchés et élevez lui ses grands péchés.\nAlors il lui sera dit : Tu as fait tel jour, telle et telle chose, tu as fait tel jour telle et telle chose.\nIl dira : Oui.\nIl ne pourra rien réfuter car il craindra que ses grands péchés ne lui soient présentés.\nIl lui sera dit : Tu as à la place de chaque péché une bonne action.\nIl va alors dire : Ô Seigneur ! J'ai fait des péchés que je ne vois pas ici ».\nAbou Dhar (qu'Allah l'agrée) a dit : J'ai certes vu le Prophète (que la prière d'Allah et Son salut soient sur lui) rire au point de laisser apparaître ses molaires.",
+    "titre_court": "J’ai fait des péchés que je ne vois pas ici",
+    "texte_fr": "D’après Abou Dhar (qu’Allah l’agrée), le Prophète (que la prière d’Allah et Son salut soient sur lui) a dit : « Je connais certes le dernier des gens de l’enfer qui en sortira et le dernier des gens du paradis qui y rentrera.\nC’est un homme qui sera amené le jour du jugement et il sera dit : Présentez lui ses petits péchés et élevez lui ses grands péchés.\nAlors il lui sera dit : Tu as fait tel jour, telle et telle chose, tu as fait tel jour telle et telle chose.\nIl dira : Oui.\nIl ne pourra rien réfuter car il craindra que ses grands péchés ne lui soient présentés.\nIl lui sera dit : Tu as à la place de chaque péché une bonne action.\nIl va alors dire : Ô Seigneur ! J’ai fait des péchés que je ne vois pas ici ».\nAbou Dhar (qu’Allah l’agrée) a dit : J’ai certes vu le Prophète (que la prière d’Allah et Son salut soient sur lui) rire au point de laisser apparaître ses molaires.",
     "categorie_principale": "Péché et repentir",
     "tags": [
-      "péché et repentir"
+      "repentir",
+      "espoir"
     ],
     "mood": "repentir",
     "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "soutien"
   },
   {
     "id": "hdj-1533",
     "recueil": "Muslim",
-    "reference": "Rapporté par Mouslim dans son Sahih n°2590 — source : www.hadithdujour.com",
+    "reference": "Sahih Muslim n° 2590",
     "chapitre": "Péché et repentir",
     "titre_court": "Couvrir les péchés des musulmans",
-    "texte_fr": "D'après Abou Houreira (qu'Allah l'agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) a dit: « Aucun serviteur ne couvre un serviteur dans la vie d'ici-bas sans qu'Allah ne le couvre le jour du jugement ».",
+    "texte_fr": "D’après Abou Houreira (qu’Allah l’agrée), le Prophète (que la prière d’Allah et Son salut soient sur lui) a dit : « Aucun serviteur ne couvre un serviteur dans la vie d’ici-bas sans qu’Allah ne le couvre le jour du jugement ».",
     "categorie_principale": "Péché et repentir",
     "tags": [
-      "péché et repentir"
+      "consolation",
+      "repentir"
     ],
-    "mood": "repentir",
+    "mood": "consolation",
     "short_for_urge": true,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "soutien"
   },
   {
     "id": "hdj-1612",
     "recueil": "Bukhari",
-    "reference": "Rapporté par Boukhari dans son Sahih n°38 et Mouslim dans son Sahih n°760 — source : www.hadithdujour.com",
+    "reference": "Sahih al-Bukhari n° 38 · Muslim n° 760",
     "chapitre": "Péché et repentir",
     "titre_court": "Il lui est pardonné ses péchés précédents",
-    "texte_fr": "D'après Abou Houreira (qu'Allah l'agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) a dit: « Celui qui jeûne le Ramadan avec foi et en espérant la récompense il lui est pardonné ses péchés précédents ».",
+    "texte_fr": "D’après Abou Houreira (qu’Allah l’agrée), le Prophète (que la prière d’Allah et Son salut soient sur lui) a dit : « Celui qui jeûne le Ramadan avec foi et en espérant la récompense il lui est pardonné ses péchés précédents ».",
     "categorie_principale": "Péché et repentir",
     "tags": [
-      "péché et repentir"
+      "repentir",
+      "espoir"
     ],
     "mood": "repentir",
     "short_for_urge": true,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "soutien"
   },
   {
     "id": "hdj-1687",
     "recueil": "Bukhari",
-    "reference": "Rapporté par Boukhari dans son Sahih n°662 et Mouslim dans son Sahih n°669 — source : www.hadithdujour.com",
+    "reference": "Sahih al-Bukhari n° 662 · Muslim n° 669",
     "chapitre": "Paradis",
     "titre_court": "Allah lui prépare une demeure au paradis",
-    "texte_fr": "D'après Abou Houreira (qu'Allah l'agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) a dit : « Celui qui part à la mosquée ou en revient, Allah lui prépare une demeure au paradis chaque fois qu'il part ou revient ».",
+    "texte_fr": "D’après Abou Houreira (qu’Allah l’agrée), le Prophète (que la prière d’Allah et Son salut soient sur lui) a dit : « Celui qui part à la mosquée ou en revient, Allah lui prépare une demeure au paradis chaque fois qu’il part ou revient ».",
     "categorie_principale": "Paradis",
     "tags": [
-      "paradis"
+      "mosquee",
+      "espoir"
     ],
-    "mood": "espoir",
+    "mood": "priere_groupe",
     "short_for_urge": true,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "soutien"
   },
   {
     "id": "hdj-1741",
     "recueil": "Muslim",
-    "reference": "Rapporté par Mouslim dans son Sahih n°423 — source : www.hadithdujour.com",
+    "reference": "Sahih Muslim n° 423",
     "chapitre": "Prière",
-    "titre_court": "Ne vas-tu pas accomplir ta prière correctement ?!",
-    "texte_fr": "D'après Abou Houreira (qu'Allah l'agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) a prié un jour en tant qu'imam et quand il a terminé il a dit: « Ô untel ! Ne vas-tu pas accomplir ta prière correctement ?! Celui qui prie ne doit-il pas regarder comment il prie ?! Car certes il prie pour sa propre personne. Certes, par Allah, je vous vois derrière mon dos comme je vous vois devant moi ».",
+    "titre_court": "Ne vas-tu pas accomplir ta prière correctement ?!",
+    "texte_fr": "D’après Abou Houreira (qu’Allah l’agrée), le Prophète (que la prière d’Allah et Son salut soient sur lui) a prié un jour en tant qu’imam et quand il a terminé il a dit : « Ô untel ! Ne vas-tu pas accomplir ta prière correctement ?! Celui qui prie ne doit-il pas regarder comment il prie ?! Car certes il prie pour sa propre personne. Certes, par Allah, je vous vois derrière mon dos comme je vous vois devant moi ».",
     "categorie_principale": "Prière",
     "tags": [
-      "prière"
+      "constance"
     ],
     "mood": "constance",
     "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "exhortation"
   },
   {
     "id": "hdj-1790",
     "recueil": "Bukhari",
-    "reference": "Rapporté par Boukhari dans son Sahih n°3327 et Mouslim dans son Sahih n°2834 — source : www.hadithdujour.com",
+    "reference": "Sahih al-Bukhari n° 3327 · Muslim n° 2834",
     "chapitre": "Paradis",
     "titre_court": "La description des gens du paradis",
-    "texte_fr": "D'après Abou Houreira (qu'Allah l'agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) a dit: « Certes le premier groupe qui va rentrer dans le paradis sera à l'image de la lune, la nuit où elle est pleine, puis ceux qui les suivront seront plus lumineux que l'étoile la plus lumineuse du ciel.\nIls n'urineront pas, ne feront pas leurs besoins, ne cracheront pas et ne se moucheront pas. Leurs peignes seront en or, leur transpiration sera du musc, leur encensoir sera de bois.\nLeurs épouses seront les houris, leurs comportements seront comme celui d'un seul homme, ils seront à l'image de leur père Adam, 60 coudées dans le ciel ».",
+    "texte_fr": "D’après Abou Houreira (qu’Allah l’agrée), le Prophète (que la prière d’Allah et Son salut soient sur lui) a dit : « Certes le premier groupe qui va rentrer dans le paradis sera à l’image de la lune, la nuit où elle est pleine, puis ceux qui les suivront seront plus lumineux que l’étoile la plus lumineuse du ciel.\nIls n’urineront pas, ne feront pas leurs besoins, ne cracheront pas et ne se moucheront pas. Leurs peignes seront en or, leur transpiration sera du musc, leur encensoir sera de bois.\nLeurs épouses seront les houris, leurs comportements seront comme celui d’un seul homme, ils seront à l’image de leur père Adam, 60 coudées dans le ciel ».",
     "categorie_principale": "Paradis",
     "tags": [
-      "paradis"
+      "espoir"
     ],
     "mood": "espoir",
     "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "soutien"
   },
   {
     "id": "hdj-1829",
     "recueil": "Bukhari",
-    "reference": "Rapporté par Boukhari dans son Sahih n°1333 et Mouslim dans son Sahih n°951 — source : www.hadithdujour.com",
+    "reference": "Sahih al-Bukhari n° 1333 · Muslim n° 951",
     "chapitre": "Prière",
     "titre_court": "La description de la prière mortuaire 1/4",
-    "texte_fr": "La prière mortuaire (salat janaza) est une prière qui se prie debout, sans faire d'inclinaison ni de prosternation et elle se compose de 4 tekbir (c'est à dire qu'on dit 4 fois -Allahou Akbar-)\nD'après Abou Houreira (qu'Allah l'agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) a informé de la mort du Najachi le jour où il est mort.\nIl est sorti avec ses compagnons à l'endroit de la prière, les a mis en rang et a prié sur lui 4 tekbir.",
+    "texte_fr": "La prière mortuaire (salat janaza) est une prière qui se prie debout, sans faire d’inclinaison ni de prosternation et elle se compose de 4 tekbir (c’est à dire qu’on dit 4 fois -Allahou Akbar-)\nD’après Abou Houreira (qu’Allah l’agrée), le Prophète (que la prière d’Allah et Son salut soient sur lui) a informé de la mort du Najachi le jour où il est mort.\nIl est sorti avec ses compagnons à l’endroit de la prière, les a mis en rang et a prié sur lui 4 tekbir.",
     "categorie_principale": "Prière",
     "tags": [
-      "prière"
+      "constance"
     ],
     "mood": "constance",
     "short_for_urge": false,
-    "a_verifier": false
-  },
-  {
-    "id": "hdj-1903",
-    "recueil": "Bukhari",
-    "reference": "Rapporté par Al Bayhaqi dans As Sounan Al Koubra n°6993 et authentifié par Cheikh Albani dans Moukhtasar Sahih Al Boukhari vol 1 p 388 — source : www.hadithdujour.com",
-    "chapitre": "Prière",
-    "titre_court": "La description de la prière mortuaire 2/4",
-    "texte_fr": "3. On fait le second tekbir -Allahou Akbar- en levant les mains\nD'après Nafi', 'Abdallah Ibn 'Omar levait ses mains à chacun des tekbir de la janaza.",
-    "categorie_principale": "Prière",
-    "tags": [
-      "prière"
-    ],
-    "mood": "constance",
-    "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "etiquette_fiqh"
   },
   {
     "id": "hdj-2015",
     "recueil": "Bukhari",
-    "reference": "Rapporté par Boukhari dans son sahih n°5984 et Mouslim dans son Sahih n°2556 — source : www.hadithdujour.com",
+    "reference": "Sahih al-Bukhari n° 5984 · Muslim n° 2556",
     "chapitre": "Paradis",
     "titre_court": "Ne rentre pas dans le paradis une personne qui coupe les liens de parenté",
-    "texte_fr": "D'après Joubayr Ibn Mout'im (qu'Allah l'agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) a dit : « Ne rentre pas dans le paradis une personne qui coupe les liens de parenté ».",
+    "texte_fr": "D’après Joubayr Ibn Mout’im (qu’Allah l’agrée), le Prophète (que la prière d’Allah et Son salut soient sur lui) a dit : « Ne rentre pas dans le paradis une personne qui coupe les liens de parenté ».",
     "categorie_principale": "Paradis",
     "tags": [
-      "paradis"
+      "repentir"
     ],
-    "mood": "espoir",
+    "mood": "repentir",
     "short_for_urge": true,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "exhortation"
   },
   {
     "id": "hdj-2204",
     "recueil": "Muslim",
-    "reference": "Rapporté par Mouslim dans son Sahih n°634 — source : www.hadithdujour.com",
+    "reference": "Sahih Muslim n° 634",
     "chapitre": "Prière",
-    "titre_court": "Le mérite de la prière du Sobh et du 'Asr",
-    "texte_fr": "D'après 'Oumara Ibn Rouayba (qu'Allah l'agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) a dit: « Ne rentre pas dans le feu une personne qui a prié avant le lever du soleil et avant son coucher ».",
+    "titre_court": "Le mérite de la prière du Sobh et du ’Asr",
+    "texte_fr": "D’après ’Oumara Ibn Rouayba (qu’Allah l’agrée), le Prophète (que la prière d’Allah et Son salut soient sur lui) a dit : « Ne rentre pas dans le feu une personne qui a prié avant le lever du soleil et avant son coucher ».",
     "categorie_principale": "Prière",
     "tags": [
-      "prière"
+      "fajr_icha",
+      "constance",
+      "espoir"
     ],
     "mood": "constance",
-    "short_for_urge": false,
-    "a_verifier": false
+    "short_for_urge": true,
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "soutien"
   },
   {
     "id": "hdj-2423",
     "recueil": "Bukhari",
-    "reference": "Rapporté par Boukhari dans son Sahih n°704 — source : www.hadithdujour.com",
+    "reference": "Sahih al-Bukhari n° 704",
     "chapitre": "Prière",
-    "titre_court": "L'imam doit prier une prière légère",
-    "texte_fr": "D'après Abou Mass'oud (qu'Allah l'agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) a dit: « Ô vous les gens! Il y a certes parmi vous des gens qui font fuir les autres !\nAinsi celui qui est imam pour les gens qu'il allège la prière car il y a derrière lui le faible, le vieux et celui qui est occupé ».",
+    "titre_court": "L’imam doit prier une prière légère",
+    "texte_fr": "D’après Abou Mass’oud (qu’Allah l’agrée), le Prophète (que la prière d’Allah et Son salut soient sur lui) a dit : « Ô vous les gens ! Il y a certes parmi vous des gens qui font fuir les autres !\nAinsi celui qui est imam pour les gens qu’il allège la prière car il y a derrière lui le faible, le vieux et celui qui est occupé ».",
     "categorie_principale": "Prière",
     "tags": [
-      "prière"
+      "priere_groupe"
     ],
-    "mood": "constance",
+    "mood": "priere_groupe",
     "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "etiquette_fiqh"
   },
   {
     "id": "hdj-2569",
     "recueil": "Muslim",
-    "reference": "Rapporté par Mouslim dans son Sahih n°759 — source : www.hadithdujour.com",
+    "reference": "Sahih Muslim n° 759",
     "chapitre": "Prière",
     "titre_court": "Le mérite et les règles de la prière de nuit durant le Ramadan",
-    "texte_fr": "D'après Abou Houreira (qu'Allah l'agrée) : Le Prophète (que la prière d'Allah et Son salut soient sur lui) exhortait les gens à propos de la prière de nuit durant le mois de Ramadan sans qu'il ne la leur impose.\nIl disait : « Celui qui prie les nuits du mois de Ramadan avec foi et en recherchant par cela la récompense, il lui est pardonné ses péchés précédents ».",
+    "texte_fr": "D’après Abou Houreira (qu’Allah l’agrée) : Le Prophète (que la prière d’Allah et Son salut soient sur lui) exhortait les gens à propos de la prière de nuit durant le mois de Ramadan sans qu’il ne la leur impose.\nIl disait : « Celui qui prie les nuits du mois de Ramadan avec foi et en recherchant par cela la récompense, il lui est pardonné ses péchés précédents ».",
     "categorie_principale": "Prière",
     "tags": [
-      "prière"
+      "constance",
+      "espoir",
+      "repentir"
     ],
     "mood": "constance",
-    "short_for_urge": false,
-    "a_verifier": false
+    "short_for_urge": true,
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "soutien"
   },
   {
     "id": "hdj-2971",
     "recueil": "Bukhari",
-    "reference": "Rapporté par Boukhari dans son Sahih n°2097 et Mouslim dans son Sahih n°715 — source : www.hadithdujour.com",
+    "reference": "Sahih al-Bukhari n° 2097 · Muslim n° 715",
     "chapitre": "Mosquée",
-    "titre_court": "Le fait de se rendre à la mosquée et d'y prier deux unités de prière quand on revient de voyage",
-    "texte_fr": "D'après Jabir Ibn 'Abdillah (qu'Allah les agrée lui et son père) : Je suis sorti avec le Prophète (que la prière d'Allah et Son salut soient sur lui) lors d'une bataille. Mon chameau a ralenti et s'est fatigué et ainsi le Prophète (que la prière d'Allah et Son salut soient sur lui) est arrivé avant moi et je suis arrivé au matin.\nJe suis allé à la mosquée et je l'ai trouvé devant la porte.\nIl m'a dit: « C'est maintenant que tu arrives ? ».\nJ'ai dit : Oui.\nLe Prophète (que la prière d'Allah et Son salut soient sur lui) a dit : « Alors laisse ton chameau, rentre et prie deux unités de prière ».\nJe suis donc rentré, j'ai prié puis je suis revenu.",
+    "titre_court": "Le fait de se rendre à la mosquée et d’y prier deux unités de prière quand on revient de voyage",
+    "texte_fr": "D’après Jabir Ibn ’Abdillah (qu’Allah les agrée lui et son père) : Je suis sorti avec le Prophète (que la prière d’Allah et Son salut soient sur lui) lors d’une bataille. Mon chameau a ralenti et s’est fatigué et ainsi le Prophète (que la prière d’Allah et Son salut soient sur lui) est arrivé avant moi et je suis arrivé au matin.\nJe suis allé à la mosquée et je l’ai trouvé devant la porte.\nIl m’a dit : « C’est maintenant que tu arrives ? ».\nJ’ai dit : Oui.\nLe Prophète (que la prière d’Allah et Son salut soient sur lui) a dit : « Alors laisse ton chameau, rentre et prie deux unités de prière ».\nJe suis donc rentré, j’ai prié puis je suis revenu.",
     "categorie_principale": "Mosquée",
     "tags": [
-      "mosquée"
+      "mosquee"
     ],
     "mood": "priere_groupe",
     "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "etiquette_fiqh"
   },
   {
     "id": "hdj-2979",
     "recueil": "Muslim",
-    "reference": "Rapporté par Mouslim dans son Sahih n°882 — source : www.hadithdujour.com",
+    "reference": "Sahih Muslim n° 882",
     "chapitre": "Prière",
-    "titre_court": "La prière surérogatoire après le joumou'a",
-    "texte_fr": "D'après Nafi' : Lorsque 'Abdallah Ibn 'Omar (qu'Allah les agrée lui et son père) avait prié la prière du joumou'a, il partait et priait deux unités de prière chez lui puis il disait : Le Prophète (que la prière d'Allah et Son salut soient sur lui) faisait cela.",
+    "titre_court": "La prière surérogatoire après le joumou’a",
+    "texte_fr": "D’après Nafi’ : Lorsque ’Abdallah Ibn ’Omar (qu’Allah les agrée lui et son père) avait prié la prière du joumou’a, il partait et priait deux unités de prière chez lui puis il disait : Le Prophète (que la prière d’Allah et Son salut soient sur lui) faisait cela.",
     "categorie_principale": "Prière",
     "tags": [
-      "prière"
+      "constance"
     ],
     "mood": "constance",
     "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "etiquette_fiqh"
   },
   {
     "id": "hdj-2985",
     "recueil": "Bukhari",
-    "reference": "Rapporté par Boukhari dans son Sahih n°2707 et Mouslim dans son Sahih n°1009 — source : www.hadithdujour.com",
+    "reference": "Sahih al-Bukhari n° 2707 · Muslim n° 1009",
     "chapitre": "Mosquée",
     "titre_court": "Tous les pas que tu fais vers la mosquée sont une aumône",
-    "texte_fr": "D'après Abou Houreira (qu'Allah l'agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) a dit: « Il y a une aumône qui est obligatoire pour chaque articulation des gens chaque jour que le soleil se lève.\nLe fait de réconcilier deux personnes est une aumône, le fait que tu aides un homme à monter sur sa monture ou en lui passant une chose lui appartenant alors qu'il est dessus est une aumône, la bonne parole est une aumône, tous les pas que tu fais vers la mosquée sont une aumône et le fait que tu retires un objet gênant du chemin est une aumône ».",
+    "texte_fr": "D’après Abou Houreira (qu’Allah l’agrée), le Prophète (que la prière d’Allah et Son salut soient sur lui) a dit : « Il y a une aumône qui est obligatoire pour chaque articulation des gens chaque jour que le soleil se lève.\nLe fait de réconcilier deux personnes est une aumône, le fait que tu aides un homme à monter sur sa monture ou en lui passant une chose lui appartenant alors qu’il est dessus est une aumône, la bonne parole est une aumône, tous les pas que tu fais vers la mosquée sont une aumône et le fait que tu retires un objet gênant du chemin est une aumône ».",
     "categorie_principale": "Mosquée",
     "tags": [
-      "mosquée"
+      "mosquee",
+      "constance"
     ],
     "mood": "priere_groupe",
     "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "soutien"
   },
   {
     "id": "hdj-3102",
     "recueil": "Muslim",
-    "reference": "Rapporté par Mouslim dans son Sahih n°13 — source : www.hadithdujour.com",
+    "reference": "Sahih Muslim n° 13",
     "chapitre": "Paradis",
-    "titre_court": "S'il s'accroche à ce qui lui a été ordonné il rentrera dans le paradis",
-    "texte_fr": "D'après Abou Ayoub Al Ansari (qu'Allah l'agrée) : Un homme est venu au Prophète (que la prière d'Allah et Son salut soient sur lui) et a dit : Montre moi une oeuvre que je pourrais pratiquer et qui me rapprocherait du paradis et m'éloignerait du feu.\nLe Prophète (que la prière d'Allah et Son salut soient sur lui) a dit : « Tu adores Allah et tu ne Lui associes rien, tu accomplies la prière, tu t’acquittes de la zakat et tu lies tes liens de parenté ».\nQuand l'homme est parti le Prophète (que la prière d'Allah et Son salut soient sur lui) a dit : « S'il s'accroche à ce qui lui a été ordonné il rentrera dans le paradis ».",
+    "titre_court": "S’il s’accroche à ce qui lui a été ordonné il rentrera dans le paradis",
+    "texte_fr": "D’après Abou Ayoub Al Ansari (qu’Allah l’agrée) : Un homme est venu au Prophète (que la prière d’Allah et Son salut soient sur lui) et a dit : Montre moi une oeuvre que je pourrais pratiquer et qui me rapprocherait du paradis et m’éloignerait du feu.\nLe Prophète (que la prière d’Allah et Son salut soient sur lui) a dit : « Tu adores Allah et tu ne Lui associes rien, tu accomplies la prière, tu t’acquittes de la zakat et tu lies tes liens de parenté ».\nQuand l’homme est parti le Prophète (que la prière d’Allah et Son salut soient sur lui) a dit : « S’il s’accroche à ce qui lui a été ordonné il rentrera dans le paradis ».",
     "categorie_principale": "Paradis",
     "tags": [
-      "paradis"
+      "espoir",
+      "constance"
     ],
     "mood": "espoir",
     "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "soutien"
   },
   {
     "id": "hdj-3125",
     "recueil": "Bukhari",
-    "reference": "Rapporté par Boukhari dans son Sahih n°2397 — source : www.hadithdujour.com",
+    "reference": "Sahih al-Bukhari n° 2397",
     "chapitre": "Péché et repentir",
     "titre_court": "Je demande protection auprès de Toi contre les péchés et contre la dette",
-    "texte_fr": "D'après 'Aicha (qu'Allah l'agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) invoquait dans sa prière en disant : -Ô Allah ! Je demande protection auprès de Toi contre les péchés et contre la dette-.\nQuelqu'un lui a dit : Ô Messager d'Allah ! Tu demandes souvent protection contre la dette !\nLe Prophète (que la prière d'Allah et Son salut soient sur lui) a dit : « Certes lorsqu'un homme est endetté il parle et ment et il promet mais ne tient pas ses promesses ».",
+    "texte_fr": "D’après ’Aicha (qu’Allah l’agrée), le Prophète (que la prière d’Allah et Son salut soient sur lui) invoquait dans sa prière en disant : -Ô Allah ! Je demande protection auprès de Toi contre les péchés et contre la dette-.\nQuelqu’un lui a dit : Ô Messager d’Allah ! Tu demandes souvent protection contre la dette !\nLe Prophète (que la prière d’Allah et Son salut soient sur lui) a dit : « Certes lorsqu’un homme est endetté il parle et ment et il promet mais ne tient pas ses promesses ».",
     "categorie_principale": "Péché et repentir",
     "tags": [
-      "péché et repentir"
+      "repentir",
+      "lutte"
     ],
     "mood": "repentir",
     "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "exhortation"
   },
   {
     "id": "hdj-3495",
     "recueil": "Bukhari",
-    "reference": "Rapporté par Boukhari dans son Sahih n°6569 — source : www.hadithdujour.com",
+    "reference": "Sahih al-Bukhari n° 6569",
     "chapitre": "Paradis",
-    "titre_court": "Il n'y a personne qui rentre dans le paradis sans que...",
-    "texte_fr": "D'après Abou Houreira (qu'Allah l'agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) a dit: « Il n'y a personne qui rentre dans le paradis sans que la place qu'il aurait occupé dans le feu s'il avait mal agit lui soit montrée afin qu'il soit encore plus reconnaissant.\nEt il n'y a personne qui rentre dans le feu sans que la place qu'il aurait occupé dans le paradis s'il avait bien agit ne lui soit montrée afin que ceci soit un regret pour lui ».",
+    "titre_court": "Il n’y a personne qui rentre dans le paradis sans que...",
+    "texte_fr": "D’après Abou Houreira (qu’Allah l’agrée), le Prophète (que la prière d’Allah et Son salut soient sur lui) a dit : « Il n’y a personne qui rentre dans le paradis sans que la place qu’il aurait occupé dans le feu s’il avait mal agit lui soit montrée afin qu’il soit encore plus reconnaissant.\nEt il n’y a personne qui rentre dans le feu sans que la place qu’il aurait occupé dans le paradis s’il avait bien agit ne lui soit montrée afin que ceci soit un regret pour lui ».",
     "categorie_principale": "Paradis",
     "tags": [
-      "paradis"
+      "espoir"
     ],
     "mood": "espoir",
     "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "soutien"
   },
   {
     "id": "hdj-4123",
     "recueil": "Muslim",
-    "reference": "Rapporté par Mouslim dans son Sahih n°1162 — source : www.hadithdujour.com",
+    "reference": "Sahih Muslim n° 1162",
     "chapitre": "Péché et repentir",
-    "titre_court": "Le jeûne du jour de 'Arafat permet d'expier deux années de péchés",
-    "texte_fr": "Le jour de 'Arafat 1445 sera le 15 Juin 2024.\nإن شاء الله\nConsulter le dossier complet sur les mérites du jour de 'Arafat et les règles relatives au jeûne de ce jour :\nLe jeûne du jour de 'Arafat permet d'expier deux années de péchés\nD'après Abou Qatada (qu'Allah l'agrée) : Le Prophète (que la prière d'Allah et Son salut soient sur lui) a été interrogé concernant le jeûne du jour de 'Arafat. Il a dit: « Il expie l'année précédente et l'année en cours ».",
+    "titre_court": "Le jeûne du jour de ’Arafat permet d’expier deux années de péchés",
+    "texte_fr": "Le jour de ’Arafat 1445 sera le 15 Juin 2024.\nإن شاء الله\nConsulter le dossier complet sur les mérites du jour de ’Arafat et les règles relatives au jeûne de ce jour :\nLe jeûne du jour de ’Arafat permet d’expier deux années de péchés\nD’après Abou Qatada (qu’Allah l’agrée) : Le Prophète (que la prière d’Allah et Son salut soient sur lui) a été interrogé concernant le jeûne du jour de ’Arafat. Il a dit : « Il expie l’année précédente et l’année en cours ».",
     "categorie_principale": "Péché et repentir",
     "tags": [
-      "péché et repentir"
+      "repentir",
+      "espoir"
     ],
     "mood": "repentir",
     "short_for_urge": false,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "soutien"
   },
   {
     "id": "hdj-5143",
     "recueil": "Muslim",
-    "reference": "Rapporté par Mouslim dans son Sahih n°1162 — source : www.hadithdujour.com",
+    "reference": "Sahih Muslim n° 1162",
     "chapitre": "Péché et repentir",
-    "titre_court": "Le jeûne du jour de 'Arafat permet d'expier deux années de péchés",
-    "texte_fr": "Le jour de 'Arafat 1447 sera le mardi 26 Mai 2026.\nإن شاء الله\nConsulter le dossier complet sur les mérites du jour de 'Arafat et les règles relatives au jeûne de ce jour :\nLe jeûne du jour de 'Arafat permet d'expier deux années de péchés\nD'après Abou Qatada (qu'Allah l'agrée) : Le Prophète (que la prière d'Allah et Son salut soient sur lui) a été interrogé concernant le jeûne du jour de 'Arafat. Il a dit: « Il expie l'année précédente et l'année en cours ».",
+    "titre_court": "Le jeûne du jour de ’Arafat permet d’expier deux années de péchés",
+    "texte_fr": "Le jour de ’Arafat 1447 sera le mardi 26 Mai 2026.\nإن شاء الله\nConsulter le dossier complet sur les mérites du jour de ’Arafat et les règles relatives au jeûne de ce jour :\nLe jeûne du jour de ’Arafat permet d’expier deux années de péchés\nD’après Abou Qatada (qu’Allah l’agrée) : Le Prophète (que la prière d’Allah et Son salut soient sur lui) a été interrogé concernant le jeûne du jour de ’Arafat. Il a dit : « Il expie l’année précédente et l’année en cours ».",
     "categorie_principale": "Péché et repentir",
     "tags": [
-      "péché et repentir"
+      "repentir",
+      "espoir"
     ],
     "mood": "repentir",
     "short_for_urge": false,
-    "a_verifier": false
-  },
-  {
-    "id": "hdj-5468",
-    "recueil": "Bukhari",
-    "reference": "Rapporté par Boukhari dans Al Adab Al Moufrad n°401 et authentifié par Cheikh Albani dans la Silsila Sahiha n°637 — source : www.hadithdujour.com",
-    "chapitre": "Péché et repentir",
-    "titre_court": "Parmi les effets néfastes des péchés",
-    "texte_fr": "D'après Anas Ibn Malik (qu'Allah l'agrée), le Prophète (que la prière d'Allah et Son salut soient sur lui) a dit : « Il n'y a pas deux personnes qui se sont aimées pour Allah puis ont été séparées si ce n'est à cause d'un péché qui a été commis par l'un d'eux ».",
-    "categorie_principale": "Péché et repentir",
-    "tags": [
-      "péché et repentir"
-    ],
-    "mood": "repentir",
-    "short_for_urge": true,
-    "a_verifier": false
+    "a_verifier": false,
+    "source_url": "https://www.hadithdujour.com",
+    "pertinence": "soutien"
   }
 ]
